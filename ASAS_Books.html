@@ -2038,6 +2038,32 @@ html[data-theme=dark] .sk-k.warn b,html[data-theme=dark] .sk-k.warn .sk-ic{color
 @media print{ .sk-kpis{display:none} }
 @media (prefers-reduced-motion:reduce){ button.sk-k{transition:none} }
 
+/* ===== ASAS DESKTOP — بطاقة سطح المكتب ونافذة «حول» ===== */
+.dk-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.dk-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-weight:700;font-size:12.5px;background:var(--pill-bg,rgba(14,140,127,.1));color:var(--brand-deep,#0A5F57)}
+.dk-badge svg{width:15px;height:15px}
+.dk-meta{font-size:12px;color:var(--muted)}
+.dk-sec{padding:12px 0;border-top:1px solid var(--line)}
+.dk-sec>b{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.dk-sec>b svg{width:16px;height:16px}
+.dk-kv{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:12.5px;margin:5px 0}
+.dk-kv>span:first-child{min-width:110px;color:var(--muted)}
+.dk-path,.dk-kv code{font-size:11.5px;padding:2px 7px;border-radius:6px;background:var(--soft);word-break:break-all}
+.dk-ok{color:var(--green,#12a37a)} .dk-bad{color:var(--pom,#d6455d)}
+.dk-add select{width:auto;min-width:150px}
+.dk-pin{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:10px 0;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--brand,#0E8C7F);background:rgba(14,140,127,.05)}
+.dk-pin-code{font-size:28px;letter-spacing:4px;font-variant-numeric:tabular-nums;color:var(--brand-deep,#0A5F57)}
+.dk-pin small{color:var(--muted)}
+html[data-theme=dark] .dk-pin-code,html[data-theme=dark] .dk-badge{color:#9ee8dc}
+.dk-devs{margin-top:10px}
+.dk-dev{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.dk-dev small{color:var(--muted);margin-inline-start:6px}
+.dk-dev svg{width:14px;height:14px;vertical-align:-2px}
+.ab-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ab-logo{width:46px;height:46px;flex:none}
+.ab-top b{display:block;font-size:17px} .ab-top small{color:var(--muted);font-size:12px}
+.ab-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.ab-row>span{color:var(--muted)} .ab-row>b{text-align:end}
 </style>
 </head>
 <body>
@@ -2208,6 +2234,7 @@ html[data-theme=dark] .sk-k.warn b,html[data-theme=dark] .sk-k.warn .sk-ic{color
             <button role="menuitem" onclick="toggleDense()" id="denseBtn"><svg class="ic"><use href="#i-list"/></svg><span data-i18n="denseToggle"></span></button>
             <button role="menuitem" onclick="toggleTheme()" id="themeBtn"><svg class="ic"><use href="#i-moon"/></svg></button>
             <button role="menuitem" onclick="toggleLang()" id="langBtn">EN</button>
+            <button role="menuitem" onclick="openAbout()" id="aboutBtn"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="abTitle"></span></button>
           </div></div>
         <button class="icon-btn logout-btn" onclick="doLogout()" id="logoutBtn" style="display:none"><svg class="ic"><use href="#i-logout"/></svg></button>
       </div>
@@ -3002,6 +3029,10 @@ html[data-theme=dark] .sk-k.warn b,html[data-theme=dark] .sk-k.warn .sk-ic{color
             </div>
           </div>
         </div>
+        <div class="card" id="deskCard" style="display:none">
+          <div class="card-head"><h3 data-i18n="dkTitle"></h3></div>
+          <div class="card-body" id="deskCardBody"></div>
+        </div>
         <div class="card" id="syncCard">
           <div class="card-head"><h3 data-i18n="syCardTitle"></h3></div>
           <div class="card-body">
@@ -3576,6 +3607,15 @@ html[data-theme=dark] .sk-k.warn b,html[data-theme=dark] .sk-k.warn .sk-ic{color
   </div>
 </div>
 
+<!-- حول البرنامج -->
+<div class="modal-bg" id="aboutModal">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-head"><h3 data-i18n="abTitle"></h3><button class="x" onclick="closeModal('aboutModal')"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="modal-body" id="aboutBody"></div>
+    <div class="modal-foot"><button class="btn btn-primary" onclick="closeModal('aboutModal')" data-i18n="close"></button></div>
+  </div>
+</div>
+
 <!-- تفعيل الترخيص -->
 <div class="modal-bg" id="activateModal">
   <div class="modal" style="max-width:460px">
@@ -3937,6 +3977,21 @@ ar:{
   totalExp:'إجمالي المصاريف', entriesCount:'عدد القيود', balancedTag:'متوازنة', unbalancedTag:'غير متوازنة',
   docTaxInvoice:'فاتورة ضريبية', docCreditNote:'إشعار دائن (مرتجع مبيعات)', netBeforeVat:'الصافي قبل الضريبة', signReceiver:'توقيع المستلم', signSeller:'توقيع البائع', popupBlocked:'المتصفح منع فتح نافذة الطباعة — اسمح بالنوافذ المنبثقة لهذا الملف', taxNo:'الرقم الضريبي (TRN)', companyPhone:'الهاتف', companyAddress:'العنوان', invFooter:'ملاحظة أسفل الفاتورة', invFooterPh:'مثال: البضاعة المباعة لا تُستبدل بعد 7 أيام — التوصيل والتركيب مجاناً داخل المدينة', curLabel:'العملة',
   stockValue:'قيمة المخزون', companyInfo:'بيانات الشركة', companyName:'اسم الشركة / المنشأة',
+  dkTitle:'نسخة سطح المكتب', dkRole_host:'الجهاز الرئيسي', dkRole_client:'جهاز متصل بالرئيسي', dkRole_solo:'جهاز مستقل', dkShell:'الغلاف',
+  dkBackups:'النسخ الاحتياطية التلقائية', dkBackupsHint:'نسخة يومية تلقائية في مجلد ظاهر على القرص (آخر 30 يوماً)، وعند الإغلاق. انسخ المجلد الإضافي إلى قرص خارجي أو مجلد سحابي لحماية أقوى.',
+  dkFolder:'المجلد', dkExtra:'مجلد إضافي', dkNone:'غير محدّد', dkLast:'آخر نسخة', dkCount:'{n} نسخة', dkBackupNow:'نسخة الآن', dkOpenFolder:'فتح المجلد',
+  dkExtraAdd:'إضافة مجلد إضافي', dkExtraChange:'تغيير المجلد الإضافي', dkExtraRemove:'إزالة المجلد الإضافي', dkExtraSet:'سيُنسخ كل احتياط إلى المجلد الإضافي أيضاً',
+  dkBackedUp:'تم حفظ نسخة احتياطية على القرص', dkBackupFail:'تعذّر حفظ النسخة (هل البرنامج مقفل؟)', dkSavedTo:'حُفظت النسخة في: {p}',
+  dkServer:'خادم المنشأة على هذا الجهاز', dkSrvState:'الحالة', dkRunning:'يعمل', dkStopped:'متوقف', dkAddrs:'العناوين على الشبكة', dkNoLan:'لا توجد شبكة محلية',
+  dkAddHint:'لإضافة جهاز آخر: ثبّت البرنامج عليه واختر «الانضمام إلى جهاز رئيسي»، ثم أدخل الرمز الذي يظهر هنا. يتلقى ذلك الجهاز البيانات والتحديثات من هذا الجهاز.',
+  dkAddDevice:'إضافة جهاز', dkPinFor:'رمز الانضمام (الدور: {r})', dkPinLeft:'ينتهي خلال {m}', dkPaired:'انضم الجهاز «{n}»', dkPairFail:'تعذّر إنشاء رمز الانضمام',
+  dkDevices:'الأجهزة المتصلة', dkNoDevices:'لا أجهزة بعد.', dkRevoke:'إلغاء', dkRevokeQ:'إلغاء صلاحية الجهاز «{n}»؟ لن يستطيع المزامنة بعدها.', dkRevoked:'أُلغيت صلاحية الجهاز',
+  dkMain:'الجهاز الرئيسي', dkClientHint:'هذا الجهاز يأخذ البيانات والتحديثات من الجهاز الرئيسي. إن تغيّر عنوانه يبحث عنه البرنامج تلقائياً.', dkFind:'البحث عن الجهاز الرئيسي', dkSearching:'جارٍ البحث في الشبكة…',
+  dkDataDir:'مجلد بيانات البرنامج', dkHostLinked:'هذا الجهاز صار الجهاز الرئيسي للمنشأة',
+  updHowDesk:'قبل التثبيت تُحفظ نسخة احتياطية من بياناتك في مجلد النسخ، ثم يُتحقق من توقيع التحديث وبصمته، ويُعاد تشغيل البرنامج. بياناتك لا تُمسّ، ويمكن الرجوع إلى النسخة السابقة.',
+  abTitle:'حول البرنامج', abTag:'نظام محاسبة عربي', abVersion:'الإصدار', abEdition:'النسخة', abDesktop:'سطح المكتب', abBrowser:'المتصفح', abRole:'دور الجهاز',
+  abCompany:'المنشأة المرخَّصة', abLicense:'الترخيص', abLicNone:'غير مفعَّل (وضع المعاينة)', abLicForever:'مفعَّل بلا انتهاء', abLicUntil:'مفعَّل حتى {d}', abRef:'مرجع الترخيص',
+  abIntegrity:'سلامة النسخة', abIntOk:'أصلية وموقّعة', abIntBad:'معدّلة — لا تعتمد عليها', abIntDev:'نسخة تطوير', abNote:'عند طلب الدعم أرسل مرجع الترخيص ورقم الإصدار.',
   syCardTitle:'الأجهزة والمزامنة', syCardHint:'اختر دور هذا الجهاز. جهاز واحد يكتب والبقية للقراءة فقط، أو مزامنة عدة أجهزة عبر خادم المنشأة المحلي (tools/server.js).', dvSolo:'جهاز وحيد', dvSoloHint:'الوضع المعتاد: البيانات على هذا الجهاز وملف الحفظ.', dvViewer:'للقراءة فقط', dvViewerHint:'يعرض بيانات الجهاز الرئيسي من ملف الحفظ أو من الخادم، ولا يكتب شيئاً.', dvSync:'مزامنة', dvSyncHint:'عدة أجهزة تكتب معاً عبر خادم المنشأة. يعمل دون اتصال ويرسل التغييرات عند عودته.', dvModeSaved:'حُفظ وضع الجهاز', dvId:'معرّف الجهاز', syServer:'عنوان الخادم', syToken:'رمز الدخول', syConnect:'اتصال', syConnected:'تم الاتصال والمزامنة', syNow:'زامن الآن', syOk:'متزامن', syOff:'غير متصل', syBusy:'جارٍ…', syPending:'معلّقة', sySeq:'آخر رقم', syLast:'آخر مزامنة', syPendingN:'{n} معلّقة', syRejN:'{n} مرفوضة', syRejTitle:'تعديلات رفضها الخادم', syRejHint:'عدّل أحدٌ السجل نفسه على جهاز آخر قبل وصول تعديلك. البيانات المعروضة الآن هي نسخة الخادم. اختر لكل سجل:', syRejKeepMine:'أعد تطبيق تعديلي', syRejDrop:'تجاهل تعديلي', syWhy_stale:'عُدّل على جهاز آخر', syWhy_dupId:'الرقم مستخدم', syWhy_dupDocNo:'رقم المستند مستخدم', syWhy_rejected:'مرفوض', syWhy_bad:'بيانات غير صالحة', syWhy_role:'صلاحية رمز هذا الجهاز على الخادم لا تسمح', syWhy_stock:'الكمية غير متوفرة في المستودع (بيع جهاز آخر أولاً)', syRole:'صلاحية الجهاز على الخادم', syRole_admin:'مدير', syRole_manager:'مدير مالي', syRole_accountant:'محاسب', syRole_dataentry:'مُدخِل بيانات', syRole_viewer:'مشاهد', syEnt_accounts:'حساب', syEnt_entries:'قيد', syEnt_items:'صنف', syEnt_warehouses:'مستودع', syEnt_stockMoves:'حركة مخزون', syEnt_invoices:'فاتورة', syEnt_projects:'مشروع', syEnt_certificates:'مستخلص', syEnt_subcontracts:'عقد باطن', syEnt_projectCosts:'تكلفة مشروع', syEnt_costCenters:'مركز تكلفة', syEnt_cheques:'شيك', syEnt_vouchers:'سند', syEnt_advances:'سلفة', syEnt_auditLog:'سجل تدقيق', syEnt_trash:'سلة المحذوفات', syEnt_settings:'الإعدادات', syNeedServer:'أدخل عنوان الخادم (http://…) ورمز الدخول', syErrToken:'رمز الدخول غير صحيح', syErrTimeout:'انتهت مهلة الاتصال بالخادم', syErrOtherServer:'هذا خادم آخر غير الذي انضم إليه الجهاز. أعد الاتصال من الإعدادات.', syErrEmpty:'الخادم فارغ: اربط الجهاز الرئيسي بوضع «مزامنة» أولاً', syJoinReplace:'الخادم فيه بيانات المنشأة. ستُستبدل بيانات هذا الجهاز بها (تُحفظ نسخة احتياطية أولاً). متابعة؟', syCancelled:'أُلغي الاتصال', syLeavePending:'على هذا الجهاز {n} تعديلات لم تصل إلى الخادم. ستبقى محلية فقط. متابعة؟', syNoImport:'الجهاز في وضع المزامنة: البيانات تأتي من الخادم. افصل المزامنة أولاً لفتح ملف.', vwRefresh:'تحديث من الملف', vwRefreshed:'تم تحديث البيانات', vwAutoRefreshed:'وصلت نسخة أحدث من الجهاز الرئيسي', vwConfirm:'سيصبح هذا الجهاز للقراءة فقط: لا إضافة ولا تعديل. البيانات تأتي من ملف حفظ الجهاز الرئيسي أو من الخادم. متابعة؟', vwNeedLogin:'الملف محمي: سجّل الدخول بمستخدم من المنشأة نفسها', vwOtherKey:'الملف محمي بمفتاح منشأة أخرى', vwFileNote:'اختر ملف الحفظ الذي يكتب فيه الجهاز الرئيسي (مجلد مشترك أو Drive). يُعاد فحصه كل دقيقة.', vwServerNote:'البيانات تصل من الخادم تلقائياً.', 
   saveSettings:'حفظ', dataMgmt:'إدارة البيانات وملف الحفظ',
   dataMgmtHint:'احفظ أعمالك كملف JSON في التنزيلات وافتحه لاحقاً لاسترجاع كل شيء. أو اربط ملف حفظ تلقائي (Chrome/Edge) ليُحدَّث مع كل تعديل.',
@@ -4322,6 +4377,21 @@ en:{
   totalExp:'Total expenses', entriesCount:'Entries', balancedTag:'Balanced', unbalancedTag:'Unbalanced',
   docTaxInvoice:'Tax invoice', docCreditNote:'Credit note (sales return)', netBeforeVat:'Net before VAT', signReceiver:'Received by', signSeller:'Seller', popupBlocked:'The browser blocked the print window — allow pop-ups for this file', taxNo:'Tax registration no. (TRN)', companyPhone:'Phone', companyAddress:'Address', invFooter:'Invoice footer note', invFooterPh:'e.g. Goods sold are exchangeable within 7 days — free delivery and assembly in town', curLabel:'Currency',
   stockValue:'Stock value', companyInfo:'Company info', companyName:'Company / business name',
+  dkTitle:'Desktop edition', dkRole_host:'Main computer', dkRole_client:'Connected to main computer', dkRole_solo:'Standalone computer', dkShell:'Shell',
+  dkBackups:'Automatic backups', dkBackupsHint:'A daily backup in a visible folder on disk (last 30 days), and on close. Add an extra folder on an external drive or cloud folder for stronger protection.',
+  dkFolder:'Folder', dkExtra:'Extra folder', dkNone:'Not set', dkLast:'Last backup', dkCount:'{n} copies', dkBackupNow:'Back up now', dkOpenFolder:'Open folder',
+  dkExtraAdd:'Add extra folder', dkExtraChange:'Change extra folder', dkExtraRemove:'Remove extra folder', dkExtraSet:'Every backup will also be copied to the extra folder',
+  dkBackedUp:'Backup saved to disk', dkBackupFail:'Could not save the backup (is the app locked?)', dkSavedTo:'Backup saved to: {p}',
+  dkServer:'Company server on this computer', dkSrvState:'Status', dkRunning:'Running', dkStopped:'Stopped', dkAddrs:'Network addresses', dkNoLan:'No local network',
+  dkAddHint:'To add another computer: install the app on it, choose “Join a main computer”, then enter the code shown here. That computer gets its data and updates from this one.',
+  dkAddDevice:'Add a computer', dkPinFor:'Join code (role: {r})', dkPinLeft:'Expires in {m}', dkPaired:'“{n}” joined', dkPairFail:'Could not create a join code',
+  dkDevices:'Connected computers', dkNoDevices:'No computers yet.', dkRevoke:'Revoke', dkRevokeQ:'Revoke “{n}”? It will no longer be able to sync.', dkRevoked:'Computer revoked',
+  dkMain:'Main computer', dkClientHint:'This computer gets its data and updates from the main computer. If its address changes, the app finds it automatically.', dkFind:'Find the main computer', dkSearching:'Searching the network…',
+  dkDataDir:'App data folder', dkHostLinked:'This computer is now the company’s main computer',
+  updHowDesk:'Before installing, a backup of your data is saved to the backups folder, then the update’s signature and fingerprint are verified and the app restarts. Your data is untouched and you can go back to the previous version.',
+  abTitle:'About', abTag:'Arabic accounting system', abVersion:'Version', abEdition:'Edition', abDesktop:'Desktop', abBrowser:'Browser', abRole:'Computer role',
+  abCompany:'Licensed company', abLicense:'License', abLicNone:'Not activated (preview mode)', abLicForever:'Activated, no expiry', abLicUntil:'Activated until {d}', abRef:'License reference',
+  abIntegrity:'Integrity', abIntOk:'Genuine and signed', abIntBad:'Modified — do not rely on it', abIntDev:'Development build', abNote:'When asking for support, send the license reference and version number.',
   syCardTitle:'Devices & sync', syCardHint:'Choose this device’s role: one device writes and the others only read, or several devices sync through the business’s local server (tools/server.js).', dvSolo:'Single device', dvSoloHint:'The usual mode: data on this device and its save file.', dvViewer:'Read-only', dvViewerHint:'Shows the main device’s data from its save file or the server, and writes nothing.', dvSync:'Sync', dvSyncHint:'Several devices write together through the business server. Works offline and sends changes when back.', dvModeSaved:'Device mode saved', dvId:'Device ID', syServer:'Server address', syToken:'Access token', syConnect:'Connect', syConnected:'Connected and synced', syNow:'Sync now', syOk:'Synced', syOff:'Offline', syBusy:'Syncing…', syPending:'Pending', sySeq:'Last seq', syLast:'Last sync', syPendingN:'{n} pending', syRejN:'{n} rejected', syRejTitle:'Changes rejected by the server', syRejHint:'Someone changed the same record on another device before your change arrived. You now see the server copy. For each record:', syRejKeepMine:'Reapply my change', syRejDrop:'Discard my change', syWhy_stale:'changed on another device', syWhy_dupId:'number in use', syWhy_dupDocNo:'document number in use', syWhy_rejected:'rejected', syWhy_bad:'invalid data', syWhy_role:'this device’s server token does not allow it', syWhy_stock:'quantity not available in the warehouse (another device sold it first)', syRole:'Device permission on the server', syRole_admin:'Admin', syRole_manager:'Finance manager', syRole_accountant:'Accountant', syRole_dataentry:'Data entry', syRole_viewer:'Viewer', syEnt_accounts:'Account', syEnt_entries:'Entry', syEnt_items:'Item', syEnt_warehouses:'Warehouse', syEnt_stockMoves:'Stock move', syEnt_invoices:'Invoice', syEnt_projects:'Project', syEnt_certificates:'Certificate', syEnt_subcontracts:'Subcontract', syEnt_projectCosts:'Project cost', syEnt_costCenters:'Cost center', syEnt_cheques:'Cheque', syEnt_vouchers:'Voucher', syEnt_advances:'Advance', syEnt_auditLog:'Audit log', syEnt_trash:'Trash', syEnt_settings:'Settings', syNeedServer:'Enter the server address (http://…) and the access token', syErrToken:'Wrong access token', syErrTimeout:'Server connection timed out', syErrOtherServer:'This is a different server from the one this device joined. Reconnect from Settings.', syErrEmpty:'The server is empty: connect the main device in Sync mode first', syJoinReplace:'The server holds the business data. This device’s data will be replaced with it (a backup is saved first). Continue?', syCancelled:'Connection cancelled', syLeavePending:'This device has {n} changes that have not reached the server. They will stay local only. Continue?', syNoImport:'This device is in sync mode: data comes from the server. Disconnect sync first to open a file.', vwRefresh:'Refresh from file', vwRefreshed:'Data refreshed', vwAutoRefreshed:'A newer copy arrived from the main device', vwConfirm:'This device will become read-only: no adding or editing. Data comes from the main device’s save file or the server. Continue?', vwNeedLogin:'The file is protected: sign in with a user of the same business', vwOtherKey:'The file is protected with another business’s key', vwFileNote:'Choose the save file the main device writes to (shared folder or Drive). It is re-checked every minute.', vwServerNote:'Data arrives from the server automatically.', 
   saveSettings:'Save', dataMgmt:'Data & save-file management',
   dataMgmtHint:'Save your work as JSON in Downloads and open later to restore everything. Or link an auto-save file (Chrome/Edge) updated on every change.',
@@ -4978,6 +5048,8 @@ function checkBackupReminder(){
    - manifest موقّع بمفتاح البائع الخاص؛ التطبيق يتحقق بالمفتاح العام (VENDOR_PUBKEY) ومن SHA-256 للملف
    - قبل الاستبدال تُنزَّل نسخة احتياطية من البيانات، والبيانات نفسها في المتصفح لا تُمسّ
 ============================================================ */
+// نسخة سطح المكتب (Electron) تكشف جسراً آمناً؛ في المتصفح null فلا يتغيّر شيء
+const DESK=(typeof window!=='undefined' && window.asasDesktop) || null;
 const UPDATE_URL='https://obada78671.github.io/asas-updates/';
 // قنوات الدعم في أداة الإبلاغ (تُترك فارغة فتختفي أزرارها): رقم واتساب بالصيغة الدولية بلا +، وبريد الدعم
 const SUPPORT_WHATSAPP='';
@@ -4989,6 +5061,7 @@ function cmpVer(a,b){ const pa=String(a).split('.').map(n=>+n||0), pb=String(b).
 function updateBase(){ const u=String(UPDATE_URL||'').trim(); return u ? (u.endsWith('/')?u:u+'/') : ''; }
 function updMessage(m){ return 'ASAS-UPD1|'+m.version+'|'+(m.build||'')+'|'+m.sha256+'|'+(m.size||0); }
 async function checkForUpdate(manual){
+  if(DESK) return deskCheckUpdate(manual);
   const base=updateBase();
   if(!base){ if(manual) toast(t('updNoChannel'),'warn',5000); return null; }
   if(!navigator.onLine){ if(manual) toastErr(t('updOffline')); return null; }
@@ -5005,11 +5078,11 @@ async function checkForUpdate(manual){
     return m;
   }catch(e){ if(manual) toastErr(t('updFailed')); return null; }
 }
-// فحص تلقائي عند الدخول، مرة كل 6 ساعات على الأكثر، فقط إن كان هناك اتصال
+// فحص تلقائي عند الدخول، مرة كل 24 ساعة على الأكثر (ملف manifest الصغير فقط)، وإن كان هناك اتصال
 function scheduleUpdateCheck(){
-  if(!updateBase() || !navigator.onLine) return;
+  if((!updateBase() && !DESK) || !navigator.onLine) return;
   const last=+localStorage.getItem(UPD_CHECK_KEY)||0;
-  if(Date.now()-last<6*3600000) return;
+  if(Date.now()-last<24*3600000) return;
   setTimeout(()=>checkForUpdate(false), 5000);
 }
 setInterval(()=>{ try{ scheduleUpdateCheck(); }catch(e){} }, 3600000);
@@ -5019,7 +5092,7 @@ function renderUpdateCard(){
   const info=$('updCardInfo'); if(!info) return;
   const last=+localStorage.getItem(UPD_CHECK_KEY)||0;
   let s=t('updCurrent')+' <b dir="ltr">v'+_he(APP_VERSION)+'</b> ('+_he(APP_BUILD)+')';
-  if(!updateBase()) s+='<br><span style="color:var(--muted)">'+t('updNoChannel')+'</span>';
+  if(!updateBase() && !DESK) s+='<br><span style="color:var(--muted)">'+t('updNoChannel')+'</span>';
   else s+='<br><span style="color:var(--muted)">'+t('updLastCheck')+' '+(last?new Date(last).toLocaleString(dispLocale()):'—')+'</span>';
   if(UPDATE_INFO) s+='<br><b style="color:var(--gold)">'+t('updAvailable').replace('{v}', _he(UPDATE_INFO.version))+'</b>';
   info.innerHTML=s;
@@ -5031,7 +5104,7 @@ function openUpdateModal(){
   const list=String(notes).split('\n').map(x=>x.trim()).filter(Boolean).map(x=>'<li>'+_he(x.replace(/^[-•*]\s*/,''))+'</li>').join('');
   $('updBody').innerHTML=`<div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;font-size:14px"><span dir="ltr">v${_he(APP_VERSION)}</span> → <b dir="ltr" style="color:var(--primary)">v${_he(m.version)}</b><span style="color:var(--muted);font-size:12px">${_he(m.date||m.build||'')}</span></div>
     ${list?`<div style="font-weight:700;margin-bottom:6px">${t('updNotes')}</div><ul style="margin:0 18px 12px;font-size:13px;line-height:1.8">${list}</ul>`:''}
-    <div style="padding:10px 12px;background:var(--soft);border-radius:10px;font-size:12.5px;line-height:1.8">${t('updHow')}</div>`;
+    <div style="padding:10px 12px;background:var(--soft);border-radius:10px;font-size:12.5px;line-height:1.8">${t(DESK?'updHowDesk':'updHow')}</div>`;
   $('updStatus').textContent='';
   $('updateModal').classList.add('open');
 }
@@ -5065,9 +5138,10 @@ async function downloadBackupNow(tag){
 let _updBusy=false;
 async function installUpdate(){
   const m=UPDATE_INFO; if(!m || _updBusy) return;
-  if(securityEnabled() && !(SESSION && SESSION.role==='admin')){ toastErr(t('updAdminOnly')); return; }
+  if(securityEnabled() && !(SESSION && (SESSION.role==='admin'||SESSION.role==='owner'))){ toastErr(t('updAdminOnly')); return; }
   const st=$('updStatus'), btn=$('updInstallBtn'); const say=s=>{ if(st) st.textContent=s; };
   _updBusy=true; if(btn) btn.disabled=true;
+  if(DESK) return deskInstallUpdate(m, say).finally(()=>{ _updBusy=false; if(btn) btn.disabled=false; });
   try{
     // ١) صلاحية الكتابة على ملف التطبيق أولاً (تحتاج نقرة المستخدم)
     const h=await getAppFileHandle();
@@ -5095,6 +5169,166 @@ async function installUpdate(){
   }catch(e){ say(''); toastErr(t('updFailed')); }
   finally{ _updBusy=false; if(btn) btn.disabled=false; }
 }
+// التحديث في نسخة سطح المكتب: الغلاف يجلب manifest (من الجهاز الرئيسي على الشبكة أو من القناة) مرة يومياً،
+// والصفحة تتحقق من توقيعه أيضاً؛ التثبيت يتحقق من البصمة ثم يستبدل نسخة البرنامج المحفوظة على القرص
+async function deskCheckUpdate(manual){
+  if(!navigator.onLine && manual){ toastErr(t('updOffline')); return null; }
+  let r=null; try{ r=await DESK.checkUpdate(!!manual); }catch(e){}
+  if(!r || (r.ok===false && !r.throttled)){ if(manual) toastErr(t('updFailed')); return null; }
+  try{ localStorage.setItem(UPD_CHECK_KEY, String(Date.now())); }catch(e){}
+  const m=r.manifest;
+  if(!m){ if(manual) toast(t('updLatest')); return null; }
+  const valid=typeof m.version==='string' && /^[0-9a-f]{64}$/.test(m.sha256||'') && await vendorVerify(updMessage(m), String(m.sig||''));
+  if(!valid){ if(manual) toastErr(t('updBadSig')); return null; }
+  if(cmpVer(m.version, APP_VERSION)<=0){ UPDATE_INFO=null; renderUpdateCard(); renderStatusBar(); if(manual) toast(t('updLatest')); return null; }
+  UPDATE_INFO=m; renderUpdateCard(); renderStatusBar();
+  if(manual) openUpdateModal(); else toast(t('updAvailable').replace('{v}', m.version), 'info', 9000);
+  return m; }
+async function deskInstallUpdate(m, say){
+  try{
+    say(t('updBackingUp')); await deskBackup('before_v'+m.version, 'ASAS_'+(settings.company||'ASAS')+'_before_v'+m.version+'_'+todayISO());
+    if(storeWritable() && SESSION && SESSION.dek) { try{ await saveEncrypted(); }catch(e){} }
+    say(t('updDownloading'));
+    const r=await DESK.installUpdate();
+    if(!r || !r.ok){ say(''); const e=r&&r.error; toastErr(t(e==='badfile'||e==='verify'?'updBadSig':e==='notnewer'?'updLatest':'updFailed')); return; }
+    logAudit('post','settings', t('updInstalled')+': v'+APP_VERSION+' → v'+(r.version||m.version)); persist();
+    say(t('updDone')); setTimeout(()=>location.reload(), 1500);
+  }catch(e){ say(''); toastErr(t('updFailed')); } }
+
+/* ============================================================
+   ASAS DESKTOP — جسر نسخة سطح المكتب (Electron). كل شيء خلف DESK فلا يتغيّر شيء في المتصفح.
+   ============================================================ */
+let DESK_INFO=null, _deskSeq=-1, _deskPin=null;
+async function deskInfo(fresh){ if(!DESK) return null; if(DESK_INFO && !fresh) return DESK_INFO; try{ DESK_INFO=await DESK.info(); }catch(e){ DESK_INFO=null; } return DESK_INFO; }
+function deskCanBackup(){ return !!DESK && !DATA_LOAD_FAILED && !READONLY_TAB && !!settings.onboarded && accounts.length>0; }
+// نسخة على القرص: يومية (ملف واحد لكل يوم، آخر 30) أو مسمّاة. تُتخطّى إن كان البرنامج مقفلاً أو البيانات لم تُحمَّل
+async function deskBackup(kind, name){
+  if(!deskCanBackup()) return null;
+  let data; try{ data=await buildExportObject(); }catch(e){ return null; }
+  try{ const r=await DESK.writeBackup({ text:JSON.stringify(data), kind:kind||'daily', company:settings.company||'', name });
+    if(r && r.ok){ _deskSeq=_chgSeq; markFileBackup(); return r; } }catch(e){}
+  return null; }
+async function deskBackupNow(){ const r=await deskBackup('manual', 'ASAS_'+(settings.company||'ASAS')+'_'+todayISO()+'_'+Date.now().toString(36));
+  if(r){ toast(t('dkBackedUp')); deskRenderCard(); } else toastErr(t('dkBackupFail')); }
+// يثبّت المسار الكامل للملف المحمي (لا يُعرض المسار بنص HTML بلا تهريب)
+function deskPathHTML(p){ return '<code dir="ltr" class="dk-path">'+esc(String(p||'—'))+'</code>'; }
+
+// الجهاز الرئيسي: يربط نفسه بخادمه المدمج (مزامنة على 127.0.0.1 بالرمز الرئيسي) بعد اكتمال الإعداد
+let _deskLinking=false;
+async function deskHostLink(){
+  const info=await deskInfo(true); if(!info || info.role!=='host' || _deskLinking) return;
+  if(!settings.onboarded || DATA_LOAD_FAILED || DATA_TOO_NEW || READONLY_TAB) return;
+  if(typeof hasFeature==='function' && !hasFeature('sync')) return;
+  if(typeof securityEnabled==='function' && securityEnabled() && !(SESSION&&SESSION.dek)) return;
+  _deskLinking=true;
+  try{
+    const h=await DESK.hostInfo(); if(!h || !h.running || !h.token) return;
+    const url='http://127.0.0.1:'+h.port, d=dev(), local=/^http:\/\/127\.0\.0\.1:\d+\/?$/.test(d.server||'');
+    if(d.mode==='sync' && d.server===url && d.token===h.token){ if(!info.linked) DESK.markLinked(); return; }
+    if(d.mode==='sync' && local && d.token===h.token){ d.server=url; devSave(); syncConnectEvents(); syncSoon(200); return; } // تغيّر المنفذ فقط
+    if(info.linked) return; // المستخدم غيّر وضع الجهاز بنفسه بعد الربط: لا نفرض شيئاً
+    d.mode='sync'; d.server=url; d.token=h.token; devSave(); SYNC.meta.sid=''; SYNC.meta.lastSeq=0; syncMetaSave();
+    applyRoleUI(); syncBaseline(); syncConnectEvents(); await syncNow(); syncUI();
+    if(SYNC.status!=='off'){ await DESK.markLinked(); DESK_INFO=null; toast(t('dkHostLinked')); }
+  }catch(e){} finally{ _deskLinking=false; deskRenderCard(); } }
+function deskAfterImport(){ if(DESK) setTimeout(()=>{ deskHostLink(); deskBackup('daily'); }, 400); }
+
+// ملف نسخة اختاره المستخدم في معالج التثبيت (الانتقال من نسخة المتصفح)
+function deskImportText(p){ try{ const f=new File([p.text], p.name||'backup.json', {type:'application/json'}); importFromInput({ files:[f], value:'' }); }catch(e){ toastErr(t('tBadFile')); } }
+
+// بعد الدخول: العميل يتحقق من عنوان الجهاز الرئيسي، والرئيسي يستورد الملف المعلّق ثم يربط نفسه
+async function deskAfterLogin(needWizard){
+  const info=await deskInfo(true);
+  if(!info){ if(needWizard) openWizard(true); return; }
+  if(info.role==='client'){
+    try{ const s=await DESK.resolveServer(); const d=dev(); if(s && d.mode==='sync' && s!==d.server){ d.server=s; devSave(); syncConnectEvents(); syncSoon(200); } }catch(e){}
+    if(needWizard && !syncOn()) openWizard(true); // بلا خادم: يعمل كجهاز عادي
+    return; }
+  let p=null; try{ p=await DESK.takePendingImport(); }catch(e){}
+  if(p && p.text){ deskImportText(p); return; }
+  if(needWizard){ openWizard(true); return; }
+  deskHostLink();
+  setTimeout(()=>{ if(_chgSeq!==_deskSeq) deskBackup('daily'); }, 8000); }
+
+// نسخة يومية كل 10 دقائق إن تغيّر شيء، وعند الإغلاق
+if(DESK){
+  setInterval(()=>{ if(_chgSeq!==_deskSeq) deskBackup('daily'); }, 10*60000);
+  DESK.onClosing(async()=>{ try{ await Promise.race([ (async()=>{ if(typeof persist==='function' && storeWritable() && !DATA_LOAD_FAILED && !DATA_TOO_NEW && SESSION && (SESSION.dek || !securityEnabled())) { try{ await saveEncrypted(); }catch(e){} } if(_chgSeq!==_deskSeq || !(+localStorage.getItem(LAST_FILE_BK)>Date.now()-864e5)) await deskBackup('daily'); })(), new Promise(r=>setTimeout(r,3000)) ]); }catch(e){} DESK.closeNow(); });
+  deskInfo();
+}
+
+/* ---------- بطاقة «نسخة سطح المكتب» في الإعدادات ---------- */
+const DK_ROLES=['accountant','dataentry','manager','viewer','admin'];
+async function deskRenderCard(){
+  const card=$('deskCard'); if(!card) return;
+  if(!DESK){ card.style.display='none'; return; }
+  card.style.display='';
+  const el=$('deskCardBody'); if(!el) return;
+  const info=await deskInfo(); if(!info){ el.innerHTML=''; return; }
+  let bk={}; try{ bk=await DESK.backupInfo()||{}; }catch(e){}
+  const adm=can('settings'), role=info.role||'solo';
+  const when=x=>x?new Date(x).toLocaleString(dispLocale(),{dateStyle:'medium',timeStyle:'short'}):'—';
+  let h=`<div class="dk-row"><span class="dk-badge dk-${esc(role)}">${ico(role==='host'?'database':role==='client'?'link':'briefcase')} ${t('dkRole_'+role)}</span><span class="dk-meta">ASAS Books v${esc(APP_VERSION)} · ${t('dkShell')} ${esc(info.shell||'')}</span></div>`;
+  h+=`<div class="dk-sec"><b>${ico('save')} ${t('dkBackups')}</b><p class="sy-note">${t('dkBackupsHint')}</p>
+    <div class="dk-kv"><span>${t('dkFolder')}</span>${deskPathHTML(bk.dir)}</div>
+    <div class="dk-kv"><span>${t('dkExtra')}</span>${bk.extra?deskPathHTML(bk.extra):'<i>'+t('dkNone')+'</i>'}</div>
+    <div class="dk-kv"><span>${t('dkLast')}</span><b>${when(bk.last&&bk.last.at)}</b> · ${t('dkCount').replace('{n}', fmt(bk.count||0))}</div>
+    <div class="actions"><button class="btn btn-primary btn-sm" onclick="deskBackupNow()">${ico('save')} ${t('dkBackupNow')}</button>
+      <button class="btn btn-ghost btn-sm" onclick="DESK.openBackupDir()">${ico('folder')} ${t('dkOpenFolder')}</button>
+      ${adm?`<button class="btn btn-ghost btn-sm" onclick="deskChooseExtra()">${ico('plus')} ${t(bk.extra?'dkExtraChange':'dkExtraAdd')}</button>${bk.extra?`<button class="btn btn-ghost btn-sm" onclick="deskClearExtra()">${ico('x')} ${t('dkExtraRemove')}</button>`:''}`:''}</div></div>`;
+  if(role==='host'){
+    let hi=null, devs=[]; try{ hi=await DESK.hostInfo(); devs=await DESK.devices()||[]; }catch(e){}
+    const addrs=hi&&hi.port?(hi.addrs||[]).map(a=>'http://'+a+':'+hi.port):[];
+    h+=`<div class="dk-sec"><b>${ico('database')} ${t('dkServer')}</b>
+      <div class="dk-kv"><span>${t('dkSrvState')}</span><b class="${hi&&hi.running?'dk-ok':'dk-bad'}">${t(hi&&hi.running?'dkRunning':'dkStopped')}</b>${hi&&hi.name?' · '+esc(hi.name):''}</div>
+      <div class="dk-kv"><span>${t('dkAddrs')}</span>${addrs.length?addrs.map(a=>'<code dir="ltr">'+esc(a)+'</code>').join(' '):'<i>'+t('dkNoLan')+'</i>'}</div>
+      <p class="sy-note">${t('dkAddHint')}</p>`;
+    if(adm){
+      if(_deskPin && _deskPin.exp>Date.now()) h+=`<div class="dk-pin"><span>${t('dkPinFor').replace('{r}', esc(t('syRole_'+_deskPin.role)))}</span><b dir="ltr" class="dk-pin-code">${esc(_deskPin.pin.slice(0,3)+' '+_deskPin.pin.slice(3))}</b><small id="dkPinLeft"></small><button class="btn btn-ghost btn-sm" onclick="deskPairCancel()">${ico('x')} ${t('cancel')}</button></div>`;
+      else h+=`<div class="actions dk-add"><select id="dkRole">${DK_ROLES.map(r=>`<option value="${r}">${esc(t('syRole_'+r))}</option>`).join('')}</select><button class="btn btn-primary btn-sm" onclick="deskPairStart()">${ico('plus')} ${t('dkAddDevice')}</button></div>`;
+    }
+    h+=`<div class="dk-devs"><b>${t('dkDevices')} (${fmt(devs.length)})</b>${devs.length?devs.map(d=>`<div class="dk-dev"><span>${ico('link')} <bdi>${esc(d.name||'')}</bdi> <small>${esc(t('syRole_'+d.role)||d.role)}${d.created?' · '+when(d.created):''}</small></span>${adm?`<button class="btn btn-ghost btn-sm" data-dev="${esc(d.name||'')}" onclick="deskRevoke(this.dataset.dev)">${ico('trash')} ${t('dkRevoke')}</button>`:''}</div>`).join(''):'<p class="sy-note">'+t('dkNoDevices')+'</p>'}</div></div>`;
+  } else if(role==='client'){
+    h+=`<div class="dk-sec"><b>${ico('link')} ${t('dkMain')}</b><div class="dk-kv"><span>${t('syServer')}</span><code dir="ltr">${esc(dev().server||info.server||'—')}</code></div>
+      <p class="sy-note">${t('dkClientHint')}</p><div class="actions"><button class="btn btn-ghost btn-sm" onclick="deskFindServer()">${ico('search')} ${t('dkFind')}</button></div></div>`;
+  }
+  h+=`<div class="actions"><button class="btn btn-ghost btn-sm" onclick="DESK.openDataDir()">${ico('folder')} ${t('dkDataDir')}</button><button class="btn btn-ghost btn-sm" onclick="openAbout()">${ico('help')} ${t('abTitle')}</button></div>`;
+  el.innerHTML=h; deskPinTick(); }
+async function deskChooseExtra(){ if(!requireSettings()) return; const r=await DESK.chooseExtra(); if(r&&r.ok){ toast(t('dkExtraSet')); await deskBackup('daily'); } deskRenderCard(); }
+async function deskClearExtra(){ if(!requireSettings()) return; await DESK.clearExtra(); deskRenderCard(); }
+async function deskFindServer(){ toast(t('dkSearching')); const s=await DESK.resolveServer(); const d=dev(); if(s && d.mode==='sync' && s!==d.server){ d.server=s; devSave(); syncConnectEvents(); } await syncNow(); if(SYNC.status==='off') toastErr(SYNC.err||t('syOff')); else toast(t('syConnected')); deskRenderCard(); }
+let _deskPinIv=null, _deskDevN=0;
+async function deskPairStart(){ if(!requireSettings()) return; const role=($('dkRole')||{}).value||'accountant';
+  try{ _deskDevN=((await DESK.devices())||[]).length; }catch(e){}
+  const r=await DESK.pairStart(role); if(!r||!r.ok){ toastErr(t('dkPairFail')); return; }
+  _deskPin={pin:r.pin, exp:r.exp, role}; deskRenderCard(); }
+async function deskPairCancel(){ _deskPin=null; clearInterval(_deskPinIv); _deskPinIv=null; try{ await DESK.pairCancel(); }catch(e){} deskRenderCard(); }
+// عدّ تنازلي للرمز، ومراقبة انضمام الجهاز الجديد
+function deskPinTick(){ clearInterval(_deskPinIv); _deskPinIv=null; if(!_deskPin) return; let n=0;
+  const upd=async()=>{ const left=Math.max(0, _deskPin?_deskPin.exp-Date.now():0), el=$('dkPinLeft');
+    if(!_deskPin || !left || !el){ if(_deskPin && !left){ _deskPin=null; deskRenderCard(); } else if(!el){ clearInterval(_deskPinIv); _deskPinIv=null; } return; }
+    el.textContent=t('dkPinLeft').replace('{m}', Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0'));
+    if(++n%3===0){ try{ const ds=(await DESK.devices())||[]; if(ds.length>_deskDevN){ _deskPin=null; toast(t('dkPaired').replace('{n}', ds[ds.length-1].name||'')); deskRenderCard(); } }catch(e){} } };
+  upd(); _deskPinIv=setInterval(upd, 1000); }
+async function deskRevoke(name){ if(!requireSettings()) return; if(!(await uiConfirm(t('dkRevokeQ').replace('{n}', esc(name))))) return; await DESK.revokeDevice(name); toast(t('dkRevoked')); deskRenderCard(); }
+
+/* ---------- نافذة «حول البرنامج» ---------- */
+async function openAbout(){
+  const info=await deskInfo(true), lic=deviceLicenseStatus(), L=getDeviceLicense();
+  const integ={ok:t('abIntOk'), bad:t('abIntBad'), dev:t('abIntDev')}[APP_INTEGRITY_STATE]||'—';
+  const licTxt=!lic.ok?t('abLicNone'):lic.unlimited?t('abLicForever'):t('abLicUntil').replace('{d}', new Date(L.exp).toLocaleDateString(dispLocale()));
+  const row=(k,v)=>`<div class="ab-row"><span>${k}</span><b>${v}</b></div>`;
+  $('aboutBody').innerHTML=`<div class="ab-top"><svg viewBox="0 0 32 32" class="ab-logo" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--navy,#0E8C7F)"/><g fill="#fff"><rect x="5" y="23" width="22" height="3.6" rx="1.6"/><rect x="8" y="10" width="3.6" height="11" rx="1.6" opacity=".9"/><rect x="14.2" y="6.5" width="3.6" height="14.5" rx="1.6"/><rect x="20.4" y="12.5" width="3.6" height="8.5" rx="1.6" opacity=".75"/></g></svg><div><b>ASAS Books</b><small>${t('abTag')}</small></div></div>`+
+    row(t('abVersion'), `<bdi dir="ltr">v${esc(APP_VERSION)} (${esc(APP_BUILD)})</bdi>`)+
+    row(t('abEdition'), info?esc(t('abDesktop'))+' <bdi dir="ltr">'+esc(info.shell||'')+' · '+esc(info.platform||'')+'</bdi>':esc(t('abBrowser')))+
+    (info?row(t('abRole'), esc(t('dkRole_'+(info.role||'solo')))):'')+
+    row(t('abCompany'), esc(settings.company||'—'))+
+    row(t('abLicense'), esc(licTxt))+
+    row(t('abRef'), `<bdi dir="ltr">${esc(licTag(true)||'—')}</bdi>`)+
+    row(t('abIntegrity'), `<span class="${APP_INTEGRITY_STATE==='bad'?'dk-bad':APP_INTEGRITY_STATE==='ok'?'dk-ok':''}">${esc(integ)}</span>`)+
+    `<p class="sy-note" style="margin-top:12px">${t('abNote')}</p>`;
+  $('aboutModal').classList.add('open'); }
+
 
 /* ============================================================
    سجل التدقيق + سلة المحذوفات
@@ -5204,6 +5438,7 @@ async function buildExportObject(){
 async function saveToFile(){
   if(!requireExport())return;
   const name=(settings.company||'accounting').replace(/[\\/:*?"<>|]/g,'_');
+  if(DESK){ const r=await deskBackup('manual', name+'_'+todayISO()+'_'+new Date().toTimeString().slice(0,5).replace(':','')); if(r){ setDirty(false); toast(t('dkSavedTo').replace('{p}', r.path||''), 'info', 7000); deskRenderCard(); } else toastErr(t('dkBackupFail')); return; }
   const data=await buildExportObject();
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
@@ -5231,7 +5466,7 @@ function importFromInput(input){
       safeApply(s);
       writeLocalSnapshot();
       setDirty(false); closeModal('welcomeModal');
-      applySettingsToUI(); fillAllSelects(); renderAll(); toast(t('tFileLoaded'));
+      applySettingsToUI(); fillAllSelects(); renderAll(); toast(t('tFileLoaded')); deskAfterImport();
     }catch(e){ toastErr(e&&e.newer?e.message:t('tBadFile')); }
     input.value='';
   };
@@ -5280,7 +5515,7 @@ async function submitImportAuth(){
     _pendingImport=null; closeModal('importAuthModal'); closeModal('welcomeModal');
     if($('loginScreen')) $('loginScreen').style.display='none'; setAppLocked(false);
     applySettingsToUI(); fillAllSelects(); renderAll(); applyRoleUI(); updateUserChip(); updateLicenseChip(); applyLicenseLock(); setDirty(false); startStatusClock(); renderStatusBar(); resetIdle();
-    toast(t('tFileLoaded'));
+    toast(t('tFileLoaded')); deskAfterImport();
   }catch(e){ $('impErr').textContent=e&&e.newer?e.message:t('tBadFile'); }
 }
 // بعد تفعيل الأمان: لا تبقى نسخ صريحة (نسخ داخلية غير مشفّرة، نسخ «_bad_»)
@@ -10568,6 +10803,7 @@ function wizFinish(){
   closeModal('welcomeModal'); applySettingsToUI(); fillAllSelects(); renderAll();
   toast(t('wzDone'));
   if(first) go('dashboard');
+  if(DESK) deskAfterImport();
 }
 // للتوافق مع أي استدعاء قديم
 function startFresh(){ openWizard(true); }
@@ -11069,7 +11305,7 @@ async function aesDecrypt(key, obj){ const pt=await crypto.subtle.decrypt({name:
 async function sha256Hex(str){ const h=await crypto.subtle.digest('SHA-256', enc.encode(str)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
 /* ---------- إصدار المنتج (لتمييز أحدث نسخة عند التوزيع) ---------- */
-const APP_VERSION='1.4';
+const APP_VERSION='1.5';
 const APP_BUILD='2026-12-06';
 /* ---------- ترخيص الجهاز الإجباري (مستقل عن الأمان) ---------- */
 const LIC_KEY='contracting_license_v1';
@@ -11359,10 +11595,11 @@ async function bootSecurity(){
   } else {
     let hasLocal=loadLocal(); if(hasLocal==='error'){ seedAll(); dataLoadFailed(STORE_KEY); hasLocal=true; } applySettingsToUI();
     if(hasLocal){ fillAllSelects(); renderAll(); setDirty(false); tryReconnectHandle().then(()=>updateLinkStatus()); checkBackupReminder(); }
-    else{ seedAll(); fillAllSelects(); renderAll(); applySettingsToUI(); openWizard(true); }
+    else{ seedAll(); fillAllSelects(); renderAll(); applySettingsToUI(); if(!DESK) openWizard(true); }
     scheduleUpdateCheck();
-    if(hasLocal && !settings.onboarded && !DATA_LOAD_FAILED) openWizard(true);
+    if(hasLocal && !settings.onboarded && !DATA_LOAD_FAILED && !DESK) openWizard(true);
     updateLicenseChip(); applyLicenseLock(); syncBoot();
+    if(DESK) setTimeout(()=>deskAfterLogin(!DATA_LOAD_FAILED && (!hasLocal || !settings.onboarded)), 50);
   }
   startStatusClock(); renderStatusBar(); startAutoBackup();
 }
@@ -11437,7 +11674,8 @@ async function afterLogin(){
   if(st==='error'){ seedAll(); dataLoadFailed(SEC_KEY); }
   else if(!ok){ const lr=loadLocal(); if(lr===true){ ok=true; persist(); } else seedAll(); } // مخزن مفقود: جرّب النسخة غير المشفّرة قبل البدء من الصفر
   applySettingsToUI(); fillAllSelects(); renderAll(); setDirty(false);
-  if(!DATA_LOAD_FAILED && (!ok || !settings.onboarded)) setTimeout(()=>openWizard(true), 50);
+  const _needWiz=!DATA_LOAD_FAILED && (!ok || !settings.onboarded);
+  if(_needWiz && !DESK) setTimeout(()=>openWizard(true), 50);
   applyRoleUI();
   $('loginScreen').style.display='none'; setAppLocked(false);
   updateUserChip(); updateLicenseChip(); applyLicenseLock(); startStatusClock(); renderStatusBar();
@@ -11446,6 +11684,7 @@ async function afterLogin(){
   tryReconnectHandle().then(()=>updateLinkStatus());
   checkBackupReminder(); scheduleUpdateCheck(); syncBoot();
   lgRemember();
+  if(DESK) setTimeout(()=>deskAfterLogin(_needWiz), 50);
   resetIdle();
 }
 // إظهار/إخفاء كلمة المرور
@@ -12896,7 +13135,7 @@ function syncPillHTML(){ const d=dev(); if(d.mode==='solo') return '';
   const cls=st==='ok'&&!n?'ok':'warn';
   return `<div class="sb-item ${cls} sy-pill" role="button" tabindex="0" title="${esc(SYNC.err||t('dvSync'))}" onclick="go('settings');setTimeout(()=>{const c=$('syncCard');if(c)c.scrollIntoView({block:'center'})},80)"><span class="sb-ico">${ico(st==='off'?'alert':'refresh')}</span><span class="sb-lbl">${t('dvSync')}</span><span class="sb-val">${val}</span></div>`; }
 function syncUI(){ try{ if(typeof renderStatusBar==='function') renderStatusBar(); }catch(e){} syncRenderCard(); }
-function syncRenderCard(){ const el=$('syncCardBody'); if(!el) return;
+function syncRenderCard(){ if(DESK) deskRenderCard(); const el=$('syncCardBody'); if(!el) return;
   if(typeof hasFeature==='function' && !hasFeature('sync')){ el.innerHTML=`<p class="sy-note">${t('featSyncOff')}</p>`; const card=$('syncCard'); if(card) card.style.display='none'; return; }
   { const card=$('syncCard'); if(card) card.style.display=''; }
   const d=dev(), m=d.mode;
@@ -13513,6 +13752,6 @@ document.addEventListener('click', e=>{ const tb=e.target.closest('#invTabs butt
 })();
 
 </script>
-<script id="asasInt">const APP_INTEGRITY={sha256:'7393d37b5a07a3991281adf8422891171ff31dfd6f233c695de92625be3a1863',sig:'F1F463382B24C98F2E96160CE65A530CA575A27B126BE563CCC00FBC0AE847B937F54880FE4ACECB6530E0C228586091CE70AD41FA859B46AB3BAECD27C692C0'};</script>
+<script id="asasInt">const APP_INTEGRITY={sha256:'0c45203c87714111700c6099e3f5b45ce2b121d53398d32468f7b25b8f1be2e5',sig:'00EC2BE4A976A7E8D038887F6F13E13507D73E779CA081E7C530EF1478E1EEE2021E4D342F379CCB86DF2DEFB68B01C9C86178400C1CF585FE02C9FDFA641DAF'};</script>
 </body>
 </html>

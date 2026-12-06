@@ -1,11 +1,11 @@
 {
-  "version": "1.4",
+  "version": "1.5",
   "build": "2026-12-06",
   "date": "2026-12-06",
-  "sha256": "2b3c018bdd366e8ce497a9679c31010055b2583d42d9ac0a73185d046ab82cc2",
-  "size": 1204707,
-  "sig": "015073561460F1EED1F58B14CAFDC1C937B36D03554CA32A685E3029283EB4232BE3AFACA612059C9C4BBE666F6922BC7F5D918C1C63B086B74CA235412248E9",
-  "notes_ar": "تراخيص بوحدات: يفعّل مفتاح الترخيص الوحدات المشتراة فقط. فروقات الصرف: سندات قبض وصرف بالدولار مع قيد فرق الصرف المحقَّق، وإعادة تقييم أرصدة الدولار المفتوحة بقيد غير محقَّق وعكسه تلقائياً.",
-  "notes_en": "Licensed modules: the license key enables only purchased modules. Exchange differences: USD receipts and payments with realized FX entries, and revaluation of open USD balances with an automatic reversing unrealized entry.",
+  "sha256": "5dbb87f5c1a96eb4eabcb98e68c629365407e0a955b5a4af77eff1fd7be1c3a4",
+  "size": 1230677,
+  "sig": "9E3D1259ACCB4E6DA4B7C0168531D135F3DE0F1C18E1709B3E898119409B9B903AEB9EAE9D1E11E6D51D7F49E7C8A7C3DC842D0DC01DAD17EB81670513DBEE78",
+  "notes_ar": "نسخة سطح المكتب لويندوز: مثبّت بمعالج، تشغيل الشبكة تلقائياً (الجهاز الرئيسي والأجهزة الإضافية بالإقران برمز)، نسخ احتياطية يومية على القرص، ونافذة «حول البرنامج».",
+  "notes_en": "Windows desktop edition: installer wizard, automatic network setup (main computer and paired extra devices), daily on-disk backups, and an About window.",
   "file": "ASAS_Books.html"
 }
