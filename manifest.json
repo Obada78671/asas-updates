@@ -1,0 +1,11 @@
+{
+  "version": "1.3",
+  "build": "2026-12-06",
+  "date": "2026-12-06",
+  "sha256": "cbfcf4241d89159b39812122bf60e47a8bbc7bebb1c05568fdc92bf20525378b",
+  "size": 1193620,
+  "sig": "526F63B1DC83BAE69FCFD15A2E30F8DA2DD7ABFCB13D62F7268AD8F8261524A86220CA6579567E04C841AA795346C5D651644D090689ED5A5079FD1D657F0580",
+  "notes_ar": "تصميم جديد: لوحة معلومات بشريط ترحيب ورسوم صغيرة وأكثر الأصناف مبيعاً، فاتورة بعمودين مع بحث بالباركود ومقترحات وبطاقة الجهة، وصفحة مستودعات ببطاقات أرقام وحالة لكل صنف.",
+  "notes_en": "New design: dashboard with welcome banner, sparklines and best sellers; two-column invoice with barcode search, suggestions and party card; inventory page with KPI cards and per-item status.",
+  "file": "ASAS_Books.html"
+}
