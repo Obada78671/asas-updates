@@ -1,11 +1,11 @@
 {
-  "version": "1.8",
+  "version": "1.9",
   "build": "2026-12-06",
   "date": "2026-12-06",
-  "sha256": "7c21b2cef8773064548f60f5244a91ad0722987acb1ada3e795f04cb5cfb9ba7",
-  "size": 1368691,
-  "sig": "44AFF4E89605473976D6B72DDAEEA186F9297D2D469EC616417A8A6D2D3B7AA0B655F294CA3BAF102697EBE28F27186D0632FD95CAA059B939AA6640EED57A10",
-  "notes_ar": "زر واتساب للدعم في أداة الإبلاغ عن المشاكل والاقتراحات.",
-  "notes_en": "WhatsApp support button in the problem and suggestion report tool.",
+  "sha256": "be52b5b7865a40be73f7d94dd6899951c070b10ef505ea2f68ecbf8644bfe452",
+  "size": 1368714,
+  "sig": "352F28805ECD4DCB95884A2CFF46E8F49B28578CCCC1D235D7ADC03A48BFE90DDD4C2B8AAC81B8AF1112B114560D19F01C8079DDEF052B2847B39DC4A64C61A6",
+  "notes_ar": "زر البريد للدعم في أداة الإبلاغ عن المشاكل والاقتراحات.",
+  "notes_en": "Email support button in the problem and suggestion report tool.",
   "file": "ASAS_Books.html"
 }
