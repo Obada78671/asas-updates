@@ -5226,7 +5226,8 @@ async function deskHostLink(){
     const url='http://127.0.0.1:'+h.port, d=dev(), local=/^http:\/\/127\.0\.0\.1:\d+\/?$/.test(d.server||'');
     if(d.mode==='sync' && d.server===url && d.token===h.token){ if(!info.linked) DESK.markLinked(); return; }
     if(d.mode==='sync' && local && d.token===h.token){ d.server=url; devSave(); syncConnectEvents(); syncSoon(200); return; } // تغيّر المنفذ فقط
-    if(info.linked) return; // المستخدم غيّر وضع الجهاز بنفسه بعد الربط: لا نفرض شيئاً
+    const relink=d.mode==='sync' && local && d.token!==h.token; // خادمنا المضمَّن تغيّرت هويته (استُعيد أو أعيد إنشاؤه): نعيد الربط
+    if(info.linked && !relink) return; // المستخدم غيّر وضع الجهاز بنفسه بعد الربط: لا نفرض شيئاً
     d.mode='sync'; d.server=url; d.token=h.token; devSave(); SYNC.meta.sid=''; SYNC.meta.lastSeq=0; syncMetaSave();
     applyRoleUI(); syncBaseline(); syncConnectEvents(); await syncNow(); syncUI();
     if(SYNC.status!=='off'){ await DESK.markLinked(); DESK_INFO=null; toast(t('dkHostLinked')); }
@@ -11305,7 +11306,7 @@ async function aesDecrypt(key, obj){ const pt=await crypto.subtle.decrypt({name:
 async function sha256Hex(str){ const h=await crypto.subtle.digest('SHA-256', enc.encode(str)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
 /* ---------- إصدار المنتج (لتمييز أحدث نسخة عند التوزيع) ---------- */
-const APP_VERSION='1.5';
+const APP_VERSION='1.6';
 const APP_BUILD='2026-12-06';
 /* ---------- ترخيص الجهاز الإجباري (مستقل عن الأمان) ---------- */
 const LIC_KEY='contracting_license_v1';
@@ -13752,6 +13753,6 @@ document.addEventListener('click', e=>{ const tb=e.target.closest('#invTabs butt
 })();
 
 </script>
-<script id="asasInt">const APP_INTEGRITY={sha256:'0c45203c87714111700c6099e3f5b45ce2b121d53398d32468f7b25b8f1be2e5',sig:'00EC2BE4A976A7E8D038887F6F13E13507D73E779CA081E7C530EF1478E1EEE2021E4D342F379CCB86DF2DEFB68B01C9C86178400C1CF585FE02C9FDFA641DAF'};</script>
+<script id="asasInt">const APP_INTEGRITY={sha256:'14e258bea8557dcebf730274e51fb630c034dc521b35e3a3877fdc45557c8dcf',sig:'67603628F5CBF046EC24EC6FF9294ECCF3954DA5ECCD323735D14A85A074617EA6488654F6A910DF5D3D2085C87B50C64E7F8351A0369C380AB39A2D168FCCCF'};</script>
 </body>
 </html>
