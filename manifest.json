@@ -1,11 +1,11 @@
 {
-  "version": "1.6",
+  "version": "1.7",
   "build": "2026-12-06",
   "date": "2026-12-06",
-  "sha256": "55f1a636b72bdd3d9bdac567c69d41d3d9598bbe34cb4d658aacbf67404ba3cf",
-  "size": 1230874,
-  "sig": "29FE960159E344579E2398127520224EA576C1ECB4C04D53E8A55C7F2EF0795B59BBFA136ABB4DC1C3407487951B09B43A5AECB4346ED027AE592F5E9E7CFC6C",
-  "notes_ar": "تحسينات الثبات وسلامة البيانات: حماية سجل خادم المزامنة من انقطاع الكهرباء، استعادة إعدادات الخادم وسطح المكتب تلقائياً إن تلفت، استرداد تلقائي عند تعطل النافذة، وإصلاحات في معالج التثبيت والربط بالشبكة.",
-  "notes_en": "Stability and data-safety improvements: power-cut protection for the sync server log, automatic recovery of damaged server and desktop settings, automatic recovery when the window crashes, and fixes in the setup wizard and network linking.",
+  "sha256": "b82fb7c834f371ebf4f813a45883449d01871ce3ac67175d23a242c40ad21da8",
+  "size": 1368678,
+  "sig": "FE31803E463B1642133CA70DE7DE198D3ABCBAAFD1F00ABCC365CAE41C2987034B4CFD9278B45348B1B1E9D6049F6728FEFE453834B1663B264AB2ECF343728C",
+  "notes_ar": "إرسال الفاتورة وعرض السعر وكشف الحساب للعميل PDF (مشاركة، واتساب، حفظ، طباعة)، ورابط تنزيل تطبيق أندرويد من الجهاز الرئيسي.",
+  "notes_en": "Send invoices, quotations and statements to customers as PDF (share, WhatsApp, save, print), and an Android app download link from the main device.",
   "file": "ASAS_Books.html"
 }
