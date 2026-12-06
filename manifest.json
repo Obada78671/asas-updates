@@ -1,11 +1,11 @@
 {
-  "version": "1.3",
+  "version": "1.4",
   "build": "2026-12-06",
   "date": "2026-12-06",
-  "sha256": "cbfcf4241d89159b39812122bf60e47a8bbc7bebb1c05568fdc92bf20525378b",
-  "size": 1193620,
-  "sig": "526F63B1DC83BAE69FCFD15A2E30F8DA2DD7ABFCB13D62F7268AD8F8261524A86220CA6579567E04C841AA795346C5D651644D090689ED5A5079FD1D657F0580",
-  "notes_ar": "تصميم جديد: لوحة معلومات بشريط ترحيب ورسوم صغيرة وأكثر الأصناف مبيعاً، فاتورة بعمودين مع بحث بالباركود ومقترحات وبطاقة الجهة، وصفحة مستودعات ببطاقات أرقام وحالة لكل صنف.",
-  "notes_en": "New design: dashboard with welcome banner, sparklines and best sellers; two-column invoice with barcode search, suggestions and party card; inventory page with KPI cards and per-item status.",
+  "sha256": "2b3c018bdd366e8ce497a9679c31010055b2583d42d9ac0a73185d046ab82cc2",
+  "size": 1204707,
+  "sig": "015073561460F1EED1F58B14CAFDC1C937B36D03554CA32A685E3029283EB4232BE3AFACA612059C9C4BBE666F6922BC7F5D918C1C63B086B74CA235412248E9",
+  "notes_ar": "تراخيص بوحدات: يفعّل مفتاح الترخيص الوحدات المشتراة فقط. فروقات الصرف: سندات قبض وصرف بالدولار مع قيد فرق الصرف المحقَّق، وإعادة تقييم أرصدة الدولار المفتوحة بقيد غير محقَّق وعكسه تلقائياً.",
+  "notes_en": "Licensed modules: the license key enables only purchased modules. Exchange differences: USD receipts and payments with realized FX entries, and revaluation of open USD balances with an automatic reversing unrealized entry.",
   "file": "ASAS_Books.html"
 }

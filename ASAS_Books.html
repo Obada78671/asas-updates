@@ -2710,6 +2710,18 @@ html[data-theme=dark] .sk-k.warn b,html[data-theme=dark] .sk-k.warn .sk-ic{color
           <div class="table-wrap" id="fxHistory" style="max-height:300px"></div>
         </div>
       </div>
+      <div class="card" id="fxRevalCard" style="margin-top:16px">
+        <div class="card-head"><h3 data-i18n="fxRevalTitle"></h3></div>
+        <div class="card-body">
+          <p style="font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.7" data-i18n="fxRevalHint"></p>
+          <div class="form-grid">
+            <div class="field"><label data-i18n="fxRevalAsOf"></label><input type="date" id="fxRvDate" onchange="renderFxReval()"></div>
+            <div class="field"><label data-i18n="fxRevalRate"></label><input type="number" step="any" min="0" id="fxRvRate" oninput="renderFxReval()"></div>
+          </div>
+          <div class="table-wrap" id="fxRevalTable"></div>
+          <div id="fxRevalFoot" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px"></div>
+        </div>
+      </div>
     </section>
 
     <!-- الزبائن والموردون -->
@@ -4200,7 +4212,7 @@ ar:{
   purchRetSub:'إرجاع البضاعة للموردين — تُخرجها من المخزون وتخفّض ذمّة المورد والضريبة',
   newSalesRet:'مرتجع مبيعات', newPurchRet:'مرتجع مشتريات', saleReturnDoc:'مرتجع مبيعات', purchReturnDoc:'مرتجع مشتريات',
   origInvoice:'الفاتورة الأصلية', noOrigInv:'— بدون ربط —', returnBtn:'مرتجع', returnedCol:'المُرتجع', availCol:'المتاح', unitCost:'تكلفة الوحدة',
-  fxRateShort:'سعر الصرف', equivBase:'المعادل بالعملة الأساسية', voucherCur:'عملة السند', settleRate:'سعر صرف التسوية', fxDiffNote:'فرق صرف', copyCustomer:'نسخة الزبون', copyShop:'نسخة المحل', printCopies:'نسخ طباعة فاتورة البيع', copiesOne:'نسخة واحدة', copiesTwo:'نسختان (زبون + محل)', consumerNoticeOpt:'طباعة إشعار حقوق المستهلك على فاتورة البيع', consumerRightsText:'حقوق المستهلك — يحق للمستهلك استبدال السلعة أو إعادتها خلال ثلاثة أيام من تاريخ الشراء وفق أحكام قانون حماية المستهلك النافذ، مع الاحتفاظ بهذه الفاتورة. الكفالة حسب الشروط المعلنة من البائع أو الصانع.',
+  fxRateShort:'سعر الصرف', equivBase:'المعادل بالعملة الأساسية', voucherCur:'عملة السند', settleRate:'سعر صرف التسوية', fxDiffNote:'فرق صرف', fxRevalTitle:'إعادة تقييم الأرصدة بالعملة الثانية', fxRevalHint:'يعرض الفواتير الآجلة بالعملة الثانية التي ما زال عليها متبقٍّ في التاريخ المحدد، وقيمتها بسعر الصرف المدخل. الفرق ربح أو خسارة غير محقَّق. القيد يمرّ بحساب «تسوية إعادة تقييم العملات» ولا يغيّر أرصدة الزبائن والموردين، ويُعكس تلقائياً في اليوم التالي.', fxRevalAsOf:'حتى تاريخ', fxRevalRate:'سعر الصرف للتقييم', fxRevalNoCur2:'لا توجد عملة ثانية مضبوطة.', fxRevalNone:'لا أرصدة مفتوحة بالعملة الثانية في هذا التاريخ.', fxRevalRemCur:'المتبقّي', fxRevalOrigRate:'السعر الأصلي', fxRevalBook:'القيمة الدفترية', fxRevalNow:'القيمة بالسعر الحالي', fxRevalDiff:'ربح/خسارة', fxRevalNetGain:'صافي ربح غير محقَّق', fxRevalNetLoss:'صافي خسارة غير محقَّقة', fxRevalPost:'ترحيل قيد إعادة التقييم', fxRevalRepost:'إعادة الترحيل بالأرقام الحالية', fxRevalUnpost:'إلغاء قيد إعادة التقييم', fxRevalPosted:'مُرحَّل لهذا التاريخ', fxRevalNote:'إعادة تقييم العملة', fxRevalRevNote:'عكس إعادة تقييم العملة', fxRevalReplace:'يوجد قيد إعادة تقييم لهذا التاريخ. استبداله بالأرقام الحالية؟', fxRevalDone:'رُحِّل قيد إعادة التقييم مع عكسه في اليوم التالي', fxRevalRemoved:'أُلغي قيد إعادة التقييم', copyCustomer:'نسخة الزبون', copyShop:'نسخة المحل', printCopies:'نسخ طباعة فاتورة البيع', copiesOne:'نسخة واحدة', copiesTwo:'نسختان (زبون + محل)', consumerNoticeOpt:'طباعة إشعار حقوق المستهلك على فاتورة البيع', consumerRightsText:'حقوق المستهلك — يحق للمستهلك استبدال السلعة أو إعادتها خلال ثلاثة أيام من تاريخ الشراء وفق أحكام قانون حماية المستهلك النافذ، مع الاحتفاظ بهذه الفاتورة. الكفالة حسب الشروط المعلنة من البائع أو الصانع.',
   tHasReturnsLocked:'لهذه الفاتورة مرتجعات: لا يمكن تغيير العملة أو سعر الصرف أو الجهة أو طريقة الدفع', tBelowReturned:'لا يمكن أن تقل الكمية عمّا أُرجع منها: ',
   tNegStock:'الكمية غير كافية: ', tRetExceeds:'كمية المرتجع تتجاوز المتبقي في الفاتورة الأصلية: ', tRetNotInOrig:'الصنف غير موجود في الفاتورة الأصلية: ',
   allowNegStock:'السماح بالمخزون السالب', allowNegStockHint:'عند التعطيل يُمنع أي بيع أو إخراج أو تحويل يجعل رصيد صنف في مستودع أقل من صفر.',
@@ -4567,7 +4579,7 @@ en:{
   purchRetSub:'Returns to suppliers — goods leave stock, reducing the payable and input VAT',
   newSalesRet:'Sales return', newPurchRet:'Purchase return', saleReturnDoc:'Sales return', purchReturnDoc:'Purchase return',
   origInvoice:'Original invoice', noOrigInv:'— not linked —', returnBtn:'Return', returnedCol:'Returned', availCol:'Available', unitCost:'Unit cost',
-  fxRateShort:'Exchange rate', equivBase:'Equivalent in base currency', voucherCur:'Voucher currency', settleRate:'Settlement rate', fxDiffNote:'FX difference', copyCustomer:'Customer copy', copyShop:'Shop copy', printCopies:'Sales invoice print copies', copiesOne:'One copy', copiesTwo:'Two copies (customer + shop)', consumerNoticeOpt:'Print the consumer-rights notice on sales invoices', consumerRightsText:'Consumer rights — the consumer may exchange or return the goods within three days of purchase under the consumer protection law in force, on presenting this invoice. Warranty per the terms announced by the seller or manufacturer.',
+  fxRateShort:'Exchange rate', equivBase:'Equivalent in base currency', voucherCur:'Voucher currency', settleRate:'Settlement rate', fxDiffNote:'FX difference', fxRevalTitle:'Revalue second-currency balances', fxRevalHint:'Shows credit invoices in the second currency that are still open on the chosen date, and their value at the rate you enter. The difference is an unrealized gain or loss. The entry goes through the «Currency revaluation adjustment» account and does not change customer or supplier balances; it is reversed automatically the next day.', fxRevalAsOf:'As of', fxRevalRate:'Revaluation rate', fxRevalNoCur2:'No second currency is set.', fxRevalNone:'No open second-currency balances on this date.', fxRevalRemCur:'Remaining', fxRevalOrigRate:'Original rate', fxRevalBook:'Book value', fxRevalNow:'Value at current rate', fxRevalDiff:'Gain/loss', fxRevalNetGain:'Net unrealized gain', fxRevalNetLoss:'Net unrealized loss', fxRevalPost:'Post revaluation entry', fxRevalRepost:'Repost with current figures', fxRevalUnpost:'Remove revaluation entry', fxRevalPosted:'Posted for this date', fxRevalNote:'Currency revaluation', fxRevalRevNote:'Reversal of currency revaluation', fxRevalReplace:'A revaluation entry exists for this date. Replace it with the current figures?', fxRevalDone:'Revaluation posted, with its reversal on the next day', fxRevalRemoved:'Revaluation entry removed', copyCustomer:'Customer copy', copyShop:'Shop copy', printCopies:'Sales invoice print copies', copiesOne:'One copy', copiesTwo:'Two copies (customer + shop)', consumerNoticeOpt:'Print the consumer-rights notice on sales invoices', consumerRightsText:'Consumer rights — the consumer may exchange or return the goods within three days of purchase under the consumer protection law in force, on presenting this invoice. Warranty per the terms announced by the seller or manufacturer.',
   tHasReturnsLocked:'This invoice has returns, so its currency, rate, party and payment type cannot change', tBelowReturned:'Quantity cannot go below what was already returned — ',
   tNegStock:'Insufficient quantity: ', tRetExceeds:'Return quantity exceeds what remains on the original invoice: ', tRetNotInOrig:'Item is not on the original invoice: ',
   allowNegStock:'Allow negative stock', allowNegStockHint:'When off, any sale, issue or transfer that takes an item below zero in a warehouse is blocked.',
@@ -4686,6 +4698,8 @@ function seedAccounts(){
     ['6','601','601','601','إيرادات متنوعة','دائن','الأرباح والخسائر'],
     ['6','602','602','602','أرباح فروقات الصرف','دائن','الأرباح والخسائر'],
     ['5','513','513','513','خسائر فروقات الصرف','مدين','الأرباح والخسائر'],
+    ['6','603','603','603','أرباح فروقات صرف غير محقَّقة','دائن','الأرباح والخسائر'],
+    ['5','514','514','514','خسائر فروقات صرف غير محقَّقة','مدين','الأرباح والخسائر'],
   ];
   return rows.map((r,i)=>({num:i+1, main:r[0], sub:r[1], det1:r[2], code:r[3], name:r[4], nature:r[5], final:r[6]}));
 }
@@ -4770,7 +4784,7 @@ function defaultSettings(){ return {company:'', taxNo:'', phone:'', address:'', 
   vatEnabled:true, vatRate:15, idleMin:10, region:'', digits:'latn', accent:'', businessType:'contracting',
   map:{cash:'131', bank:'132', sales:'41', purch:'31', customers:'121', suppliers:'221', subcontractors:'222',
        wip:'125', certReceivable:'122', retentionRecv:'123', retentionPay:'223', advanceRecv:'224', advancePaid:'126', stock:'1241',
-       chequesIn:'125b', chequesOut:'223b', cogs:'42', vatOutput:'226', vatInput:'127', salesReturns:'43', stockAdj:'512', fxGain:'602', fxLoss:'513'},
+       chequesIn:'125b', chequesOut:'223b', cogs:'42', vatOutput:'226', vatInput:'127', salesReturns:'43', stockAdj:'512', fxGain:'602', fxLoss:'513', fxReval:'129', fxUGain:'603', fxULoss:'514'},
   invSeq:{salePrefix:'INV-', saleNext:1, salePad:4, purchPrefix:'BILL-', purchNext:1, purchPad:4,
           certPrefix:'IPC-', certNext:3, certPad:4, srPrefix:'SR-', srNext:1, srPad:4, prPrefix:'PR-', prNext:1, prPad:4},
   allowNegativeStock:false, pricesIncludeVat:false, salesChannel:'', sector:'', defaultUnit:'', onboarded:false }; }
@@ -4840,6 +4854,10 @@ function ensureVatCogsAccounts(){
 function ensureFxAccounts(){
   if(!accounts.find(a=>a.code==='602')){ accounts.push({num:accounts.length+1, main:'6', sub:'602', det1:'602', code:'602', name:'أرباح فروقات الصرف', nature:'دائن', final:'الأرباح والخسائر'}); }
   if(!accounts.find(a=>a.code==='513')){ accounts.push({num:accounts.length+1, main:'5', sub:'513', det1:'513', code:'513', name:'خسائر فروقات الصرف', nature:'مدين', final:'الأرباح والخسائر'}); }
+  // إعادة التقييم غير المحقَّقة: حساب مقابل مستقل في الميزانية (لا تُمسّ حسابات الجهات) + ربح/خسارة غير محقَّقين
+  if(!accounts.find(a=>a.code==='129')){ accounts.push({num:accounts.length+1, main:'1', sub:'12', det1:'12', code:'129', name:'تسوية إعادة تقييم العملات', nature:'مدين', final:'الميزانية'}); }
+  if(!accounts.find(a=>a.code==='603')){ accounts.push({num:accounts.length+1, main:'6', sub:'603', det1:'603', code:'603', name:'أرباح فروقات صرف غير محقَّقة', nature:'دائن', final:'الأرباح والخسائر'}); }
+  if(!accounts.find(a=>a.code==='514')){ accounts.push({num:accounts.length+1, main:'5', sub:'514', det1:'514', code:'514', name:'خسائر فروقات صرف غير محقَّقة', nature:'مدين', final:'الأرباح والخسائر'}); }
 }
 function ensureChequeAccounts(){
   if(!accounts.find(a=>a.code==='125b')){ accounts.push({num:accounts.length+1, main:'1', sub:'12', det1:'12', code:'125b', name:'شيكات تحت التحصيل', nature:'مدين', final:'الميزانية'}); }
@@ -7086,11 +7104,11 @@ async function deleteInvoice(id){ if(!requireDelete())return;
 }
 // حالة سداد الفواتير — بالمنطق نفسه لأعمار الذمم: المتبقي بعد التخصيصات والمرتجعات،
 // ثم تُخصم الدفعات غير المخصّصة من الأقدم أولاً.
-function partyDocRemains(partyCode){
-  const docs=openDocsFor(partyCode).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')||a.id-b.id);
+function partyDocRemains(partyCode, asOf){
+  const docs=openDocsFor(partyCode,null,asOf).filter(d=>!asOf||!d.date||d.date<=asOf).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')||a.id-b.id);
   const m={}; let docTotal=0; docs.forEach(d=>{ m[d.type+':'+d.id]=round2(d.remain); docTotal+=d.remain; });
   const acc=byCode(partyCode)||{}; const isCust=acc.det1===settings.map.customers;
-  let d=0,c=0; entries.forEach(e=>e.lines.forEach(l=>{ if(l.acc===partyCode){ d+=Math.round((+l.d||0)*100); c+=Math.round((+l.c||0)*100); } }));
+  let d=0,c=0; entries.forEach(e=>{ if(asOf && e.date && e.date>asOf) return; e.lines.forEach(l=>{ if(l.acc===partyCode){ d+=Math.round((+l.d||0)*100); c+=Math.round((+l.c||0)*100); } }); });
   const bal=(isCust?(d-c):(c-d))/100; let left=round2(docTotal-bal);
   for(const x of docs){ if(left<=0.005) break; const k=x.type+':'+x.id; const take=Math.min(left,m[k]); m[k]=round2(m[k]-take); left=round2(left-take); }
   return m;
@@ -10030,7 +10048,77 @@ function renderFx(){
   $('fxC1a').textContent=settings.cur1; $('fxC2a').textContent=settings.cur2;
   fxConvert();
   const h=[...(settings.fxHistory||[])].reverse();
+  if($('fxRvDate') && !$('fxRvDate').value) $('fxRvDate').value=todayISO();
+  if($('fxRvRate') && !$('fxRvRate').value) $('fxRvRate').value=settings.fxRate;
+  renderFxReval();
   $('fxHistory').innerHTML = h.length ? `<table><thead><tr><th>${t('date')}</th><th class="num">1 ${settings.cur2} =</th></tr></thead><tbody>${h.map(r=>`<tr><td>${dateFmt(r.date)}</td><td class="num">${fmt(r.rate)} ${settings.cur1}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">'+t('noFxHist')+'</div>';
+}
+// ——— إعادة تقييم الأرصدة بالعملة الثانية (فروقات صرف غير محقَّقة) ———
+// لكل فاتورة آجلة بالعملة الثانية ما زال عليها متبقٍّ في تاريخ التقرير: المتبقّي بالعملة الأساسية (بسعرها الأصلي)
+// مقابل قيمته بسعر الصرف المدخل. الفرق ربح/خسارة غير محقَّق. القيد يمرّ بحساب مقابل مستقل (129) ولا يمسّ حسابات
+// الجهات، فيبقى المتبقّي وأعمار الذمم كما هي، ويُعكس في اليوم التالي فلا يتراكم مع الفرق المحقَّق عند السداد.
+function fxRevalRows(asOf, rate){
+  const R=+rate||0; const rows=[]; const cache={};
+  invoices.filter(i=>i.cur==='2' && i.pay==='credit' && i.party && !isReturnType(i.type) && (!i.date||i.date<=asOf)).forEach(inv=>{
+    const m=cache[inv.party]||(cache[inv.party]=partyDocRemains(inv.party, asOf));
+    const remBase=round2(m['inv:'+inv.id]||0); if(remBase<=0.005) return;
+    const r0=+inv.rate||0; if(!(r0>0)) return;
+    const acc=byCode(inv.party)||{}; const isCust=acc.det1===settings.map.customers;
+    const remCur=remBase/r0, newBase=round2(remCur*R), diff=round2(newBase-remBase);
+    rows.push({inv, party:inv.party, isCust, r0, remCur:round2(remCur), remBase, newBase, gain:round2(isCust?diff:-diff)});
+  });
+  return rows;
+}
+function fxRevalEntries(asOf){ return entries.filter(e=>e.fxReval===asOf); }
+function renderFxReval(){
+  const host=$('fxRevalTable'); if(!host) return;
+  const asOf=$('fxRvDate').value||todayISO(), R=+$('fxRvRate').value||0;
+  const foot=$('fxRevalFoot');
+  if(!settings.cur2 || settings.cur2===settings.cur1){ host.innerHTML='<div class="empty">'+t('fxRevalNoCur2')+'</div>'; foot.innerHTML=''; return; }
+  const rows=fxRevalRows(asOf, R);
+  if(!rows.length){ host.innerHTML='<div class="empty">'+t('fxRevalNone')+'</div>'; foot.innerHTML=''; return; }
+  let tot=0; const c1=esc(settings.cur1), c2=esc(settings.cur2);
+  const body=rows.map(x=>{ tot+=x.gain; const nm=(byCode(x.party)||{}).name||x.party;
+    return `<tr><td>${invLink(x.inv)}</td><td>${accLink(x.party,nm)}</td><td>${esc(t(x.isCust?'customer':'supplier'))}</td><td class="num">${fmt(x.remCur)} ${c2}</td><td class="num">@${fmt(x.r0)}</td><td class="num">${fmt(x.remBase)}</td><td class="num">${fmt(x.newBase)}</td><td class="num" style="color:${x.gain>=0?'var(--green)':'var(--pom)'};font-weight:700">${x.gain>=0?'':'−'}${fmt(Math.abs(x.gain))}</td></tr>`; }).join('');
+  tot=round2(tot);
+  host.innerHTML=`<table><thead><tr><th>${t('invoice')}</th><th>${t('party')}</th><th>${t('type')}</th><th class="num">${t('fxRevalRemCur')}</th><th class="num">${t('fxRevalOrigRate')}</th><th class="num">${t('fxRevalBook')} (${c1})</th><th class="num">${t('fxRevalNow')} (${c1})</th><th class="num">${t('fxRevalDiff')}</th></tr></thead><tbody>${body}</tbody>
+    <tfoot><tr><td colspan="7">${t(tot>=0?'fxRevalNetGain':'fxRevalNetLoss')}</td><td class="num" style="font-weight:800;color:${tot>=0?'var(--green)':'var(--pom)'}">${fmt(Math.abs(tot))} ${c1}</td></tr></tfoot></table>`;
+  const done=fxRevalEntries(asOf).length;
+  foot.innerHTML=(done?`<span class="chip on">${ico('check')} ${esc(t('fxRevalPosted'))}</span>`:'')+
+    (can('write') && Math.abs(tot)>0.005 && R>0 ? `<button class="btn btn-primary" onclick="postFxReval()">${ico('exchange')} ${esc(t(done?'fxRevalRepost':'fxRevalPost'))}</button>`:'')+
+    (can('write') && done ? `<button class="btn btn-ghost" onclick="unpostFxReval()">${esc(t('fxRevalUnpost'))}</button>`:'');
+}
+// قيد إعادة التقييم بتاريخ D وعكسه بتاريخ D+1. يُستبدل أي قيد سابق للتاريخ نفسه.
+function fxRevalBuild(asOf, rate){
+  const rows=fxRevalRows(asOf, rate); const net=round2(rows.reduce((s,x)=>s+x.gain,0));
+  if(Math.abs(net)<=0.005) return null;
+  const M=settings.map, adj=M.fxReval||'129', ug=M.fxUGain||'603', ul=M.fxULoss||'514';
+  const note=t('fxRevalNote')+' '+asOf+' @'+round2(+rate);
+  const main = net>0 ? [{acc:adj,d:net,c:0,note},{acc:ug,d:0,c:net,note}] : [{acc:ul,d:-net,c:0,note},{acc:adj,d:0,c:-net,note}];
+  const rnote=t('fxRevalRevNote')+' '+asOf;
+  const rev=main.map(l=>({acc:l.acc,d:l.c,c:l.d,note:rnote}));
+  return {net, main, rev, note, rnote};
+}
+async function postFxReval(){ if(!requireWrite()) return;
+  ensureFxAccounts();
+  const asOf=$('fxRvDate').value||todayISO(), R=+$('fxRvRate').value||0;
+  if(!(R>0)) return toastErr(t('badValue')+t('fxRevalRate'));
+  if(badDate(asOf)) return toastErr(t('badDateMsg'));
+  const b=fxRevalBuild(asOf, R); if(!b) return toastErr(t('fxRevalNone'));
+  if(fxRevalEntries(asOf).length && !await uiConfirm(t('fxRevalReplace'))) return;
+  entries=entries.filter(e=>e.fxReval!==asOf);
+  let id=entries.length?Math.max(...entries.map(e=>e.id))+1:1;
+  entries.push({id:id++, date:asOf, desc:b.note, fxReval:asOf, fxRate:R, lines:b.main});
+  entries.push({id:id, date:isoAddDays(asOf,1), desc:b.rnote, fxReval:asOf, fxRevRev:true, lines:b.rev});
+  logAudit('create','entry',b.note+' — '+fmt(b.net));
+  persist(); renderAll(); toast(t('fxRevalDone'));
+}
+async function unpostFxReval(){ if(!requireWrite()) return;
+  const asOf=$('fxRvDate').value||todayISO(); const ex=fxRevalEntries(asOf); if(!ex.length) return;
+  if(!await uiConfirm(t('fxRevalUnpost')+'؟')) return;
+  ex.forEach(e=>toTrash('entry',e,String(e.id)));
+  entries=entries.filter(e=>e.fxReval!==asOf); logAudit('delete','entry',t('fxRevalNote')+' '+asOf);
+  persist(); renderAll(); toast(t('fxRevalRemoved'));
 }
 function fxPreview(){ /* تحديث آني اختياري */ }
 function saveFx(){ if(!requireSettings())return;
@@ -10959,7 +11047,7 @@ document.addEventListener('keydown', e=>{
 });
 window.addEventListener('beforeunload', e=>{ if(dirty && !fileHandle){ e.preventDefault(); e.returnValue=''; } });
 
-function seedAll(){ accounts=seedAccounts(); entries=seedEntries(); items=seedItems(); warehouses=seedWarehouses(); stockMoves=seedStockMoves(); invoices=[]; projects=seedProjects(); certificates=seedCertificates(); subcontracts=seedSubcontracts(); projectCosts=seedProjectCosts(); costCenters=seedCostCenters(); cheques=seedCheques(); vouchers=[]; advances=[]; ensureChequeAccounts(); ensureVatCogsAccounts(); }
+function seedAll(){ accounts=seedAccounts(); entries=seedEntries(); items=seedItems(); warehouses=seedWarehouses(); stockMoves=seedStockMoves(); invoices=[]; projects=seedProjects(); certificates=seedCertificates(); subcontracts=seedSubcontracts(); projectCosts=seedProjectCosts(); costCenters=seedCostCenters(); cheques=seedCheques(); vouchers=[]; advances=[]; ensureChequeAccounts(); ensureVatCogsAccounts(); ensureFxAccounts(); }
 
 /* تمّ نقل كتلة الإقلاع (init) إلى نهاية السكربت لضمان تعريف كل الثوابت/الدوال قبل تشغيلها */
 
@@ -10981,7 +11069,7 @@ async function aesDecrypt(key, obj){ const pt=await crypto.subtle.decrypt({name:
 async function sha256Hex(str){ const h=await crypto.subtle.digest('SHA-256', enc.encode(str)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
 /* ---------- إصدار المنتج (لتمييز أحدث نسخة عند التوزيع) ---------- */
-const APP_VERSION='1.3';
+const APP_VERSION='1.4';
 const APP_BUILD='2026-12-06';
 /* ---------- ترخيص الجهاز الإجباري (مستقل عن الأمان) ---------- */
 const LIC_KEY='contracting_license_v1';
@@ -12628,7 +12716,7 @@ function syncApplyRemote(ops){ let n=0; const me=dev().id;
 function syncAfterChange(){
   items.forEach(it=>{ if(it.kind==='item'){ if(it.firstBuy==null) it.firstBuy=+it.buy||0; if(it.lastBuy==null) it.lastBuy=+it.buy||0; if(it.avgBuy==null) it.avgBuy=+it.buy||0; if(it.qtyAcc==null) it.qtyAcc=0; } });
   ['invoices','vouchers','stockMoves','entries','accounts','items'].forEach(e=>{ const a=syncArr(e); if(e!=='accounts') a.sort((x,y)=>(+x.id||0)-(+y.id||0)); });
-  syncBumpSeqs(); try{ ensureChequeAccounts(); ensureVatCogsAccounts(); }catch(e){}
+  syncBumpSeqs(); try{ ensureChequeAccounts(); ensureVatCogsAccounts(); ensureFxAccounts(); }catch(e){}
   if(invoices.length) recomputeInvoices(); else { entries=entries.filter(e=>!e.invId && !e.mvGen); stockMoves=stockMoves.filter(m=>!m.invId); }
   writeLocalSnapshot(); if(typeof autoWrite==='function' && fileHandle && !isViewerDevice()) autoWrite();
   try{ applySettingsToUI(); }catch(e){}
@@ -13425,6 +13513,6 @@ document.addEventListener('click', e=>{ const tb=e.target.closest('#invTabs butt
 })();
 
 </script>
-<script id="asasInt">const APP_INTEGRITY={sha256:'743b25000040a98a8916c4dfc94c617c965a1bee4279cbe3067d8b6e01e31cdc',sig:'5455C41C0908FB98B501390AF4F087622A2053901D3C83E59CFE7D25277D0FD390367A1E45A48FB9075D53A830F5BF67A997814DEF59025734A477DF79638142'};</script>
+<script id="asasInt">const APP_INTEGRITY={sha256:'7393d37b5a07a3991281adf8422891171ff31dfd6f233c695de92625be3a1863',sig:'F1F463382B24C98F2E96160CE65A530CA575A27B126BE563CCC00FBC0AE847B937F54880FE4ACECB6530E0C228586091CE70AD41FA859B46AB3BAECD27C692C0'};</script>
 </body>
 </html>
