@@ -1,11 +1,11 @@
 {
-  "version": "1.7",
+  "version": "1.8",
   "build": "2026-12-06",
   "date": "2026-12-06",
-  "sha256": "b82fb7c834f371ebf4f813a45883449d01871ce3ac67175d23a242c40ad21da8",
-  "size": 1368678,
-  "sig": "FE31803E463B1642133CA70DE7DE198D3ABCBAAFD1F00ABCC365CAE41C2987034B4CFD9278B45348B1B1E9D6049F6728FEFE453834B1663B264AB2ECF343728C",
-  "notes_ar": "إرسال الفاتورة وعرض السعر وكشف الحساب للعميل PDF (مشاركة، واتساب، حفظ، طباعة)، ورابط تنزيل تطبيق أندرويد من الجهاز الرئيسي.",
-  "notes_en": "Send invoices, quotations and statements to customers as PDF (share, WhatsApp, save, print), and an Android app download link from the main device.",
+  "sha256": "7c21b2cef8773064548f60f5244a91ad0722987acb1ada3e795f04cb5cfb9ba7",
+  "size": 1368691,
+  "sig": "44AFF4E89605473976D6B72DDAEEA186F9297D2D469EC616417A8A6D2D3B7AA0B655F294CA3BAF102697EBE28F27186D0632FD95CAA059B939AA6640EED57A10",
+  "notes_ar": "زر واتساب للدعم في أداة الإبلاغ عن المشاكل والاقتراحات.",
+  "notes_en": "WhatsApp support button in the problem and suggestion report tool.",
   "file": "ASAS_Books.html"
 }

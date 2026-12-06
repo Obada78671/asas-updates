@@ -5454,7 +5454,7 @@ function checkBackupReminder(){
 const DESK=(typeof window!=='undefined' && window.asasDesktop) || null;
 const UPDATE_URL='https://obada78671.github.io/asas-updates/';
 // قنوات الدعم في أداة الإبلاغ (تُترك فارغة فتختفي أزرارها): رقم واتساب بالصيغة الدولية بلا +، وبريد الدعم
-const SUPPORT_WHATSAPP='';
+const SUPPORT_WHATSAPP='+971507432345';
 const SUPPORT_EMAIL='';
 const UPD_CHECK_KEY='asas_update_check_v1';
 let UPDATE_INFO=null;
@@ -11901,7 +11901,7 @@ async function aesDecrypt(key, obj){ const pt=await crypto.subtle.decrypt({name:
 async function sha256Hex(str){ const h=await crypto.subtle.digest('SHA-256', enc.encode(str)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
 /* ---------- إصدار المنتج (لتمييز أحدث نسخة عند التوزيع) ---------- */
-const APP_VERSION='1.7';
+const APP_VERSION='1.8';
 const APP_BUILD='2026-12-06';
 /* ---------- ترخيص الجهاز الإجباري (مستقل عن الأمان) ---------- */
 const LIC_KEY='contracting_license_v1';
@@ -14867,6 +14867,6 @@ document.addEventListener('click', e=>{ const tb=e.target.closest('#invTabs butt
 })();
 
 </script>
-<script id="asasInt">const APP_INTEGRITY={sha256:'67b3bf1823f07be267007bc17ce16b8883860f49ee767356ce5b770e6823112a',sig:'D1D401AC6FAF7475D5E22DD29FB46BB76BDF0282C32BBCA4473BF711E0A8F432CE84F439DEE1D63075207C4452C926DEE83F4A2A700E73D1E649E5C18D790A6C'};</script>
+<script id="asasInt">const APP_INTEGRITY={sha256:'83f58a860cf9bb33eb3e46f43de2a294069d0b9356cc7c2d97e03afc815852b8',sig:'D1F40F6CE54DF0A74CDA962F6154C29A1279C3AE884CB486D2A10633E397934FF2E91240AE61BD20774C4AA8B3811CC81F0721B2BBDA6931A9C601ECB5003233'};</script>
 </body>
 </html>
