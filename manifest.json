@@ -1,11 +1,11 @@
 {
-  "version": "2.0",
+  "version": "2.1",
   "build": "2026-12-07",
   "date": "2026-12-07",
-  "sha256": "5b0b87e8a8da380ce112d0f5315d270bff8fcee094430652c0cf487ce0710203",
-  "size": 1794145,
-  "sig": "095DED711B6236F46583B927411A70D8DB513EC94ACE5F36B9E09A4C070339BBF910777574C05D54E6FEA5A0088358D78937ACDF9263FDE32A546BA7C6D803D2",
-  "notes_ar": "معاينة للبرنامج قبل التفعيل، ونافذة «نسختك» بعد إدخال المفتاح تعرض ما تشمله نسختك وما تضيفه الترقية. شجرة الحسابات المعتمدة حسب الدولة (سوريا، تركيا، لبنان، السعودية، قطر، الإمارات). قطاع المواد الصحية، وصور حقيقية لشاشة الدخول حسب نشاط المنشأة.",
-  "notes_en": "Preview before activation, and a «Your edition» window after entering the key showing what your edition includes and what an upgrade adds. Country charts of accounts (Syria, Turkey, Lebanon, Saudi Arabia, Qatar, UAE). Sanitary-ware sector, and real photos on the login screen by business type.",
+  "sha256": "c27f8b46a58a68dcae66eea432a693007ce9208acbbde0005bf7a98dd2f1ee03",
+  "size": 1881697,
+  "sig": "5BC590F1A91B3786D564E5CFEDD949FE825F9EE4BBF22FEB6DC585A6410A78CAFF141D8E92E2690C4652665F9CD521A1CDE0C855FE528C1F647A7F12BDAEAEFF",
+  "notes_ar": "خمسة نماذج جديدة لعرض السعر (الغلاف، الختم، المسار، نصفان، الخطاب)، ولون مستقل لكل نوع مستند: البيع والمرتجع وعرض السعر. مرتجع المبيعات يأخذ تصميم الفاتورة. تنبيهات أوضح ورسائل خطأ تشرح السبب والخطوة التالية، وتباين أفضل للنصوص. ربط الترخيص بالحاسوب، وخادم المزامنة للشبكة المحلية فقط.",
+  "notes_en": "Five new quotation templates (Cover, Stamp, Path, Split, Letter) and a separate colour for each document kind: sale, return and quotation. Sales returns follow the invoice design. Clearer notifications and error messages that explain the cause and next step, and better text contrast. License bound to the computer; sync server limited to the local network.",
   "file": "ASAS_Books.html"
 }
