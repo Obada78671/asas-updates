@@ -1,11 +1,11 @@
 {
-  "version": "1.9",
-  "build": "2026-12-06",
-  "date": "2026-12-06",
-  "sha256": "be52b5b7865a40be73f7d94dd6899951c070b10ef505ea2f68ecbf8644bfe452",
-  "size": 1368714,
-  "sig": "352F28805ECD4DCB95884A2CFF46E8F49B28578CCCC1D235D7ADC03A48BFE90DDD4C2B8AAC81B8AF1112B114560D19F01C8079DDEF052B2847B39DC4A64C61A6",
-  "notes_ar": "زر البريد للدعم في أداة الإبلاغ عن المشاكل والاقتراحات.",
-  "notes_en": "Email support button in the problem and suggestion report tool.",
+  "version": "2.0",
+  "build": "2026-12-07",
+  "date": "2026-12-07",
+  "sha256": "5b0b87e8a8da380ce112d0f5315d270bff8fcee094430652c0cf487ce0710203",
+  "size": 1794145,
+  "sig": "095DED711B6236F46583B927411A70D8DB513EC94ACE5F36B9E09A4C070339BBF910777574C05D54E6FEA5A0088358D78937ACDF9263FDE32A546BA7C6D803D2",
+  "notes_ar": "معاينة للبرنامج قبل التفعيل، ونافذة «نسختك» بعد إدخال المفتاح تعرض ما تشمله نسختك وما تضيفه الترقية. شجرة الحسابات المعتمدة حسب الدولة (سوريا، تركيا، لبنان، السعودية، قطر، الإمارات). قطاع المواد الصحية، وصور حقيقية لشاشة الدخول حسب نشاط المنشأة.",
+  "notes_en": "Preview before activation, and a «Your edition» window after entering the key showing what your edition includes and what an upgrade adds. Country charts of accounts (Syria, Turkey, Lebanon, Saudi Arabia, Qatar, UAE). Sanitary-ware sector, and real photos on the login screen by business type.",
   "file": "ASAS_Books.html"
 }

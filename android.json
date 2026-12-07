@@ -1,13 +1,13 @@
 {
   "app": "com.asas.books",
-  "version": "1.9.0",
-  "versionCode": 6,
-  "size": 31593327,
-  "sha256": "1d561f203e778c42665eb199b3d42003121a8a952388cfa009c4a8ce08d87b9e",
+  "version": "2.0.0",
+  "versionCode": 7,
+  "size": 31896639,
+  "sha256": "ab6a6266f51bbff640751eae688d61ec3d3a93ac933e0489b98ef25b1f771e66",
   "cert": "0f06a849c1556fe430d6340e467e9da04a69ed3a45672ca98909753aeb9339eb",
   "apk": "ASAS_Books.apk",
-  "notes_ar": "الإصدار 1.9: زرا واتساب والبريد للدعم في أداة الإبلاغ.",
-  "notes_en": "Version 1.9: WhatsApp and email support buttons in the report tool.",
-  "date": "2026-12-06",
-  "sig": "1c813106c4be07c5432b113ebbcb360e68b45574e503cacc921ca1dc4eb4a79579ef888708996c253490b31fa06d512add93a06d292a06393e16b73e5011bcbe"
+  "notes_ar": "الإصدار 2.0: معاينة قبل التفعيل، ونافذة «نسختك»، وشجرة الحسابات حسب الدولة، وصور حقيقية لشاشة الدخول.",
+  "notes_en": "Version 2.0: preview before activation, «Your edition» window, country charts of accounts, and real login photos.",
+  "date": "2026-12-07",
+  "sig": "d39fe34004ff91ed4a13f0cb04224b957709699ae290c549b4e247956dd1e2145b045267ea25a7a274f547c51233256e572afd121f396d535f48481dfcad7a7d"
 }
