@@ -1,11 +1,11 @@
 {
-  "version": "2.1",
+  "version": "2.2",
   "build": "2026-12-07",
   "date": "2026-12-07",
-  "sha256": "c27f8b46a58a68dcae66eea432a693007ce9208acbbde0005bf7a98dd2f1ee03",
-  "size": 1881697,
-  "sig": "5BC590F1A91B3786D564E5CFEDD949FE825F9EE4BBF22FEB6DC585A6410A78CAFF141D8E92E2690C4652665F9CD521A1CDE0C855FE528C1F647A7F12BDAEAEFF",
-  "notes_ar": "خمسة نماذج جديدة لعرض السعر (الغلاف، الختم، المسار، نصفان، الخطاب)، ولون مستقل لكل نوع مستند: البيع والمرتجع وعرض السعر. مرتجع المبيعات يأخذ تصميم الفاتورة. تنبيهات أوضح ورسائل خطأ تشرح السبب والخطوة التالية، وتباين أفضل للنصوص. ربط الترخيص بالحاسوب، وخادم المزامنة للشبكة المحلية فقط.",
-  "notes_en": "Five new quotation templates (Cover, Stamp, Path, Split, Letter) and a separate colour for each document kind: sale, return and quotation. Sales returns follow the invoice design. Clearer notifications and error messages that explain the cause and next step, and better text contrast. License bound to the computer; sync server limited to the local network.",
+  "sha256": "9d480b2980d57f857fb5b1d12bf8e30704e3e91d7d998401b77b669a68502d74",
+  "size": 1956662,
+  "sig": "EDEFD952E655C938C177D90E4AEFF1F9DF6BFD929371082193A0D87231AD6566A2D7CB0CFF9D060403C341CDFBC2E75FD1CCD4533DCEF23ACCB76C08D4A93950",
+  "notes_ar": "البيع بالتقسيط: عقود بجدول أقساط ودفعة أولى، وصفحة للتسليمات، وتقارير العقود حسب المندوب والمنطقة والشهر. وصار البرنامج يرسل للدعم الفني سجل الأخطاء التقنية وحده (بلا أي بيانات محاسبية)، ويمكن إيقافه من الإعدادات.",
+  "notes_en": "Instalment sales: contracts with a payment schedule and down payment, a deliveries page, and contract reports by sales rep, area and month. The app now sends a technical error log to support automatically (no accounting data); it can be turned off in Settings.",
   "file": "ASAS_Books.html"
 }
