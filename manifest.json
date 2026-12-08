@@ -1,11 +1,11 @@
 {
-  "version": "2.2",
-  "build": "2026-12-07",
-  "date": "2026-12-07",
-  "sha256": "9d480b2980d57f857fb5b1d12bf8e30704e3e91d7d998401b77b669a68502d74",
-  "size": 1956662,
-  "sig": "EDEFD952E655C938C177D90E4AEFF1F9DF6BFD929371082193A0D87231AD6566A2D7CB0CFF9D060403C341CDFBC2E75FD1CCD4533DCEF23ACCB76C08D4A93950",
-  "notes_ar": "البيع بالتقسيط: عقود بجدول أقساط ودفعة أولى، وصفحة للتسليمات، وتقارير العقود حسب المندوب والمنطقة والشهر. وصار البرنامج يرسل للدعم الفني سجل الأخطاء التقنية وحده (بلا أي بيانات محاسبية)، ويمكن إيقافه من الإعدادات.",
-  "notes_en": "Instalment sales: contracts with a payment schedule and down payment, a deliveries page, and contract reports by sales rep, area and month. The app now sends a technical error log to support automatically (no accounting data); it can be turned off in Settings.",
+  "version": "2.3",
+  "build": "2026-12-08",
+  "date": "2026-12-08",
+  "sha256": "7ee5d4d46849da52b3db36f764f9b0a9116cc2e2fe5f6767f3531b99be79220a",
+  "size": 1956824,
+  "sig": "C3FB39E95702C850D4D1DBEABFA8EC102A1CD73AB5CE090398C2A29ADF014CD9B28A0EE9D436782EE0CB45F7551ED8E23CD8DE2278920B351F6C6AC3589B2AA6",
+  "notes_ar": "قسم جديد «العقود والتقسيط» يجمع العقود والتسليمات وتقارير العقود",
+  "notes_en": "New Contracts & Instalments section grouping contracts, deliveries and contract reports",
   "file": "ASAS_Books.html"
 }
