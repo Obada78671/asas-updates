@@ -1,11 +1,11 @@
 {
-  "version": "2.6",
+  "version": "2.7",
   "build": "2026-12-09",
   "date": "2026-12-09",
-  "sha256": "a9278cbd748aa47fb272ac1955da592d3b15628595e47a2672287d871631291e",
-  "size": 2056639,
-  "sig": "4E07E1571DFB884E16ACA0EF6537DD9132CF8651E7FCB5B01FC989353D6D9D3B7D389258C7557B766A6D2AF018A413AA6A77BB197140D7FE466A8EAB13D659A5",
-  "notes_ar": "تحسينات في الثبات والأمان: حماية أقوى من حقن النصوص، حماية البيانات المشفّرة إن تلف ملف الأمان، نسخة احتياطية مضمونة قبل الاسترجاع، إيقاف المزامنة عند الخروج، وحدود أدق للخادم.",
-  "notes_en": "Stability and security improvements: stronger text-injection protection, encrypted data protected if the security file is damaged, guaranteed backup before restore, sync stops on sign-out, and tighter server limits.",
+  "sha256": "a6443da29e9560b8e4d5932f1669cab5f66c6b9f0d9e696ff94eae0a25c6260c",
+  "size": 2410547,
+  "sig": "267D3A52F1DB9999C911790B948606D0F6084F5448C698273109606D5CB9410842AFCD598C1253E30764E70ACB6E0791E715C2213E984F90283BBCA46B682E13",
+  "notes_ar": "الخطوط صارت مضمّنة في البرنامج: تعمل بلا إنترنت وبشكل أوضح وأسرع، وملفات PDF تخرج بالخط الأصلي.",
+  "notes_en": "Fonts are now built into the program: they work offline, look sharper and load faster, and PDF files use the original font.",
   "file": "ASAS_Books.html"
 }
