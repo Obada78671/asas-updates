@@ -149,6 +149,7 @@ label{font-size:12px;font-weight:700;display:block;margin-bottom:4px}
 .entry-total .badge.ok{background:var(--green-soft);color:#4dbd87}
 .entry-total .badge.bad{background:var(--pom-soft);color:#d4577a}
 .modal-bg{position:fixed;inset:0;background:rgba(10,16,28,.55);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:36px 16px;overflow:auto}
+#cbkModal{z-index:58} /* نافذة الاسترجاع تُفتح فوق نافذة الترحيب */
 .modal-bg.open{display:flex}
 .modal{background:var(--card);border:1px solid var(--line);border-radius:16px;width:100%;max-width:820px;box-shadow:0 18px 50px rgba(0,0,0,.35);animation:fade .2s}
 .modal .modal-head{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
@@ -2563,6 +2564,35 @@ html[data-theme="dark"] :is(td,.mc-x) .btn-danger.btn-sm:hover{color:#F08A9C!imp
 :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not(:focus):not(:disabled):hover{border-color:var(--line2,var(--line))}
 input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 78%,transparent);opacity:1}
 ::selection{background:color-mix(in srgb,var(--pill-bg) 22%,transparent)}
+/* ===== ASAS VMSG — رسائل البائع ===== */
+.vmsg-bar{display:flex;align-items:center;gap:10px;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:13px;background:color-mix(in srgb,var(--vc,var(--navy)) 10%,var(--card));border:1px solid color-mix(in srgb,var(--vc,var(--navy)) 40%,transparent);color:var(--ink)}
+.vmsg-bar .ic{color:var(--vc,var(--navy));flex:none;width:18px;height:18px}
+.vmsg-bar .vm-t{flex:1;min-width:0;white-space:pre-wrap;line-height:1.6}
+.vmsg-bar .vm-b{display:flex;gap:6px;flex:none}
+.vm-warn{--vc:var(--warn)} .vm-danger{--vc:var(--pom)} .vm-info{--vc:var(--navy)}
+.vm-list{display:flex;flex-direction:column;gap:10px}
+.vm-item{border:1px solid var(--line);border-inline-start:4px solid var(--vc,var(--navy));border-radius:12px;padding:10px 12px;background:var(--card)}
+.vm-item .vm-d{font-size:11px;color:var(--muted);margin-bottom:4px}
+.vm-item .vm-t{white-space:pre-wrap;line-height:1.7;font-size:13px}
+.vm-item.vm-new{box-shadow:0 0 0 2px color-mix(in srgb,var(--vc,var(--navy)) 25%,transparent)}
+.vm-count{display:inline-block;min-width:18px;padding:0 5px;margin-inline-start:6px;border-radius:9px;background:var(--pom);color:#fff;font-size:11px;line-height:18px;text-align:center}
+/* ===== ASAS MTO — مصدر السطر: من المخزون / حسب الطلب ===== */
+.iv-src{display:inline-flex;align-items:center;gap:4px;margin-inline-start:6px;padding:1px 8px;border-radius:999px;border:1px solid var(--line,#d9dee5);background:transparent;color:var(--muted,#5b6472);font:inherit;font-size:11px;line-height:18px;cursor:pointer;white-space:nowrap}
+.iv-src:hover,.iv-src:focus-visible{border-color:var(--navy,#0f766e);color:var(--ink,#1d2430)}
+.iv-src.on{background:color-mix(in srgb,var(--warn,#b45309) 14%,transparent);border-color:color-mix(in srgb,var(--warn,#b45309) 45%,transparent);color:var(--warn,#b45309);font-weight:600}
+.mto-chip{display:inline-block;padding:0 7px;border-radius:999px;font-size:11px;line-height:18px;margin-inline-start:4px;background:color-mix(in srgb,var(--warn,#b45309) 13%,transparent);color:var(--warn,#b45309)}
+.mto-chip.ok{background:color-mix(in srgb,var(--green,#047857) 13%,transparent);color:var(--green,#047857)}
+.mto-chip.mid{background:color-mix(in srgb,var(--blue,#1d4ed8) 12%,transparent);color:var(--blue,#1d4ed8)}
+#contractsTable td.ct-cust{min-width:160px}
+#contractsTable td.ct-act{min-width:190px;max-width:270px;white-space:normal}
+#contractsTable td.ct-act .btn{margin:2px 0}
+#contractsTable .st-pill,#contractsTable .mto-chip{white-space:nowrap}
+#contractsTable td{vertical-align:middle}
+.mto-chip.late{background:color-mix(in srgb,var(--pom,#d6455d) 14%,transparent);color:var(--pom,#d6455d)}
+#ctLines .ct-ws{min-width:110px} #ctLines .ct-wscost{width:90px} #ctLines .ct-wsdue{width:130px}
+#ctLines .ct-mto{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px} #ctLines tr:not(.ct-o) .ct-mto{display:none}
+.sl-res{font-size:12px;color:var(--warn,#b45309)}
+.sl-res{margin:4px 0}.sk-held{display:block;margin:2px 0 0;font-size:11.5px}
 </style>
 </head>
 <body>
@@ -2741,6 +2771,7 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 78
             <button role="menuitem" onclick="toggleDense()" id="denseBtn"><svg class="ic"><use href="#i-list"/></svg><span data-i18n="denseToggle"></span></button>
             <button role="menuitem" onclick="toggleTheme()" id="themeBtn"><svg class="ic"><use href="#i-moon"/></svg></button>
             <button role="menuitem" onclick="toggleLang()" id="langBtn">EN</button>
+            <button role="menuitem" onclick="openVmsg()" id="vmsgBtn" style="display:none"><svg class="ic"><use href="#i-bell"/></svg><span data-i18n="vmTitle"></span><span class="vm-count" id="vmsgCount" style="display:none"></span></button>
             <button role="menuitem" onclick="openAbout()" id="aboutBtn"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="abTitle"></span></button>
           </div></div>
         <button class="icon-btn logout-btn" onclick="doLogout()" id="logoutBtn" style="display:none"><svg class="ic"><use href="#i-logout"/></svg></button>
@@ -2749,6 +2780,7 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 78
 
     <div class="subnav" id="subNav" role="tablist" style="display:none"></div>
     <div class="license-banner" id="licenseBanner" style="display:none"></div>
+    <div class="vmsg-bar" id="vmsgBar" role="status" style="display:none"></div>
 
     <section class="page active" id="page-dashboard">
       <div class="page-head">
@@ -3571,6 +3603,14 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 78
           <div class="card-head"><h3 data-i18n="elogTitle"></h3></div>
           <div class="card-body" id="elogCardBody"></div>
         </div>
+        <div class="card" id="cbkCard">
+          <div class="card-head"><h3 data-i18n="cbkTitle"></h3></div>
+          <div class="card-body" id="cbkCardBody"></div>
+        </div>
+        <div class="card" id="cbotCard">
+          <div class="card-head"><h3 data-i18n="cbotTitle"></h3></div>
+          <div class="card-body" id="cbotCardBody"></div>
+        </div>
         <div class="card" id="syncCard">
           <div class="card-head"><h3 data-i18n="syCardTitle"></h3></div>
           <div class="card-body">
@@ -3855,6 +3895,7 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 78
           <div class="field"><label data-i18n="sellPrice"></label><input type="number" step="any" min="0" id="itSell"></div>
           <div class="field"><label data-i18n="minQty"></label><input type="number" step="any" min="0" id="itMinQty"></div>
         </div>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin:2px 0 10px;font-size:12.5px"><input type="checkbox" id="itMto" style="width:auto"> <span data-i18n="itemMto"></span></label>
         <div class="form-grid">
           <div class="field"><label data-i18n="firstBuy"></label><input type="number" step="any" min="0" id="itFirstBuy"></div>
           <div class="field"><label data-i18n="lastBuy"></label><input type="number" step="any" min="0" id="itLastBuy"></div>
@@ -4239,6 +4280,15 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 78
   </div>
 </div>
 
+<!-- رسائل البائع -->
+<div class="modal-bg" id="vmsgModal">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-head"><h3 data-i18n="vmTitle"></h3><button class="x" onclick="closeModal('vmsgModal')"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="modal-body"><div class="vm-list" id="vmsgList"></div></div>
+    <div class="modal-foot"><button class="btn btn-primary" onclick="closeModal('vmsgModal')" data-i18n="close"></button></div>
+  </div>
+</div>
+
 <!-- تفعيل الترخيص -->
 <div class="modal-bg" id="activateModal">
   <div class="modal" style="max-width:460px">
@@ -4276,6 +4326,13 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 78
 </div>
 
 <!-- وضع المعاينة: ترحيب قبل التفعيل -->
+<div class="modal-bg" id="cbkModal">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-head"><h3><svg class="ic"><use href="#i-database"/></svg> <span id="cbkMTitle"></span></h3><button class="x" onclick="closeModal('cbkModal')"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="modal-body" id="cbkMBody"></div>
+    <div class="modal-foot" id="cbkMFoot"></div>
+  </div>
+</div>
 <div class="modal-bg" id="pvModal">
   <div class="modal pv" style="max-width:680px">
     <div class="modal-head"><h3 id="pvTitle"></h3><button class="x" onclick="closeModal('pvModal')"><svg class="ic"><use href="#i-x"/></svg></button></div>
@@ -4414,8 +4471,8 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 78
     <div class="modal-head"><h3 id="contractModalTitle"></h3><button class="x" onclick="closeModal('contractModal')"><svg class="ic"><use href="#i-x"/></svg></button></div>
     <div class="modal-body">
       <div class="form-grid">
-        <div class="field"><label data-i18n="ctNo"></label><input id="ctNo" dir="ltr" readonly style="background:var(--soft)"></div>
-        <div class="field"><label data-i18n="date"></label><input type="date" id="ctDate"></div>
+        <div class="field"><label data-i18n="ctNo"></label><input id="ctrNo" dir="ltr" readonly style="background:var(--soft)"></div>
+        <div class="field"><label data-i18n="date"></label><input type="date" id="ctrDate"></div>
         <div class="field"><label data-i18n="customer"></label><select id="ctParty" onchange="ctPartyChanged()"></select></div>
         <div class="field"><label data-i18n="ctRep"></label><input id="ctRep" list="ctRepList" autocomplete="off"><datalist id="ctRepList"></datalist></div>
       </div>
@@ -4429,7 +4486,7 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 78
         <div class="field" id="ctRateField" style="display:none"><label data-i18n="exRate"></label><input type="number" step="any" min="0" id="ctRate" oninput="ctRecalc()"></div>
       </div>
       <div class="ct-sec"><svg class="ic"><use href="#i-cart"/></svg><span data-i18n="ctGoods"></span></div>
-      <table class="ct-tbl"><thead><tr><th style="width:46%" data-i18n="item"></th><th data-i18n="qty"></th><th data-i18n="price"></th><th data-i18n="total"></th><th></th></tr></thead><tbody id="ctLines"></tbody></table>
+      <table class="ct-tbl"><thead><tr><th style="width:46%" data-i18n="item"></th><th data-i18n="qty"></th><th data-i18n="price"></th><th data-i18n="total"></th><th data-i18n="ctSrc"></th><th></th></tr></thead><tbody id="ctLines"></tbody></table>
       <button class="btn btn-ghost btn-sm" style="margin-top:6px" onclick="ctAddLine()"><svg class="ic"><use href="#i-plus"/></svg> <span data-i18n="ctAddLine"></span></button>
       <div class="ct-sum" id="ctTotalBox"></div>
       <div class="ct-sec"><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="ctPayments"></span></div>
@@ -4459,7 +4516,7 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 78
         <div class="field"><label data-i18n="ctWarranty"></label><input type="number" step="1" min="0" max="120" id="ctWarranty"></div>
       </div>
       <div class="field" style="margin-top:8px"><label data-i18n="ctNotes"></label><textarea id="ctNotes" rows="2"></textarea></div>
-      <input type="hidden" id="ctEditId">
+      <input type="hidden" id="ctrEditId">
     </div>
     <div class="modal-foot">
       <button class="btn btn-ghost" onclick="closeModal('contractModal')" data-i18n="cancel"></button>
@@ -4664,7 +4721,7 @@ ctGoods:'البضاعة', ctAddLine:'أضف صنفاً', ctPayments:'الدفع�
 ctGen:'وزّع الأقساط', ctDue:'تاريخ الاستحقاق', ctAmt:'المبلغ', ctAddInst:'أضف قسطاً',
 ctDelivery:'التسليم والتركيب والضمان', ctDelDate:'موعد التسليم', ctDelAddr:'عنوان التسليم', ctInstall:'التركيب', ctInstallYes:'يشمل التركيب', ctNoInstall:'بلا تركيب', ctInstDate:'موعد التركيب', ctWarranty:'الضمان (بالأشهر)', ctNotes:'شروط أو ملاحظات إضافية', ctMonths:'شهراً',
 ctTotal:'قيمة العقد', ctAfterDown:'الباقي بعد الدفعة الأولى', ctSchedSumL:'مجموع الأقساط', ctDiff:'الفرق',
-ctSaved:'حُفظ العقد وأُنشئت فاتورته الآجلة', ctNeedLines:'أضف صنفاً واحداً على الأقل بكمية أكبر من صفر.', ctBadDown:'الدفعة الأولى يجب أن تكون بين صفر وقيمة العقد.',
+srcO:'حسب الطلب', srcS:'من المخزون', srcTip:'اضغط للتبديل بين «من المخزون» و«حسب الطلب» (يُطلب من ورشة، فلا يحتاج رصيداً)', whyNegStockMto:' وإن كانت البضاعة تُطلب من ورشة، اضغط زر المصدر بجانب الكمية واجعله «حسب الطلب».', itemMto:'يُطلب عادةً من ورشة (حسب الطلب)', mtoCogsEntry:'تكلفة بضاعة حسب الطلب', mtoRecvNote:'استلام لعقد/فاتورة بيع', ctSrc:'المصدر', ctWs:'الورشة', ctWsCost:'السعر المتفق', ctWsDue:'موعد الورشة', ctReceive:'استلام من الورشة', ctRecvDesc:'استلام من الورشة للعقد {n}', ctRecvNone:'لا توجد بنود «حسب الطلب» بانتظار الاستلام في هذا العقد.', ctRecvPickWs:'لهذه البنود أكثر من ورشة؛ تُفتح فاتورة للورشة «{w}» أولاً، ثم أعد الضغط للباقي.', mtoNotOrdered:'لم يُطلب من ورشة', mtoOrdered:'مطلوب من الورشة', mtoReceived:'استُلم من الورشة', mtoPartial:'استُلم جزئياً', mtoAlertNotOrdered:'بنود «حسب الطلب» بلا ورشة في العقد {n}', mtoAlertLate:'الورشة متأخرة في العقد {n} (الموعد {d})', reservedQ:'محجوز لعقود', awaitDel:'بانتظار التسليم لعقد {n}', mtoRepTitle:'ربح العقود والمستحق للورشات', mtoRepProfit:'ربح كل عقد', mtoRepOwed:'المستحق للورشات', mtoProvisional:'تكلفة مؤقتة (السعر المتفق)', mtoActual:'تكلفة فعلية', mtoCost:'التكلفة', mtoProfit:'الربح', mtoMargin:'الهامش', mtoOwedPending:'طلبيات لم تصل فاتورتها', mtoNoRows:'لا توجد عقود بعد.', ctSaved:'حُفظ العقد وأُنشئت فاتورته الآجلة', ctNeedLines:'أضف صنفاً واحداً على الأقل بكمية أكبر من صفر.', ctBadDown:'الدفعة الأولى يجب أن تكون بين صفر وقيمة العقد.',
 ctBadN:'عدد الأقساط يجب أن يكون بين 1 و120، مع تاريخ لأول قسط.', ctBadSched:'كل قسط يحتاج تاريخاً صحيحاً ومبلغاً أكبر من صفر.', ctSumMismatch:'مجموع الأقساط مع الدفعة الأولى لا يساوي قيمة العقد. اضغط «وزّع الأقساط» أو عدّل المبالغ. الفرق: ',
 ctIsCancelled:'هذا العقد ملغى ولا يُعدَّل.', ctInvDesc:'فاتورة العقد', ctInvIsContract:'هذه الفاتورة مرتبطة بعقد، فتُعدَّل من نافذة العقد.', ctInvDelBlocked:'هذه الفاتورة مرتبطة بعقد. ألغِ العقد من صفحة العقود بدل حذف الفاتورة.', ctAllPaid:'العقد مسدَّد بالكامل.',
 ctPay:'قبض قسط', ctPayDesc:'قسط العقد {n}', ctCancel:'إلغاء العقد', ctCancelQ:'إلغاء العقد يحذف فاتورته الآجلة (إلى سلة المحذوفات) ويعيد البضاعة إلى المخزون. متابعة؟', ctCancelPaid:'على العقد دفعات مقبوضة. احذف سندات القبض أو ألغِ تخصيصها أولاً، أو سجّل مرتجعاً.', ctCancelled:'أُلغي العقد',
@@ -4957,6 +5014,9 @@ ctCopies:'حُرّر هذا العقد من نسختين، بيد كل طرف ن
   alertNearBudget:'اقترب من حد الموازنة', alertHealthRisk:'صحة المشروع حرجة', alertAging90:'ذمة متأخرة +120 يوم',
   // ===== لوحة الأوامر =====
   command:'إجراء', page:'صفحة', noResults:'لا نتائج', cmdPlaceholder:'ابحث عن مشروع، حساب، فاتورة، شيك... أو اكتب أمراً',
+  cbotTitle:'الملخص اليومي على تيليغرام', cbotHint:'يصلك على تيليغرام كل مساء ملخص يومك: المبيعات وعددها، أكبر وأصغر فاتورة، المتوسط، رصيد الصندوق، المقبوضات والمشتريات، الأقساط المتأخرة والمخزون الناقص.', cbotPrivacy:'تنبيه: الملخص يُرسل نصاً عادياً غير مشفّر عبر تيليغرام، فلا تربطه إلا بحسابك الشخصي.', cbotLink:'ربط تيليغرام', cbotPreview:'معاينة الملخص', cbotNeedLic:'الملخص اليومي متاح بعد تفعيل الترخيص.', cbotRemoteOff:'الملخص اليومي متوقف مؤقتاً من الدعم الفني.', cbotLinkTitle:'ربط تيليغرام', cbotLinkMsg:'افتح الرابط على هاتفك (أو امسح الرمز) ثم اضغط «ابدأ» في تيليغرام. الرابط صالح لساعة واحدة.', cbotLinkCode:'رمز الربط:', cbotWaiting:'بانتظار الضغط على «ابدأ» في تيليغرام…', cbotOpenTg:'فتح تيليغرام', cbotLinked:'تم الربط، سيصلك الملخص كل يوم', cbotTo:'يُرسل إلى', cbotLast:'آخر ملخص', cbotTimeLbl:'وقت الإرسال', cbotNow:'أرسل ملخص اليوم الآن', cbotSent:'أُرسل الملخص إلى تيليغرام', cbotUnlink:'إلغاء الربط', cbotUnlinkQ:'إلغاء ربط تيليغرام؟ لن يصلك الملخص اليومي بعد ذلك.', cbotOffDone:'أُلغي ربط تيليغرام', cbotAutoNote:'يُرسل الملخص مرة واحدة يومياً في الوقت المحدد إن كان البرنامج مفتوحاً، وإلا عند فتحه.', cbotErr_blocked:'أوقفت المحادثة مع البوت في تيليغرام، فأُلغي الربط. اربطه من جديد.', cbotErr_notlinked:'الربط غير مكتمل بعد. اضغط «ربط تيليغرام» من جديد.', cbotErr_notready:'خدمة الملخص غير متاحة الآن. حاول لاحقاً.',
+  cbkTitle:'نسخة سحابية مشفّرة', cbkHint:'نسخة من بياناتك تُرفع تلقائياً كل بضع ساعات، مشفّرة على هذا الجهاز برمز لا يعرفه غيرك. إن تعطّل الجهاز أو ضاع تسترجع كل شيء على جهاز جديد بالرمز.', cbkEnable:'تفعيل النسخ السحابي', cbkRestore:'استرجاع نسخة سحابية', cbkRestorePv:'عندك نسخة سحابية؟ استرجعها', cbkNeedLic:'النسخ السحابي متاح بعد تفعيل الترخيص.', cbkStOn:'يعمل', cbkStErr:'متوقف مؤقتاً', cbkLast:'آخر نسخة', cbkNever:'لم تُرفع أي نسخة بعد', cbkNow:'انسخ الآن', cbkBusy:'جارٍ الرفع…', cbkNewCode:'رمز جديد', cbkOff:'إيقاف', cbkDel:'حذف النسخة السحابية', cbkAutoNote:'تُرفع نسخة جديدة كل 6 ساعات إن تغيّرت البيانات، ويُحفظ آخر نسختين.', cbkCodeTitle:'رمز النسخة السحابية', cbkCodeMsg:'هذا الرمز هو المفتاح الوحيد لنسختك. اكتبه على ورقة واحفظه في مكان آمن بعيداً عن الجهاز.', cbkCodeWarn:'إن ضاع الرمز فلا يمكن لأحد استرجاع النسخة، ولا نحن.', cbkWrote:'كتبت الرمز وحفظته', cbkStart:'متابعة', cbkDone:'رُفعت النسخة السحابية بنجاح', cbkOffQ:'إيقاف النسخ السحابي؟ تبقى آخر نسخة على السحابة ويمكن استرجاعها بالرمز.', cbkDelQ:'حذف النسخة السحابية نهائياً؟ لن يمكن استرجاعها بعد ذلك.', cbkDeleted:'حُذفت النسخة السحابية', cbkRestoreTitle:'استرجاع نسخة سحابية', cbkRestoreHint:'أدخل رمز النسخة المكوّن من 25 خانة. ستُستبدل بيانات هذا الجهاز بالنسخة بعد حفظ نسخة احتياطية مما عليه الآن.', cbkCodeLbl:'رمز النسخة', cbkFind:'بحث', cbkLatest:'آخر نسخة', cbkPrev:'النسخة السابقة', cbkRestoreThis:'استرجاع', cbkDownloading:'جارٍ التنزيل وفكّ التشفير…',
+  cbkErr_net:'لا يوجد اتصال بالإنترنت الآن. سنحاول مجدداً تلقائياً.', cbkErr_rate:'محاولات كثيرة في وقت قصير. انتظر قليلاً ثم أعد المحاولة.', cbkErr_toolarge:'البيانات أكبر من الحد المسموح للنسخة السحابية. احفظ نسخة في ملف بدلاً منها.', cbkErr_nolicense:'الترخيص غير صالح لهذه الخدمة. تأكد من تفعيل الترخيص.', cbkErr_auth:'الرمز لا يطابق هذه النسخة. تأكد من كتابته كما هو.', cbkErr_busy:'يجري رفع نسخة الآن. أعد المحاولة بعد دقيقة.', cbkErr_notready:'خدمة النسخ السحابي غير جاهزة بعد. حاول لاحقاً.', cbkErr_server:'تعذّر الاتصال بخدمة النسخ. حاول لاحقاً، وبياناتك على هذا الجهاز سليمة.', cbkErr_none:'لا توجد نسخة بهذا الرمز. تأكد من الرمز.', cbkErr_broken:'وصلت النسخة ناقصة أو تالفة. جرّب النسخة الأخرى أو أعد المحاولة.', cbkErr_decrypt:'تعذّر فكّ تشفير النسخة بهذا الرمز.', cbkErr_nocode:'لا يوجد رمز محفوظ على هذا الجهاز. استعمل «رمز جديد».', cbkErr_locked:'لا يمكن الآن: سجّل الدخول أولاً، ولا يعمل هذا على جهاز للقراءة فقط.', cbkErr_badcode:'الرمز يتكون من 25 حرفاً ورقماً (مثل XXXXX-XXXXX-…).',
   cmdHint:'للتنقل ↑↓ · للفتح ↵ · للإغلاق Esc', toggleThemeCmd:'تبديل الوضع الليلي/النهاري', quickSearch:'بحث سريع', helpBtn:'شرح', close:'إغلاق', fbOpen:'إبلاغ عن مشكلة أو اقتراح', fbTitle:'إبلاغ عن مشكلة أو اقتراح', fbNewTab:'بلاغ جديد', fbHistTab:'بلاغاتي', fbBug:'مشكلة أو خطأ', fbBugSub:'شيء لا يعمل كما يجب', fbIdea:'اقتراح', fbIdeaSub:'فكرة لتحسين البرنامج', fbQuestion:'سؤال', fbQuestionSub:'استفسار عن طريقة العمل', fbSubject:'العنوان', fbSubjectPh:'وصف قصير، مثلاً: الفاتورة لا تُطبع', fbPrio:'الأهمية', fbPrioLow:'منخفضة', fbPrioNormal:'عادية', fbPrioHigh:'عالية', fbPrioBlocker:'توقف العمل', fbContact:'اسمك أو رقم التواصل', fbContactPh:'لنعود إليك بالرد', fbDetails:'التفاصيل', fbDetailsPhBug:'ماذا فعلت؟ ماذا حدث؟ وماذا كنت تتوقع؟\n1. فتحت…\n2. ضغطت…\n3. ظهر…', fbDetailsPhIdea:'ما الذي تريد إضافته أو تحسينه، ولماذا سيفيدك؟', fbDetailsPhQ:'اكتب سؤالك بالتفصيل…', fbImages:'الصور', fbAddImg:'أضف صورة', fbAddImgSub:'اختر من الجهاز، أو اسحبها هنا، أو الصقها بـ Ctrl+V', fbCapture:'التقاط الشاشة', fbAnnotate:'تعليم', fbMarkers:'ملاحظة مرقّمة', fbTechAttach:'إرفاق معلومات تقنية تساعد على حل المشكلة', fbTechShow:'عرض ما سيُرفق', fbPrivacy:'البلاغ لا يُرسل إلا حين تضغط أنت (وحده سجل الأخطاء التقنية يصل تلقائياً، ويُوقف من الإعدادات). لا يتضمن أي بيانات مالية؛ موّه الأرقام الحساسة في الصور بأداة التمويه.', fbCopyText:'نسخ النص', fbEmail:'بريد', fbShare:'مشاركة', fbSave:'حفظ وتنزيل البلاغ', fbEditTitle:'تعليم الصورة', fbDone:'تم', fbUndo:'تراجع (Ctrl+Z)', fbRedo:'إعادة (Ctrl+Y)', fbDelSel:'حذف المحدد (Delete)', fbClear:'مسح كل التعليمات', fbClearQ:'مسح كل التعليمات من هذه الصورة؟', fbSize:'السماكة', fbtSelect:'تحديد وتحريك', fbtRect:'مستطيل', fbtEllipse:'دائرة', fbtArrow:'سهم', fbtNum:'ترقيم', fbtText:'نص', fbtPen:'قلم حر', fbtHl:'تظليل', fbtBlur:'تمويه', fbTip_select:'انقر على أي تعليم لتحديده ثم اسحبه لتحريكه. Delete للحذف، ونقر مزدوج على النص لتعديله.', fbTip_rect:'اسحب لتحديد منطقة بمستطيل. Shift لمربع.', fbTip_ellipse:'اسحب لتحويط شيء بدائرة. Shift لدائرة تامة.', fbTip_arrow:'اسحب من البداية إلى ما تريد الإشارة إليه.', fbTip_num:'انقر لوضع رقم (1، 2، 3…)، ثم اكتب ملاحظة كل رقم تحت الصورة.', fbTip_text:'انقر حيث تريد الكتابة، ثم Enter للتثبيت (Shift+Enter لسطر جديد).', fbTip_pen:'ارسم بحرية.', fbTip_hl:'اسحب لتظليل نص أو منطقة بلون شفاف.', fbTip_blur:'اسحب فوق أرقام أو أسماء حساسة لإخفائها قبل الإرسال.', fbNotesH:'ملاحظات الأرقام', fbNotePh:'ماذا تعني هذه النقطة؟', fbNotImage:'الملف ليس صورة', fbMaxImgs:'الحد الأقصى {n} صور', fbTooBig:'الصورة كبيرة جداً', fbScreenshot:'لقطة شاشة', fbPasted:'صورة ملصقة', fbCapFail:'تعذّر التقاط الشاشة', fbNeedSubject:'اكتب عنواناً للبلاغ', fbCopied:'نُسخ النص', fbSaved:'حُفظ البلاغ في التنزيلات. أرسل الملف للدعم الفني.', fbDirect:'إرسال مباشر', fbSending:'جارٍ الإرسال…', fbSentOk:'وصل البلاغ إلى الدعم الفني مباشرة. شكراً لك.', fbQueued:'لا يوجد اتصال الآن. حُفظ البلاغ وسيُرسل تلقائياً عند عودة الاتصال.', fbSendBad:'تعذّر إرسال البلاغ مباشرة. أرسله عبر واتساب أو احفظه وأرسل الملف.', fbStSent:'أُرسل', fbStPend:'بانتظار الإرسال', fbStFail:'لم يُرسل', fbResend:'إرسال الآن', fbOutboxSent:'أُرسلت البلاغات المعلّقة إلى الدعم الفني', fbAttachHint:'(ملف البلاغ مع الصور نُزّل على جهازي، سأرفقه بهذه الرسالة)', fbHistEmpty:'لا بلاغات بعد', fbHistHint:'آخر البلاغات المحفوظة على هذا الجهاز. نزّل أي بلاغ مرة أخرى لإرساله.', fbLocked:'بلاغ مشفّر (سجّل الدخول بمستخدم آخر لفتحه)', fbDownload:'تنزيل', fbDelQ:'حذف هذا البلاغ من السجل؟', fbMode:'النمط', fbPageLbl:'الصفحة', fbLangTheme:'اللغة / المظهر', fbRole:'الدور', fbScreen:'الشاشة', fbWindow:'النافذة', fbBrowser:'المتصفح', fbTime:'الوقت', fbErrors:'آخر الأخطاء', fbNone:'لا شيء', fbCompany:'المنشأة', fbImage:'صورة', fbImgsAttached:'صور مرفقة', fbTechH:'معلومات تقنية', fbRefNo:'رقم البلاغ', fbReportDoc:'بلاغ', elogTitle:'الدعم الفني', elogOn:'إرسال سجل الأخطاء التقنية تلقائياً للدعم الفني', elogHint:'عند حدوث خطأ في البرنامج يصل وصفه التقني للدعم الفني ليُصلَح في التحديث القادم. لا يتضمن أي فاتورة أو مبلغ أو اسم زبون أو كلمة مرور؛ فقط نص الخطأ ورقم الإصدار والصفحة.', elogLast:'آخر إرسال', elogSubject:'سجل أخطاء تلقائي', elogBefore:'سابقاً',
   // ===== التحليلات المطوّرة =====
   anRevVsCost:'الإيراد مقابل التكلفة شهرياً', anProjCompare:'مقارنة المشاريع', anCostByCat:'توزيع التكلفة حسب البند', anRevByType:'توزيع الإيراد حسب النوع',
@@ -5041,7 +5101,7 @@ ctCopies:'حُرّر هذا العقد من نسختين، بيد كل طرف ن
   tSecurityEnabled:'تم تفعيل الأمان والتشفير', securityEnabled:'تفعيل الأمان',
   license:'الترخيص', licenseValid:'ترخيص ساري', licenseExpired:'انتهى الترخيص', licenseUnlimited:'ترخيص غير محدود',
   daysLeft:'يوماً متبقياً', days:'يوماً', expiresOn:'ينتهي في', expiresLabel:'تاريخ الانتهاء',
-  licenseExpiredMsg:'انتهت مدة الترخيص. أدخل مفتاح التجديد للمتابعة.', renewKey:'مفتاح التجديد', activateBtn:'تفعيل',
+  licenseExpiredMsg:'انتهت مدة الترخيص. أدخل مفتاح التجديد للمتابعة.', licenseRevokedMsg:'أوقف البائع هذا الترخيص. بياناتك محفوظة كما هي وتستطيع الاطلاع عليها وتصديرها. تواصل مع البائع للحصول على مفتاح جديد.', vmTitle:'رسائل من البائع', vmAll:'كل الرسائل', vmDismiss:'إخفاء', vmNone:'لا توجد رسائل حالياً.', vmOffUpd:'التحديث متوقف مؤقتاً من البائع. سيعود قريباً.', vmOffRep:'الإرسال المباشر متوقف مؤقتاً من البائع. احفظ البلاغ كملف أو أرسله عبر واتساب.', renewKey:'مفتاح التجديد', activateBtn:'تفعيل',
   contactVendor:'للحصول على مفتاح تجديد، تواصل مع المزوّد', badKey:'مفتاح غير صالح', keyAlreadyUsed:'هذا المفتاح مُستخدَم مسبقاً — اطلب مفتاحاً جديداً', licenseRenewed:'تم تجديد الترخيص',
   licenseWarn:'تنبيه: يتبقّى {d} يوماً على انتهاء الترخيص', secLicense:'الترخيص', licenseIdLabel:'معرّف ترخيص هذا الجهاز (للبائع)',
   licenseNeededMsg:'هذا النظام يتطلب مفتاح ترخيص للعمل. أرسل معرّف الجهاز أدناه للمزوّد للحصول على مفتاح.',
@@ -5137,7 +5197,7 @@ ctGoods:'Goods', ctAddLine:'Add item', ctPayments:'Payments', ctDown:'Down payme
 ctGen:'Spread instalments', ctDue:'Due date', ctAmt:'Amount', ctAddInst:'Add instalment',
 ctDelivery:'Delivery, installation and warranty', ctDelDate:'Delivery date', ctDelAddr:'Delivery address', ctInstall:'Installation', ctInstallYes:'Includes installation', ctNoInstall:'No installation', ctInstDate:'Installation date', ctWarranty:'Warranty (months)', ctNotes:'Extra terms or notes', ctMonths:'months',
 ctTotal:'Contract value', ctAfterDown:'Balance after down payment', ctSchedSumL:'Instalments total', ctDiff:'Difference',
-ctSaved:'Contract saved and its credit invoice created', ctNeedLines:'Add at least one item with a quantity above zero.', ctBadDown:'The down payment must be between zero and the contract value.',
+srcO:'To order', srcS:'From stock', srcTip:'Click to switch between «From stock» and «To order» (ordered from a workshop, needs no stock)', whyNegStockMto:' If the goods are ordered from a workshop, click the source button next to the quantity and set it to «To order».', itemMto:'Usually ordered from a workshop (to order)', mtoCogsEntry:'Cost of made-to-order goods', mtoRecvNote:'received for a contract/sale invoice', ctSrc:'Source', ctWs:'Workshop', ctWsCost:'Agreed price', ctWsDue:'Workshop due', ctReceive:'Receive from workshop', ctRecvDesc:'Received from workshop for contract {n}', ctRecvNone:'No «to order» lines are waiting to be received in this contract.', ctRecvPickWs:'These lines come from more than one workshop; an invoice for «{w}» opens first, then click again for the rest.', mtoNotOrdered:'Not ordered from a workshop', mtoOrdered:'Ordered from workshop', mtoReceived:'Received from workshop', mtoPartial:'Partly received', mtoAlertNotOrdered:'«To order» lines with no workshop in contract {n}', mtoAlertLate:'Workshop is late on contract {n} (due {d})', reservedQ:'Reserved for contracts', awaitDel:'Awaiting delivery for contract {n}', mtoRepTitle:'Contract profit and amounts owed to workshops', mtoRepProfit:'Profit per contract', mtoRepOwed:'Owed to workshops', mtoProvisional:'Provisional cost (agreed price)', mtoActual:'Actual cost', mtoCost:'Cost', mtoProfit:'Profit', mtoMargin:'Margin', mtoOwedPending:'Orders not yet invoiced', mtoNoRows:'No contracts yet.', ctSaved:'Contract saved and its credit invoice created', ctNeedLines:'Add at least one item with a quantity above zero.', ctBadDown:'The down payment must be between zero and the contract value.',
 ctBadN:'Instalments must be between 1 and 120, with a first due date.', ctBadSched:'Each instalment needs a valid date and an amount above zero.', ctSumMismatch:'Instalments plus the down payment do not equal the contract value. Press “Spread instalments” or adjust the amounts. Difference: ',
 ctIsCancelled:'This contract is cancelled and cannot be edited.', ctInvDesc:'Contract invoice', ctInvIsContract:'This invoice belongs to a contract, so it is edited from the contract window.', ctInvDelBlocked:'This invoice belongs to a contract. Cancel the contract from the Contracts page instead of deleting the invoice.', ctAllPaid:'The contract is fully paid.',
 ctPay:'Receive instalment', ctPayDesc:'Contract instalment {n}', ctCancel:'Cancel contract', ctCancelQ:'Cancelling moves its credit invoice to the recycle bin and returns the goods to stock. Continue?', ctCancelPaid:'The contract has received payments. Delete or unallocate the receipts first, or record a return.', ctCancelled:'Contract cancelled',
@@ -5418,6 +5478,9 @@ ctCopies:'This contract is made in two copies, one for each party.', ctSignS:'Se
   alertOverdue:'past due', alertDueSoon:'due soon', alertOverBudget:'over budget',
   alertNearBudget:'near budget limit', alertHealthRisk:'health at risk', alertAging90:'overdue 120+ days',
   command:'Action', page:'Page', noResults:'No results', cmdPlaceholder:'Search a project, account, invoice, cheque... or type a command',
+  cbotTitle:'Daily summary on Telegram', cbotHint:'Every evening Telegram brings you a summary of your day: sales and count, largest and smallest invoice, average, cash box balance, receipts and purchases, late instalments and low stock.', cbotPrivacy:'Note: the summary is sent as plain, unencrypted text through Telegram, so link it only to your personal account.', cbotLink:'Link Telegram', cbotPreview:'Preview summary', cbotNeedLic:'The daily summary is available after activating the licence.', cbotRemoteOff:'The daily summary is paused by support.', cbotLinkTitle:'Link Telegram', cbotLinkMsg:'Open the link on your phone (or scan the code) and press Start in Telegram. The link is valid for one hour.', cbotLinkCode:'Link code:', cbotWaiting:'Waiting for Start in Telegram…', cbotOpenTg:'Open Telegram', cbotLinked:'Linked — the summary will arrive every day', cbotTo:'Sent to', cbotLast:'Last summary', cbotTimeLbl:'Send time', cbotNow:'Send today\'s summary now', cbotSent:'Summary sent to Telegram', cbotUnlink:'Unlink', cbotUnlinkQ:'Unlink Telegram? The daily summary will stop.', cbotOffDone:'Telegram unlinked', cbotAutoNote:'The summary is sent once a day at the set time if the program is open, otherwise when it is opened.', cbotErr_blocked:'The chat with the bot was stopped in Telegram, so the link was removed. Link it again.', cbotErr_notlinked:'Linking is not complete yet. Press Link Telegram again.', cbotErr_notready:'The summary service is not available right now. Try later.',
+  cbkTitle:'Encrypted cloud backup', cbkHint:'A copy of your data is uploaded automatically every few hours, encrypted on this device with a code only you know. If the device breaks or is lost, restore everything on a new device with the code.', cbkEnable:'Turn on cloud backup', cbkRestore:'Restore a cloud backup', cbkRestorePv:'Have a cloud backup? Restore it', cbkNeedLic:'Cloud backup is available after activating the licence.', cbkStOn:'On', cbkStErr:'Paused', cbkLast:'Last backup', cbkNever:'No backup uploaded yet', cbkNow:'Back up now', cbkBusy:'Uploading…', cbkNewCode:'New code', cbkOff:'Turn off', cbkDel:'Delete cloud backup', cbkAutoNote:'A new backup is uploaded every 6 hours if data changed; the last two are kept.', cbkCodeTitle:'Cloud backup code', cbkCodeMsg:'This code is the only key to your backup. Write it on paper and keep it somewhere safe, away from the device.', cbkCodeWarn:'If the code is lost, nobody can restore the backup — not even us.', cbkWrote:'I wrote the code down', cbkStart:'Continue', cbkDone:'Cloud backup uploaded', cbkOffQ:'Turn off cloud backup? The last backup stays in the cloud and can be restored with the code.', cbkDelQ:'Delete the cloud backup permanently? It cannot be restored afterwards.', cbkDeleted:'Cloud backup deleted', cbkRestoreTitle:'Restore a cloud backup', cbkRestoreHint:'Enter the 25-character backup code. This device\'s data will be replaced after saving a backup of what is on it now.', cbkCodeLbl:'Backup code', cbkFind:'Find', cbkLatest:'Latest backup', cbkPrev:'Previous backup', cbkRestoreThis:'Restore', cbkDownloading:'Downloading and decrypting…',
+  cbkErr_net:'No internet connection right now. We will retry automatically.', cbkErr_rate:'Too many attempts in a short time. Wait a little, then try again.', cbkErr_toolarge:'Your data is larger than the cloud backup limit. Save a backup file instead.', cbkErr_nolicense:'The licence is not valid for this service. Make sure it is activated.', cbkErr_auth:'The code does not match this backup. Check it is typed exactly.', cbkErr_busy:'A backup is being uploaded now. Try again in a minute.', cbkErr_notready:'The cloud backup service is not ready yet. Try later.', cbkErr_server:'Could not reach the backup service. Try later; your data on this device is safe.', cbkErr_none:'No backup found for this code. Check the code.', cbkErr_broken:'The backup arrived incomplete or damaged. Try the other backup or retry.', cbkErr_decrypt:'Could not decrypt the backup with this code.', cbkErr_nocode:'No code is saved on this device. Use “New code”.', cbkErr_locked:'Not possible now: sign in first; this does not work on a read-only device.', cbkErr_badcode:'The code is 25 letters and digits (like XXXXX-XXXXX-…).',
   cmdHint:'↑↓ navigate · ↵ open · Esc close', toggleThemeCmd:'Toggle dark/light mode', quickSearch:'Quick search', helpBtn:'Help', close:'Close', fbOpen:'Report a problem or suggestion', fbTitle:'Report a problem or suggestion', fbNewTab:'New report', fbHistTab:'My reports', fbBug:'Problem or bug', fbBugSub:'Something isn’t working right', fbIdea:'Suggestion', fbIdeaSub:'An idea to improve the app', fbQuestion:'Question', fbQuestionSub:'How do I…?', fbSubject:'Subject', fbSubjectPh:'Short description, e.g. the invoice won’t print', fbPrio:'Priority', fbPrioLow:'Low', fbPrioNormal:'Normal', fbPrioHigh:'High', fbPrioBlocker:'Blocks my work', fbContact:'Your name or contact', fbContactPh:'So we can reply', fbDetails:'Details', fbDetailsPhBug:'What did you do? What happened? What did you expect?\n1. I opened…\n2. I clicked…\n3. I saw…', fbDetailsPhIdea:'What would you like added or improved, and how would it help?', fbDetailsPhQ:'Describe your question…', fbImages:'Images', fbAddImg:'Add an image', fbAddImgSub:'Choose a file, drag it here, or paste with Ctrl+V', fbCapture:'Capture screen', fbAnnotate:'Annotate', fbMarkers:'numbered notes', fbTechAttach:'Attach technical info that helps fix the problem', fbTechShow:'Show what is attached', fbPrivacy:'A report is sent only when you choose to (only the technical error log is sent automatically; you can turn it off in Settings). It contains no financial data; blur sensitive numbers in images with the blur tool.', fbCopyText:'Copy text', fbEmail:'Email', fbShare:'Share', fbSave:'Save & download report', fbEditTitle:'Annotate image', fbDone:'Done', fbUndo:'Undo (Ctrl+Z)', fbRedo:'Redo (Ctrl+Y)', fbDelSel:'Delete selected (Delete)', fbClear:'Clear all annotations', fbClearQ:'Clear all annotations from this image?', fbSize:'Thickness', fbtSelect:'Select & move', fbtRect:'Rectangle', fbtEllipse:'Circle', fbtArrow:'Arrow', fbtNum:'Number', fbtText:'Text', fbtPen:'Pen', fbtHl:'Highlight', fbtBlur:'Blur', fbTip_select:'Click an annotation to select it, then drag to move. Delete removes it; double-click text to edit.', fbTip_rect:'Drag to mark an area. Hold Shift for a square.', fbTip_ellipse:'Drag to circle something. Hold Shift for a perfect circle.', fbTip_arrow:'Drag from the start to what you want to point at.', fbTip_num:'Click to drop a number (1, 2, 3…), then write a note for each number below the image.', fbTip_text:'Click where you want to write, then Enter to place it (Shift+Enter for a new line).', fbTip_pen:'Draw freely.', fbTip_hl:'Drag to highlight text or an area.', fbTip_blur:'Drag over sensitive numbers or names to hide them before sending.', fbNotesH:'Number notes', fbNotePh:'What does this point mean?', fbNotImage:'That file is not an image', fbMaxImgs:'Maximum {n} images', fbTooBig:'Image is too large', fbScreenshot:'Screenshot', fbPasted:'Pasted image', fbCapFail:'Could not capture the screen', fbNeedSubject:'Write a subject for the report', fbCopied:'Text copied', fbSaved:'Report saved to Downloads. Send the file to support.', fbDirect:'Send directly', fbSending:'Sending…', fbSentOk:'Your report reached support directly. Thank you.', fbQueued:'No connection right now. The report is saved and will be sent automatically when you are back online.', fbSendBad:'The report could not be sent directly. Send it via WhatsApp, or save it and send the file.', fbStSent:'Sent', fbStPend:'Waiting to send', fbStFail:'Not sent', fbResend:'Send now', fbOutboxSent:'Pending reports were sent to support', fbAttachHint:'(The report file with images was downloaded on my device; I will attach it to this message)', fbHistEmpty:'No reports yet', fbHistHint:'Recent reports saved on this device. Download any again to send it.', fbLocked:'Encrypted report (sign in as another user to open it)', fbDownload:'Download', fbDelQ:'Delete this report from history?', fbMode:'Mode', fbPageLbl:'Page', fbLangTheme:'Language / theme', fbRole:'Role', fbScreen:'Screen', fbWindow:'Window', fbBrowser:'Browser', fbTime:'Time', fbErrors:'Recent errors', fbNone:'none', fbCompany:'Company', fbImage:'Image', fbImgsAttached:'Images attached', fbTechH:'Technical info', fbRefNo:'Report no.', fbReportDoc:'Report', elogTitle:'Technical support', elogOn:'Send the technical error log to support automatically', elogHint:'When the app hits an error, its technical description reaches support so it can be fixed in the next update. It never includes invoices, amounts, customer names or passwords; only the error text, the version and the page.', elogLast:'Last sent', elogSubject:'Automatic error log', elogBefore:'earlier',
   anRevVsCost:'Revenue vs Cost (monthly)', anProjCompare:'Projects comparison', anCostByCat:'Cost by category', anRevByType:'Revenue by type',
   anBudgetVar:'Budget variance per project', anVarianceHint:'positive = within budget · negative = over', anCashTrend:'Liquidity trend (cash + bank)',
@@ -5497,7 +5560,7 @@ ctCopies:'This contract is made in two copies, one for each party.', ctSignS:'Se
   tSecurityEnabled:'Security & encryption enabled', securityEnabled:'Security enabled',
   license:'License', licenseValid:'License valid', licenseExpired:'License expired', licenseUnlimited:'Unlimited license',
   daysLeft:'days left', days:'days', expiresOn:'expires on', expiresLabel:'Expiry date',
-  licenseExpiredMsg:'The license has expired. Enter the renewal key to continue.', renewKey:'Renewal key', activateBtn:'Activate',
+  licenseExpiredMsg:'The license has expired. Enter the renewal key to continue.', licenseRevokedMsg:'The vendor has suspended this license. Your data is safe and you can still view and export it. Contact the vendor for a new key.', vmTitle:'Messages from the vendor', vmAll:'All messages', vmDismiss:'Hide', vmNone:'No messages right now.', vmOffUpd:'Updates are paused by the vendor for now. They will be back soon.', vmOffRep:'Direct sending is paused by the vendor for now. Save the report as a file or send it via WhatsApp.', renewKey:'Renewal key', activateBtn:'Activate',
   contactVendor:'To get a renewal key, contact the vendor', badKey:'Invalid key', keyAlreadyUsed:'This key has already been used — request a new one', licenseRenewed:'License renewed',
   licenseWarn:'Notice: {d} days left before license expires', secLicense:'License', licenseIdLabel:'This device license ID (for vendor)',
   licenseNeededMsg:'This system requires a license key to run. Send the device ID below to the vendor to get a key.',
@@ -5725,7 +5788,7 @@ function defaultSettings(){ return {company:'', taxNo:'', phone:'', address:'', 
   vatEnabled:true, vatRate:15, idleMin:10, region:'', digits:'latn', accent:'', businessType:'contracting',
   map:{cash:'131', bank:'132', sales:'41', purch:'31', customers:'121', suppliers:'221', subcontractors:'222',
        wip:'125', certReceivable:'122', retentionRecv:'123', retentionPay:'223', advanceRecv:'224', advancePaid:'126', stock:'1241',
-       chequesIn:'125b', chequesOut:'223b', cogs:'42', vatOutput:'226', vatInput:'127', salesReturns:'43', stockAdj:'512', fxGain:'602', fxLoss:'513', fxReval:'129', fxUGain:'603', fxULoss:'514'},
+       chequesIn:'125b', chequesOut:'223b', cogs:'42', vatOutput:'226', vatInput:'127', salesReturns:'43', stockAdj:'512', fxGain:'602', fxLoss:'513', fxReval:'129', fxUGain:'603', fxULoss:'514', mto:'225w'},
   invSeq:{salePrefix:'INV-', saleNext:1, salePad:4, purchPrefix:'BILL-', purchNext:1, purchPad:4,
           certPrefix:'IPC-', certNext:3, certPad:4, srPrefix:'SR-', srNext:1, srPad:4, prPrefix:'PR-', prNext:1, prPad:4},
   allowNegativeStock:false, pricesIncludeVat:false, salesChannel:'', sector:'', defaultUnit:'', onboarded:false }; }
@@ -5779,7 +5842,7 @@ function applySnapshot(s){
   items.forEach(it=>{ if(it.kind==='item'){ if(it.firstBuy==null) it.firstBuy=+it.buy||0; if(it.lastBuy==null) it.lastBuy=+it.buy||0; if(it.avgBuy==null) it.avgBuy=+it.buy||0; if(it.qtyAcc==null) it.qtyAcc=0; } });
   ensureChequeAccounts();
   ensureVatCogsAccounts();
-  ensureFxAccounts();
+  ensureFxAccounts(); ensureMtoAccounts();
   if(invoices.length) recomputeInvoices(); // إعادة توليد قيود الفواتير وفق النموذج الحالي (جرد مستمر + ض.ق.م)
   if(SYNC && SYNC.base) syncBaseline(); // بيانات جديدة بالكامل: صورة مرجعية جديدة، لا عمليات
 }
@@ -5800,6 +5863,10 @@ function ensureFxAccounts(){
   if(!accounts.find(a=>a.code==='129')){ accounts.push({num:accounts.length+1, main:'1', sub:'12', det1:'12', code:'129', name:'تسوية إعادة تقييم العملات', nature:'مدين', final:'الميزانية'}); }
   if(!accounts.find(a=>a.code==='603')){ accounts.push({num:accounts.length+1, main:'6', sub:'603', det1:'603', code:'603', name:'أرباح فروقات صرف غير محقَّقة', nature:'دائن', final:'الأرباح والخسائر'}); }
   if(!accounts.find(a=>a.code==='514')){ accounts.push({num:accounts.length+1, main:'5', sub:'514', det1:'514', code:'514', name:'خسائر فروقات صرف غير محقَّقة', nature:'مدين', final:'الأرباح والخسائر'}); }
+}
+// ASAS MTO: التزام مستحق لتكاليف بنود «حسب الطلب» التي لم تصل فاتورة ورشتها بعد
+function ensureMtoAccounts(){
+  if(!accounts.find(a=>a.code==='225w')){ accounts.push({num:accounts.length+1, main:'2', sub:'22', det1:'22', code:'225w', name:'تكاليف طلبيات الورشات المستحقة', nature:'دائن', final:'الميزانية'}); }
 }
 function ensureChequeAccounts(){
   if(!accounts.find(a=>a.code==='125b')){ accounts.push({num:accounts.length+1, main:'1', sub:'12', det1:'12', code:'125b', name:'شيكات تحت التحصيل', nature:'مدين', final:'الميزانية'}); }
@@ -5939,6 +6006,7 @@ function cmpVer(a,b){ const pa=String(a).split('.').map(n=>+n||0), pb=String(b).
 function updateBase(){ const u=String(UPDATE_URL||'').trim(); return u ? (u.endsWith('/')?u:u+'/') : ''; }
 function updMessage(m){ return 'ASAS-UPD1|'+m.version+'|'+(m.build||'')+'|'+m.sha256+'|'+(m.size||0); }
 async function checkForUpdate(manual){
+  if(remoteOff('update')){ if(manual) toast(t('vmOffUpd'),'warn',6000); return null; }
   if(DESK) return deskCheckUpdate(manual);
   const base=updateBase();
   if(!base){ if(manual) toast(t('updNoChannel'),'warn',5000); return null; }
@@ -6350,24 +6418,26 @@ function importFromInput(input){
   if(isViewerDevice()){ input.value=''; const rd=new FileReader(); rd.onload=()=>viewerApplyText(rd.result,true); rd.readAsText(f); return; }
   if(securityEnabled() && (!SESSION.dek || !can('settings'))){ input.value=''; toastErr(SESSION.dek?t('adminOnly'):t('noPermission')); return; }
   const r=new FileReader();
-  r.onload=async()=>{
+  r.onload=async()=>{ await importText(r.result); input.value=''; };
+  r.readAsText(f);
+}
+// استيراد نص نسخة (ملف أو نسخة سحابية): يعيد true إن طُبّقت البيانات
+async function importText(text){
     try{
-      const raw=JSON.parse(r.result);
+      const raw=JSON.parse(text);
       // ملف محمي: لا يُستورد إلا بمصادقة أحد مستخدميه (صاحب النسخة ومَن ضمن المفتاح)
-      if(raw && raw.protected){ _pendingImport=raw; openImportAuth(); input.value=''; return; }
+      if(raw && raw.protected){ _pendingImport=raw; openImportAuth(); return 'auth'; }
       const s=sanitizeStrings(raw);
       if(!validSnapshot(s)) throw 0;
-      if(accounts.length && entries.length && !DATA_LOAD_FAILED && !(await uiConfirm(t('confirmReplace')))){ input.value=''; return; }
-      if(DATA_TOO_NEW && !(await uiConfirm(t('dataNewerOverwrite').replace('{v}',DATA_TOO_NEW)))){ input.value=''; return; }
-      if(accounts.length && entries.length && !DATA_LOAD_FAILED && !(await createBackup(t('beforeRisky'), true)) && !(await uiConfirm(t('bkFailedContinue')))){ input.value=''; return; }
+      if(accounts.length && entries.length && !DATA_LOAD_FAILED && !(await uiConfirm(t('confirmReplace')))) return false;
+      if(DATA_TOO_NEW && !(await uiConfirm(t('dataNewerOverwrite').replace('{v}',DATA_TOO_NEW)))) return false;
+      if(accounts.length && entries.length && !DATA_LOAD_FAILED && !(await createBackup(t('beforeRisky'), true)) && !(await uiConfirm(t('bkFailedContinue')))) return false;
       safeApply(s);
       writeLocalSnapshot();
       setDirty(false); closeModal('welcomeModal');
       applySettingsToUI(); fillAllSelects(); renderAll(); toast(t('tFileLoaded')); deskAfterImport();
-    }catch(e){ toastErr(e&&e.newer?e.message:t('tBadFile')); }
-    input.value='';
-  };
-  r.readAsText(f);
+      return true;
+    }catch(e){ toastErr(e&&e.newer?e.message:t('tBadFile')); return false; }
 }
 function openImportAuth(){ $('impUser').value=''; $('impPass').value=''; $('impErr').textContent=''; $('importAuthModal').classList.add('open'); setTimeout(()=>$('impUser').focus(),60); }
 async function submitImportAuth(){
@@ -6871,7 +6941,7 @@ function renderPage(page){
     settings:renderSettings}[page]||(()=>{}))();
   renderPill();
 }
-function renderAll(){ const a=document.querySelector('.nav button.active'); renderPage(a?a.dataset.page:'dashboard'); try{ syncRenderCard(); }catch(e){} try{ elogRenderCard(); }catch(e){} if(typeof updateLicenseChip==='function') updateLicenseChip(); if(typeof renderStatusBar==='function') renderStatusBar(); }
+function renderAll(){ const a=document.querySelector('.nav button.active'); renderPage(a?a.dataset.page:'dashboard'); try{ syncRenderCard(); }catch(e){} try{ elogRenderCard(); }catch(e){} try{ cbkRenderCard(); }catch(e){} try{ cbotRenderCard(); }catch(e){} if(typeof updateLicenseChip==='function') updateLicenseChip(); if(typeof renderStatusBar==='function') renderStatusBar(); }
 
 /* ============================================================
    شريط الحالة السفلي — مؤشرات حيّة لمكونات النظام
@@ -7032,7 +7102,10 @@ function buildAlerts(){
   // ذمم متأخرة +90
   allParties().filter(a=>a.det1===settings.map.customers).forEach(p=>{ const b=agingBuckets(p.code); if(b.b90p>0.005){ alerts.push({sev:'warn', icon:'clock', text:`${p.name} — ${t('alertAging90')}: ${fmt(b.b90p)} ${C1()}`, page:'aging'}); } });
   // أقساط العقود: متأخرة أو تستحق خلال 7 أيام
-  if(settings.businessType==='commercial'){ const cc={}; contracts.forEach(c=>{ if(c.status==='cancelled') return; const s=ctState(c,cc); const p=byCode(c.party); const nm=(p?p.name:'')+' — '+c.docNo;
+  if(settings.businessType==='commercial'){ const cc={}, MT=mtoMatchAll(); contracts.forEach(c=>{ if(c.status==='cancelled') return; const s=ctState(c,cc); const p=byCode(c.party); const nm=(p?p.name:'')+' — '+c.docNo;
+    const ms=MT.any?mtoState(invoices.find(i=>i.id===+c.invId), c.lines, MT):null; // بنود «حسب الطلب»: بلا ورشة أو الورشة متأخرة
+    if(ms && ms.key==='none') alerts.push({sev:'warn', icon:'alert', text:t('mtoAlertNotOrdered').replace('{n}', nm), page:'contracts'});
+    else if(ms && ms.late) alerts.push({sev:'danger', icon:'clock', text:t('mtoAlertLate').replace('{n}', nm).replace('{d}', dateFmt(ms.due)), page:'contracts'});
     if(s.lateAmt>0.005) alerts.push({sev:'danger', icon:'alert', text:`${t('ctAlertLate')}: ${nm} — ${fmt(s.lateAmt)} ${ctCurName(c)}`, page:'contracts'});
     else if(s.soonAmt>0.005) alerts.push({sev:'warn', icon:'clock', text:`${t('ctAlertSoon')}: ${nm} (${dateFmt(s.soonDate)}) — ${fmt(s.soonAmt)} ${ctCurName(c)}`, page:'contracts'});
     if(s.key!=='cancelled' && dlKey(c)==='late') alerts.push({sev:'warn', icon:'alert', text:`${t('dlAlertLate')}: ${c.docNo} — ${nm} (${dateFmt(c.deliveryDate)})`, page:'ctDeliveries'}); }); }
@@ -7822,7 +7895,7 @@ const RET_OF = {sale:'saleReturn', purchase:'purchReturn'};
 const INV_TITLE = {sale:'salesInvoice', purchase:'purchaseInvoice', saleReturn:'saleReturnDoc', purchReturn:'purchReturnDoc'};
 function openInvoiceModal(type, id, fromInv){
   if(id){ const ci=invoices.find(x=>x.id===id), cc=ci&&ci.contractId?contracts.find(c=>c.id===+ci.contractId):null; if(cc && cc.status!=='cancelled'){ toast(t('ctInvIsContract')); return openContractModal(cc.id); } }
-  $('invType').value=type; $('invEditId').value=id||'';
+  $('invType').value=type; $('invEditId').value=id||''; INV_FORINV=null;
   const base=baseInvType(type), isRet=isReturnType(type);
   $('invoiceModalTitle').textContent = (id?t('edit')+' ':'')+t(INV_TITLE[type]||'salesInvoice');
   $('invPartyLabel').textContent = base==='sale'?t('customer'):t('supplier');
@@ -7840,7 +7913,7 @@ function openInvoiceModal(type, id, fromInv){
     $('invNo').value=inv.docNo||inv.id; $('invDate').value=inv.date; $('invPay').value=inv.pay; $('invWh').value=inv.wh;
     $('invParty').value=inv.party; $('invCur').value=inv.cur; $('invRate').value=inv.rate; $('invDesc').value=inv.desc||''; $('invDisc').value=inv.discPct||0;
     if(isRet) $('invRef').value=inv.refInv||'';
-    $('invLines').innerHTML=''; inv.lines.forEach(l=>{ const it=itemById(l.item); addInvLine(it?it.code+' - '+it.name:'', l.qty, l.price); });
+    $('invLines').innerHTML=''; inv.lines.forEach(l=>{ const it=itemById(l.item); addInvLine(it?it.code+' - '+it.name:'', l.qty, l.price, l.src==='o'?'o':'s'); });
   }else{
     $('invNo').value=nextInvoiceDocNo(type); $('invRate').value=settings.fxRate||'';
     $('invDate').value=todayISO(); $('invPay').value=(base==='sale' && settings.salesChannel==='wholesale')?'credit':'cash'; $('invDesc').value=''; $('invDisc').value=0;
@@ -7887,11 +7960,11 @@ function invVatCfg(){ const id=+$('invEditId').value, ref=+$('invRef').value; co
   const on=b&&b.vatOn!=null?!!b.vatOn:!!settings.vatEnabled; const rate=b&&b.vatRate!=null?(+b.vatRate||0):(+settings.vatRate||0); return {on, rate, incl:on&&invVatIncl()}; }
 function invPayChanged(){ invPaySeg(); }
 function invCurChanged(){ const isC2=$('invCur').value==='2'; $('invRateField').style.display=isC2?'':'none'; if(isC2&&!$('invRate').value) $('invRate').value=settings.fxRate; updateInvTotals(); }
-function addInvLine(item='',qty='',price=''){
-  const tr=document.createElement('tr');
+function addInvLine(item='',qty='',price='',src=''){
+  const tr=document.createElement('tr'); if(src) tr.dataset.src=src;
   tr.innerHTML=`<td><input list="itemsList" class="iv-item" value="${item}" placeholder="${t('item')}..." oninput="invItemPicked(this)"></td>
     <td><span class="iv-step"><button type="button" tabindex="-1" aria-label="${esc(t('uiStepDown'))}" title="${esc(t('uiStepDown'))}" onclick="invStep(this,-1)">−</button><input type="number" min="0" step="any" class="iv-qty num" aria-label="${esc(t('qty'))}" value="${qty||''}" oninput="updateInvTotals()"><button type="button" tabindex="-1" aria-label="${esc(t('uiStepUp'))}" title="${esc(t('uiStepUp'))}" onclick="invStep(this,1)">+</button></span></td>
-    <td class="num iv-avail" style="color:var(--muted)">—</td>
+    <td class="num iv-avail" style="color:var(--muted)"><span class="iv-aq">—</span><button type="button" class="iv-src" style="display:none" onclick="invSrcToggle(this)"></button></td>
     <td><input type="number" min="0" step="any" class="iv-price num" aria-label="${esc(t('price'))}" value="${price||''}" oninput="updateInvTotals()"></td>
     <td class="num iv-total">0</td>
     <td><button class="x" aria-label="${t('del')}" title="${t('del')}" onclick="this.closest('tr').remove();updateInvTotals()"><svg class="ic"><use href="#i-x"/></svg></button></td>`;
@@ -7905,8 +7978,17 @@ function availFor(itemId, whId, exceptInvId){
   return q;
 }
 function paintAvail(td, q){ td.textContent=fmt(q); td.style.color = q<=0 ? 'var(--pom)' : 'var(--muted)'; }
-function refreshInvAvail(){ const wh=+$('invWh').value, ex=+$('invEditId').value||0;
-  [...$('invLines').querySelectorAll('tr')].forEach(tr=>{ const it=itemFromLabel(tr.querySelector('.iv-item').value); const td=tr.querySelector('.iv-avail'); if(!td) return; if(it) paintAvail(td, availFor(it.id, wh, ex)); else { td.textContent='—'; td.style.color='var(--muted)'; } }); }
+function refreshInvAvail(){ const wh=+$('invWh').value, ex=+$('invEditId').value||0, sale=$('invType').value==='sale';
+  [...$('invLines').querySelectorAll('tr')].forEach(tr=>{ const it=itemFromLabel(tr.querySelector('.iv-item').value); const td=tr.querySelector('.iv-avail'); if(!td) return;
+    const sp=td.querySelector('.iv-aq')||td, b=td.querySelector('.iv-src');
+    const eff=sale&&it ? (tr.dataset.src||srcAuto(it)) : (tr.dataset.src||'s'); tr.dataset.eff=eff;
+    if(it){ paintAvail(sp, availFor(it.id, wh, ex)); td.style.color=sp.style.color; } else { sp.textContent='—'; td.style.color='var(--muted)'; }
+    if(b && b!==td){ b.style.display=sale&&it?'':'none'; srcPaint(b, eff); } }); }
+// ===== ASAS MTO: «من المخزون» أو «حسب الطلب» لكل سطر بيع (src:'o' = حسب الطلب، الغائب = من المخزون) =====
+// الافتراضي: حسب الطلب إن كان الصنف معلَّماً بذلك أو لا رصيد له في أي مستودع، وإلا من المخزون
+function srcAuto(it){ if(!it) return 's'; if(it.mto) return 'o'; return warehouses.some(w=>stockBalance(it.id,w.id)>1e-9)?'s':'o'; }
+function srcPaint(b, eff){ b.textContent=t(eff==='o'?'srcO':'srcS'); b.classList.toggle('on', eff==='o'); b.title=t('srcTip'); b.setAttribute('aria-pressed', eff==='o'?'true':'false'); }
+function invSrcToggle(b){ const tr=b.closest('tr'); tr.dataset.src=(tr.dataset.eff==='o')?'s':'o'; refreshInvAvail(); }
 function invItemPicked(input){
   const it=itemFromLabel(input.value);
   if(it){ const tr=input.closest('tr'); const priceInput=tr.querySelector('.iv-price'); const base=baseInvType($('invType').value);
@@ -7916,7 +7998,8 @@ function invItemPicked(input){
       priceInput.value = pr; } }
   updateInvTotals(); refreshInvAvail();
 }
-function readInvLines(){ return [...$('invLines').querySelectorAll('tr')].map(tr=>{ const label=tr.querySelector('.iv-item').value.trim(); const it=itemFromLabel(label); return {label, item:it?it.id:null, qty:+tr.querySelector('.iv-qty').value||0, price:+tr.querySelector('.iv-price').value||0, tr}; }).filter(l=>l.label||l.qty||l.price); }
+let INV_FORINV=null; // فاتورة شراء من ورشة لعقد/فاتورة بيع حسب الطلب: رقم فاتورة البيع (forInv)
+function readInvLines(){ return [...$('invLines').querySelectorAll('tr')].map(tr=>{ const label=tr.querySelector('.iv-item').value.trim(); const it=itemFromLabel(label); return {label, item:it?it.id:null, qty:+tr.querySelector('.iv-qty').value||0, price:+tr.querySelector('.iv-price').value||0, src:tr.dataset.eff==='o'?'o':'', tr}; }).filter(l=>l.label||l.qty||l.price); }
 function updateInvTotals(){
   const lines=readInvLines(); let sub=0;
   lines.forEach(l=>{ const tot=l.qty*l.price; sub+=tot; if(l.tr) l.tr.querySelector('.iv-total').textContent=fmt(tot); });
@@ -7992,7 +8075,7 @@ function stockGuard(mutate){
     if(after[k] < Math.min(0, before[k]??0) - 1e-9){
       const b=JSON.parse(bak); invoices=b.invoices; stockMoves=b.stockMoves; entries=b.entries; items=b.items; settings.invSeq=b.invSeq; recomputeInvoices();
       const [iid,wid]=k.split('|'); const it=itemById(+iid), wh=whById(+wid);
-      toastErr(t('whyNegStock').replace('{i}',it?it.code+' - '+it.name:iid).replace('{w}',wh?wh.name:wid).replace('{q}',fmt(after[k]))+(can('settings')?t('whyNegStockAdmin').replace('{s}',t('allowNegStock')):''));
+      toastErr(t('whyNegStock').replace('{i}',it?it.code+' - '+it.name:iid).replace('{w}',wh?wh.name:wid).replace('{q}',fmt(after[k]))+(can('settings')?t('whyNegStockAdmin').replace('{s}',t('allowNegStock')):'')+t('whyNegStockMto'));
       return false;
     }
   }
@@ -8040,9 +8123,11 @@ function saveInvoice(){ if(!requireWrite())return;
   if(prev && !isRet){ const paid=round2(allocatedTo('inv',editId)+invReturnsOf(editId).filter(r=>r.pay==='credit'&&r.party===prev.party).reduce((s,r)=>s+(+r.amount||0),0));
     if(allocatedTo('inv',editId)>0.005 && (amount<paid-0.005 || (prev.party||'')!==party || prev.pay!==pay)) return toastErr(t('tInvPaidLocked').replace('{a}',fmt(paid))); }
   const docNo = prev ? prev.docNo : nextInvoiceDocNo(type);
+  const forInv = prev ? (prev.forInv||null) : (INV_FORINV||null);
   const invObj={ id: editId||(Math.max(maxTrashId('invoice'),...invoices.map(x=>x.id))+1), docNo, type, date, pay, party, wh, cur:$('invCur').value, rate, desc, discPct,
-    lines:lines.filter(l=>l.qty>0).map(l=>({item:l.item, qty:l.qty, price:l.price})), amount };
+    lines:lines.filter(l=>l.qty>0).map(l=>{ const o={item:l.item, qty:l.qty, price:l.price}; if(l.src==='o' && (type==='sale'||(type==='purchase'&&forInv))) o.src='o'; return o; }), amount };
   if(refInv) invObj.refInv=refInv;
+  if(forInv && type==='purchase') invObj.forInv=forInv;
   if(vatIncl) invObj.vatIncl=true;
   invObj.vatOn = VC.on; invObj.vatRate = VC.rate;
   // المحرّك المركزي يُعيد بناء القيد + قيد التكلفة + حركة المخزون + التسعير زمنياً، والحارس يمنع الرصيد السالب
@@ -8076,6 +8161,35 @@ function viaParty(en, inv, M){
   en.lines.push({acc:inv.party, d:ln.c, c:ln.d, note}, {acc:M.cash, d:ln.d, c:ln.c, note});
   return en;
 }
+// صافي أسطر الفاتورة بالعملة الأساسية (قبل الضريبة) — مصدر واحد للمحرّك وللمطابقة
+function invLineNets(inv){
+  const vatOn=!!settings.vatEnabled, vr=(+settings.vatRate||0)/100;
+  const ivOn=inv.vatOn!=null?!!inv.vatOn:vatOn, ivr=ivOn?(inv.vatRate!=null?(+inv.vatRate||0)/100:vr):0;
+  const r=(inv.cur==='2')?(+inv.rate||settings.fxRate):1;
+  const discPct=(+inv.discPct||0)/100;
+  const qLines=(inv.lines||[]).filter(l=>(+l.qty||0)>0);
+  const incl=!!(inv.vatIncl && ivOn);
+  const gross=qLines.map(l=>(+l.qty)*(+l.price||0)*r*(1-discPct));
+  const lineNets=incl ? gross.map(x=>x/(1+ivr)) : gross;
+  let net, vat, total;
+  if(incl){ total=round2(gross.reduce((s,x)=>s+x,0)); net=round2(total/(1+ivr)); vat=round2(total-net); }
+  else { net=round2(lineNets.reduce((s,x)=>s+x,0)); vat=ivOn ? round2(net*ivr) : 0; total=round2(net+vat); }
+  return {qLines, lineNets, net, vat, total};
+}
+// ASAS MTO: لكل فاتورة بيع: كميات «حسب الطلب» لكل صنف، وما استُلم لها من الورشات {qty,val}؛ ولكل فاتورة شراء: الكمية المطابقة لكل سطر
+function mtoMatchAll(){
+  const need={}, got={}, match={}; let any=false;
+  invoices.forEach(inv=>{ if(inv.type!=='sale') return; (inv.lines||[]).forEach(l=>{ if(l.src!=='o'||!((+l.qty||0)>0)) return; any=true;
+    const n=need[inv.id]||(need[inv.id]={}); n[l.item]=(n[l.item]||0)+(+l.qty); }); });
+  invoices.filter(p=>p.type==='purchase' && p.forInv).sort((a,b)=>a.date!==b.date?(a.date<b.date?-1:1):a.id-b.id).forEach(p=>{
+    const sid=+p.forInv, n=need[sid]; if(!n) return;
+    const {qLines, lineNets, net}=invLineNets(p); const vals=splitRounded(lineNets, net); const g=got[sid]||(got[sid]={});
+    qLines.forEach((l,i)=>{ if(l.src!=='o') return; const left=(n[l.item]||0)-((g[l.item]||{}).qty||0); if(left<=1e-9) return;
+      const q=+l.qty, mq=Math.min(q,left); (match[p.id]||(match[p.id]={}))[i]=mq;
+      const x=g[l.item]||(g[l.item]={qty:0,val:0}); x.qty+=mq; x.val+=vals[i]*mq/q; any=true; });
+  });
+  return {need, got, match, any};
+}
 function recomputeInvoices(){
   // 1) امسح كل ما وُلّد آلياً (نُبقي القيود اليدوية)
   entries    = entries.filter(e=>!e.invId && !e.mvGen);
@@ -8101,6 +8215,9 @@ function recomputeInvoices(){
   const vatOn=!!settings.vatEnabled, vr=(+settings.vatRate||0)/100;
   const M=settings.map;
   const retAcc=M.salesReturns||'43', adjAcc=M.stockAdj||'512';
+  // ASAS MTO — مطابقة مسبقة: بنود «حسب الطلب» في فواتير البيع ↔ أسطر فواتير الورشة المرتبطة (forInv)
+  const MT=mtoMatchAll(); if(MT.any){ ensureMtoAccounts(); }
+  const mtoAcc=M.mto||'225w';
   // 3) الأحداث: الفواتير بأنواعها + الحركات اليدوية المرحّلة محاسبياً (gl)
   const ev=[];
   invoices.forEach(inv=>ev.push({date:inv.date, pri:INV_PRI[inv.type]??2, k:0, seq:inv.id, inv}));
@@ -8128,13 +8245,7 @@ function recomputeInvoices(){
     const ivOn=inv.vatOn!=null?!!inv.vatOn:vatOn, ivr=ivOn?(inv.vatRate!=null?(+inv.vatRate||0)/100:vr):0;
     const r=(inv.cur==='2')?(+inv.rate||settings.fxRate):1;
     const discPct=(+inv.discPct||0)/100;
-    const qLines=inv.lines.filter(l=>(+l.qty||0)>0);
-    const incl=!!(inv.vatIncl && ivOn);
-    const gross=qLines.map(l=>(+l.qty)*(+l.price||0)*r*(1-discPct));
-    const lineNets=incl ? gross.map(x=>x/(1+ivr)) : gross;
-    let net, vat, total;
-    if(incl){ total=round2(gross.reduce((s,x)=>s+x,0)); net=round2(total/(1+ivr)); vat=round2(total-net); }
-    else { net=round2(lineNets.reduce((s,x)=>s+x,0)); vat=ivOn ? round2(net*ivr) : 0; total=round2(net+vat); }
+    const {qLines, lineNets, net, vat, total}=invLineNets(inv);
     inv.amount=total; // الإجمالي بالعملة الأساسية شامل الضريبة — مصدر واحد للحقيقة
     const partyName=inv.party ? (byCode(inv.party)||{}).name : '';
     const docLbl=invTypeLabel(inv.type)+' '+(inv.docNo||('#'+inv.id));
@@ -8142,18 +8253,28 @@ function recomputeInvoices(){
     const note=docLbl+(refInv?(' ← '+refInv.docNo):'');
     const partyAcc=(inv.pay==='cash') ? M.cash : (inv.party||M.cash);
     const desc=note+(partyName?(' — '+partyName):'');
-    const mvLines=qLines.map(l=>({item:l.item, qty:+l.qty}));
+    const isO=l=>inv.type==='sale' && l.src==='o';
+    const mvLines=qLines.filter(l=>!isO(l)).map(l=>({item:l.item, qty:+l.qty}));
     const costs=INV_COSTS[inv.id]={}; INV_NETS[inv.id]={}; qLines.forEach((l,i)=>{ INV_NETS[inv.id][l.item]=(INV_NETS[inv.id][l.item]||0)+lineNets[i]; });
     if(inv.type==='sale'){
       const rev=[ {acc:partyAcc, d:total, c:0, note}, {acc:M.sales, d:0, c:net, note} ];
       if(vat>0.005) rev.push({acc:M.vatOutput, d:0, c:vat, note});
       entries.push(viaParty({ id:++enId, date:inv.date, desc, invId:inv.id, lines:rev }, inv, M));
-      let cost=0;
-      qLines.forEach(l=>{ const c=takeOut(S(l.item),+l.qty); costs[l.item]=(costs[l.item]||0)+c; cost+=c; });
-      cost=round2(cost);
+      let cost=0, oCost=0; const got=MT.got[inv.id]||{}, gotLeft={};
+      qLines.forEach(l=>{ let c;
+        if(isO(l)){ // حسب الطلب: لا يُسحب من المخزون؛ التكلفة الفعلية من فاتورة الورشة وإلا السعر المتفق عليه مؤقتاً
+          const g=got[l.item]||{qty:0,val:0}; const left=gotLeft[l.item]||(gotLeft[l.item]={qty:g.qty,val:g.val});
+          const q=+l.qty, use=Math.min(q,left.qty); const gv=left.qty>1e-9?left.val*use/left.qty:0; left.qty-=use; left.val-=gv;
+          const est=(l.wsCost!=null&&l.wsCost!=='')?+l.wsCost:avgOf(S(l.item));
+          c=round2(gv+(q-use)*est); oCost+=c;
+        } else { c=takeOut(S(l.item),+l.qty); cost+=c; }
+        costs[l.item]=(costs[l.item]||0)+c; });
+      cost=round2(cost); oCost=round2(oCost);
       if(cost>0.005) entries.push({ id:++enId, date:inv.date, invId:inv.id, desc:t('cogsEntry')+' '+(inv.docNo||('#'+inv.id)),
           lines:[ {acc:M.cogs, d:cost, c:0, note:t('cogsEntry')}, {acc:M.stock, d:0, c:cost, note:t('cogsEntry')} ] });
-      stockMoves.push({ id:++mvId, date:inv.date, type:'out', pri:INV_PRI.sale, wh:inv.wh, ref:note, auto:true, invId:inv.id, lines:mvLines });
+      if(oCost>0.005) entries.push({ id:++enId, date:inv.date, invId:inv.id, desc:t('mtoCogsEntry')+' '+(inv.docNo||('#'+inv.id)),
+          lines:[ {acc:M.cogs, d:oCost, c:0, note:t('mtoCogsEntry')}, {acc:mtoAcc, d:0, c:oCost, note:t('mtoCogsEntry')} ] });
+      if(mvLines.length) stockMoves.push({ id:++mvId, date:inv.date, type:'out', pri:INV_PRI.sale, wh:inv.wh, ref:note, auto:true, invId:inv.id, lines:mvLines });
     } else if(inv.type==='saleReturn'){
       // مردود مبيعات: مدين مردودات المبيعات + ض.ق.م المخرجات / دائن العميل أو الصندوق
       const rl=[ {acc:retAcc, d:net, c:0, note} ];
@@ -8184,14 +8305,22 @@ function recomputeInvoices(){
       entries.push(viaParty({ id:++enId, date:inv.date, desc, invId:inv.id, lines:pl.filter(x=>x.d>0.005||x.c>0.005) }, inv, M));
       stockMoves.push({ id:++mvId, date:inv.date, type:'out', pri:INV_PRI.purchReturn, wh:inv.wh, ref:note, auto:true, invId:inv.id, lines:mvLines });
     } else { // purchase
-      const pur=[ {acc:M.stock, d:net, c:0, note} ];
+      // ASAS MTO: الجزء المطابق لبنود «حسب الطلب» في عقد/فاتورة بيع يُقفل الالتزام المستحق ولا يدخل المخزون
+      const vals=splitRounded(lineNets, net); const mm=MT.match[inv.id]||{};
+      let mtoVal=0; const pmv=[];
+      qLines.forEach((l,i)=>{ const q=+l.qty; const unit=lineNets[i]/q; const mq=Math.min(q, mm[i]||0);
+        const mv=q>0?round2(vals[i]*mq/q):0; mtoVal+=mv; const sq=q-mq, sv=round2(vals[i]-mv);
+        if(sq>1e-9){ addIn(S(l.item), sq, sv); pmv.push({item:l.item, qty:sq}); }
+        costs[l.item]=(costs[l.item]||0)+vals[i];
+        const it=itemById(l.item); if(it){ it.lastBuy=round2(unit); if(!it.firstBuy) it.firstBuy=round2(unit); } });
+      mtoVal=round2(mtoVal); const stVal=round2(net-mtoVal);
+      const pur=[];
+      if(stVal>0.005) pur.push({acc:M.stock, d:stVal, c:0, note});
+      if(mtoVal>0.005) pur.push({acc:mtoAcc, d:mtoVal, c:0, note:note+' — '+t('mtoRecvNote')});
       if(vat>0.005) pur.push({acc:M.vatInput, d:vat, c:0, note});
       pur.push({acc:partyAcc, d:0, c:total, note});
       entries.push(viaParty({ id:++enId, date:inv.date, desc, invId:inv.id, lines:pur }, inv, M));
-      const vals=splitRounded(lineNets, net);
-      qLines.forEach((l,i)=>{ const q=+l.qty; const unit=lineNets[i]/q; addIn(S(l.item), q, vals[i]); costs[l.item]=(costs[l.item]||0)+vals[i];
-        const it=itemById(l.item); if(it){ it.lastBuy=round2(unit); if(!it.firstBuy) it.firstBuy=round2(unit); } });
-      stockMoves.push({ id:++mvId, date:inv.date, type:'in', pri:INV_PRI.purchase, wh:inv.wh, ref:note, auto:true, invId:inv.id, lines:mvLines });
+      if(pmv.length) stockMoves.push({ id:++mvId, date:inv.date, type:'in', pri:INV_PRI.purchase, wh:inv.wh, ref:note, auto:true, invId:inv.id, lines:pmv });
     }
   });
   // 4) نتائج التسعير: المتوسط الجاري + القيمة الدفترية لكل صنف
@@ -8765,8 +8894,8 @@ function renderInvoiceTable(type, target){
     const cta=(type==='sale'||type==='purchase') && can('write') ? `<button class="btn btn-primary btn-sm" onclick="openInvoiceModal('${type}')">${ico('plus')} ${esc(t(type==='sale'?'newSaleInv':'newPurchInv'))}</button>` : '';
     $(target).innerHTML='<div class="empty">'+esc(t(k))+cta+'</div>'; const tb=$(target+'Tools'); if(tb) tb.style.display='none'; return; }
   const isRet=isReturnType(type), base=baseInvType(type);
-  let totBase=0, totRet=0; const stCache={}, stCount={all:list.length};
-  const rows=list.map(inv=>{ const p=inv.party&&byCode(inv.party)?accLink(inv.party,byCode(inv.party).name):'—'; const cur=inv.cur==='2'?settings.cur2:settings.cur1; const sub=inv.lines.reduce((s,l)=>s+l.qty*l.price,0); totBase+=+inv.amount||0;
+  let totBase=0, totRet=0; const stCache={}, stCount={all:list.length}; const MT=type==='sale'?mtoMatchAll():null;
+  const rows=list.map(inv=>{ const ms=MT&&!inv.contractId?mtoState(inv,null,MT):null; const p=inv.party&&byCode(inv.party)?accLink(inv.party,byCode(inv.party).name):'—'; const cur=inv.cur==='2'?settings.cur2:settings.cur1; const sub=inv.lines.reduce((s,l)=>s+l.qty*l.price,0); totBase+=+inv.amount||0;
     const en=entries.find(e=>e.invId===inv.id);
     const orig=isRet&&inv.refInv?invoices.find(x=>x.id===+inv.refInv):null;
     const retV=isRet?0:returnsValueOf(inv.id); totRet+=retV;
@@ -8777,10 +8906,10 @@ function renderInvoiceTable(type, target){
     return `<tr data-st="${stt.st}"><td><b>${invLink(inv)}</b></td><td>${dateFmt(inv.date)}</td><td>${p}</td>
       <td class="num">${fmt(inv.cur==='2'?sub:inv.amount)} ${cur}${inv.cur==='2'?` <span style="color:var(--muted);font-size:11px">(${fmt(inv.amount)} ${settings.cur1})</span>`:''}</td>
       ${extra}
-      <td>${stPillHTML(stt)}</td>
+      <td>${stPillHTML(stt)}${mtoChip(ms)}</td>
       <td>${(whById(inv.wh)||{name:'—'}).name}</td>
       <td>${en?'<span class="chip gold">#'+en.id+'</span>':'—'}</td>
-      <td style="white-space:nowrap"><button class="btn btn-ghost btn-sm" title="${t('print')}" onclick="printInvoiceDoc(${inv.id})"><svg class="ic"><use href="#i-print"/></svg></button> <button class="btn btn-ghost btn-sm inv-send" title="${t('sendDoc')}" aria-label="${t('sendDoc')}" onclick="sendInvoiceDoc(${inv.id})"><svg class="ic"><use href="#i-send"/></svg></button> <button class="btn btn-ghost btn-sm" onclick="openInvoiceModal('${type}',${inv.id})">${t('edit')}</button>${retBtn} <button class="btn btn-danger btn-sm" onclick="deleteInvoice(${inv.id})">${t('del')}</button></td></tr>`;
+      <td style="white-space:nowrap"><button class="btn btn-ghost btn-sm" title="${t('print')}" onclick="printInvoiceDoc(${inv.id})"><svg class="ic"><use href="#i-print"/></svg></button> <button class="btn btn-ghost btn-sm inv-send" title="${t('sendDoc')}" aria-label="${t('sendDoc')}" onclick="sendInvoiceDoc(${inv.id})"><svg class="ic"><use href="#i-send"/></svg></button> <button class="btn btn-ghost btn-sm" onclick="openInvoiceModal('${type}',${inv.id})">${t('edit')}</button>${ms&&ms.left.length&&can('write')?` <button class="btn btn-ghost btn-sm inv-recv" onclick="mtoReceive(${inv.id})">${esc(t('ctReceive'))}</button>`:''}${retBtn} <button class="btn btn-danger btn-sm" onclick="deleteInvoice(${inv.id})">${t('del')}</button></td></tr>`;
   }).join('');
   const extraHead = isRet ? `<th>${t('origInvoice')}</th>` : `<th class="num">${t('returnedCol')}</th>`;
   const extraFoot = isRet ? '<td></td>' : `<td class="num">${totRet>0.005?fmt(totRet):''}</td>`;
@@ -8834,7 +8963,7 @@ function openContractModal(id){
   if(!requireWrite()) return;
   const c=id?contracts.find(x=>x.id===+id):null;
   if(c && c.status==='cancelled') return toastErr(t('ctIsCancelled'));
-  $('ctEditId').value=c?c.id:'';
+  $('ctrEditId').value=c?c.id:'';
   $('contractModalTitle').textContent=c?t('ctEdit')+' '+c.docNo:t('newContract');
   $('ctParty').innerHTML='<option value="">'+t('selectParty')+'</option>'+partyAccounts('sale').map(p=>`<option value="${p.code}">${esc(accLabel(p))}</option>`).join('');
   $('ctWh').innerHTML=warehouses.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('');
@@ -8842,7 +8971,7 @@ function openContractModal(id){
   $('ctCur').innerHTML=`<option value="1">${esc(settings.cur1)}</option>`+(hasCur2?`<option value="2">${esc(settings.cur2)}</option>`:'');
   $('ctLines').innerHTML=''; $('ctSched').innerHTML='';
   if(c){
-    $('ctNo').value=c.docNo; $('ctDate').value=c.date; $('ctParty').value=c.party; $('ctPhone').value=c.phone||''; $('ctIdNo').value=c.idNo||'';
+    $('ctrNo').value=c.docNo; $('ctrDate').value=c.date; $('ctParty').value=c.party; $('ctPhone').value=c.phone||''; $('ctIdNo').value=c.idNo||'';
     $('ctWh').value=c.wh; $('ctCur').value=c.cur==='2'?'2':'1'; $('ctRate').value=c.cur==='2'?(c.rate||''):'';
     (c.lines||[]).forEach(l=>ctAddLine(l)); $('ctDown').value=c.down||''; $('ctN').value=c.n||(c.schedule||[]).length||'';
     $('ctFirst').value=c.first||((c.schedule||[])[0]||{}).due||''; $('ctEvery').value=String(c.every||1);
@@ -8851,7 +8980,7 @@ function openContractModal(id){
     $('ctWarranty').value=c.warrantyMonths!=null?c.warrantyMonths:''; $('ctNotes').value=c.notes||'';
     $('ctRep').value=c.rep||''; $('ctGov').value=c.gov||''; $('ctArea').value=c.area||''; $('ctFloor').value=c.floor||'';
   } else {
-    $('ctNo').value='CT-'+pad(nextSeqNum(contracts,'docNo'),4); $('ctDate').value=todayISO(); $('ctParty').value=''; $('ctPhone').value=''; $('ctIdNo').value='';
+    $('ctrNo').value='CT-'+pad(nextSeqNum(contracts,'docNo'),4); $('ctrDate').value=todayISO(); $('ctParty').value=''; $('ctPhone').value=''; $('ctIdNo').value='';
     $('ctCur').value='1'; $('ctRate').value=''; ctAddLine(); ctAddLine(); $('ctDown').value=''; $('ctN').value='';
     $('ctFirst').value=ctAddMonths(todayISO(),1); $('ctEvery').value='1';
     $('ctDelDate').value=''; $('ctDelAddr').value=''; $('ctInstall').value='1'; $('ctInstDate').value=''; $('ctWarranty').value='12'; $('ctNotes').value='';
@@ -8861,19 +8990,31 @@ function openContractModal(id){
 }
 function ctCurChanged(keep){ const two=$('ctCur').value==='2'; $('ctRateField').style.display=two?'':'none'; if(two && !$('ctRate').value) $('ctRate').value=settings.fxRate||''; ctRecalc(); }
 function ctPartyChanged(){ const a=byCode($('ctParty').value); if(a && a.phone && !$('ctPhone').value) $('ctPhone').value=a.phone; if(a && a.address && !$('ctDelAddr').value) $('ctDelAddr').value=a.address; }
+function ctWsOptions(sel){ return '<option value="">'+esc(t('ctWs'))+' —</option>'+partyAccounts('purchase').map(p=>`<option value="${p.code}"${p.code===sel?' selected':''}>${esc(accLabel(p))}</option>`).join(''); }
+function ctSrcSet(tr, src){ tr.dataset.src=src; tr.classList.toggle('ct-o', src==='o'); const b=tr.querySelector('.iv-src'); if(b) srcPaint(b, src); }
+function ctSrcToggle(b){ const tr=b.closest('tr'); tr.dataset.user='1'; ctSrcSet(tr, tr.dataset.src==='o'?'s':'o'); }
 function ctAddLine(l){
   const it=l?itemById(l.item):null; const tr=document.createElement('tr');
-  tr.innerHTML=`<td><input class="ct-item" list="itemsList" aria-label="${esc(t('item'))}" value="${it?esc(it.code+' - '+it.name):''}" onchange="ctItemPicked(this)"></td>
+  const cn=esc(settings.cur1||'');
+  tr.innerHTML=`<td><input class="ct-item" list="itemsList" aria-label="${esc(t('item'))}" value="${it?esc(it.code+' - '+it.name):''}" onchange="ctItemPicked(this)">
+    <div class="ct-mto"><select class="ct-ws" aria-label="${esc(t('ctWs'))}">${ctWsOptions(l&&l.ws)}</select>
+    <input class="ct-wscost num" type="number" step="any" min="0" aria-label="${esc(t('ctWsCost'))}" placeholder="${esc(t('ctWsCost'))} (${cn})" title="${esc(t('ctWsCost'))} (${cn})" value="${l&&l.wsCost!=null?l.wsCost:''}">
+    <input class="ct-wsdue" type="date" aria-label="${esc(t('ctWsDue'))}" title="${esc(t('ctWsDue'))}" value="${l&&l.wsDue||''}"></div></td>
     <td><input class="ct-qty num" type="number" step="any" min="0" aria-label="${esc(t('qty'))}" value="${l?l.qty:''}" oninput="ctRecalc()"></td>
     <td><input class="ct-price num" type="number" step="any" min="0" aria-label="${esc(t('price'))}" value="${l?l.price:''}" oninput="ctRecalc()"></td>
-    <td class="ct-ltot num"></td><td><button type="button" class="btn btn-ghost btn-sm" aria-label="${esc(t('delete'))}" onclick="this.closest('tr').remove(); ctRecalc()"><svg class="ic"><use href="#i-x"/></svg></button></td>`;
-  $('ctLines').appendChild(tr); ctRecalc();
+    <td class="ct-ltot num"></td><td><button type="button" class="iv-src" onclick="ctSrcToggle(this)"></button></td><td><button type="button" class="btn btn-ghost btn-sm" aria-label="${esc(t('delete'))}" onclick="this.closest('tr').remove(); ctRecalc()"><svg class="ic"><use href="#i-x"/></svg></button></td>`;
+  $('ctLines').appendChild(tr); if(l) tr.dataset.user='1'; ctSrcSet(tr, l&&l.src==='o'?'o':'s'); ctRecalc();
 }
 function ctItemPicked(inp){ const it=ctItemByLabel(inp.value); const tr=inp.closest('tr'); if(!it) return;
   const pr=tr.querySelector('.ct-price'); if(!pr.value){ const base=+it.sell||+it.avgBuy||0; const r=$('ctCur').value==='2'?(+$('ctRate').value||1):1; pr.value=base?round2(base/r):''; }
-  const q=tr.querySelector('.ct-qty'); if(!q.value) q.value=1; ctRecalc(); }
+  const q=tr.querySelector('.ct-qty'); if(!q.value) q.value=1;
+  if(!tr.dataset.user) ctSrcSet(tr, srcAuto(it));
+  const wc=tr.querySelector('.ct-wscost'); if(wc && !wc.value && (+it.lastBuy||+it.avgBuy)) wc.value=round2(+it.lastBuy||+it.avgBuy);
+  ctRecalc(); }
 function ctReadLines(){ return [...document.querySelectorAll('#ctLines tr')].map(tr=>{ const label=tr.querySelector('.ct-item').value.trim(); const it=ctItemByLabel(label);
-  return {label, item:it?it.id:null, qty:+tr.querySelector('.ct-qty').value||0, price:+tr.querySelector('.ct-price').value||0, tr}; }).filter(l=>l.label||l.qty||l.price); }
+  const o=tr.dataset.src==='o', wcv=tr.querySelector('.ct-wscost').value;
+  return {label, item:it?it.id:null, qty:+tr.querySelector('.ct-qty').value||0, price:+tr.querySelector('.ct-price').value||0, tr,
+    src:o?'o':'', ws:o?tr.querySelector('.ct-ws').value:'', wsCost:o&&wcv!==''?+wcv:null, wsDue:o?tr.querySelector('.ct-wsdue').value:''}; }).filter(l=>l.label||l.qty||l.price); }
 function ctCalc(){ const lines=ctReadLines(); const sub=round2(lines.reduce((s,l)=>s+l.qty*l.price,0)); const V=ctVat(); const factor=(V.on&&!V.incl)?1+V.rate/100:1; return {lines, sub, total:round2(sub*factor), V}; }
 function ctReadSched(){ return [...document.querySelectorAll('#ctSched tr')].map(tr=>({due:tr.querySelector('.ct-due').value, amount:+tr.querySelector('.ct-amt').value||0})); }
 function ctRecalc(){
@@ -8902,9 +9043,9 @@ function ctGen(){
 
 // ---------- الحفظ ----------
 function saveContract(){ if(!requireWrite()) return;
-  const editId=+$('ctEditId').value; const prev=editId?contracts.find(x=>x.id===editId):null;
+  const editId=+$('ctrEditId').value; const prev=editId?contracts.find(x=>x.id===editId):null;
   if(prev && prev.status==='cancelled') return toastErr(t('ctIsCancelled'));
-  const date=$('ctDate').value, party=$('ctParty').value, wh=+$('ctWh').value, cur=$('ctCur').value==='2'?'2':'1';
+  const date=$('ctrDate').value, party=$('ctParty').value, wh=+$('ctWh').value, cur=$('ctCur').value==='2'?'2':'1';
   if(!party) return toastErr(t('invNoParty'));
   if(!date||badDate(date)) return toastErr(t('badDateMsg'));
   if(!wh||!whById(wh)) return toastErr(t('needWh'));
@@ -8916,7 +9057,9 @@ function saveContract(){ if(!requireWrite()) return;
   const down=round2(+$('ctDown').value||0); if(down<0||down>total+0.005) return toastErr(t('ctBadDown'));
   const sched=ctReadSched(); if(sched.some(s=>!s.due||badDate(s.due)||!(s.amount>0))) return toastErr(t('ctBadSched'));
   const diff=round2(total-down-sched.reduce((s,x)=>s+x.amount,0)); if(Math.abs(diff)>0.01) return toastErr(t('ctSumMismatch')+fmt(diff));
-  const invLines=good.map(l=>({item:l.item, qty:l.qty, price:l.price}));
+  if(good.some(l=>l.src==='o' && ((l.wsCost!=null && (!(l.wsCost>=0)||l.wsCost*l.qty>MAX_AMT)) || (l.wsDue && badDate(l.wsDue))))) return toastErr(t('badValue'));
+  const invLines=good.map(l=>{ const x={item:l.item, qty:l.qty, price:l.price}; if(l.src==='o'){ x.src='o'; if(l.wsCost!=null) x.wsCost=l.wsCost; } return x; });
+  const ctLines=good.map(l=>{ const x={item:l.item, qty:l.qty, price:l.price}; if(l.src==='o'){ x.src='o'; if(l.ws) x.ws=l.ws; if(l.wsCost!=null) x.wsCost=l.wsCost; if(l.wsDue) x.wsDue=l.wsDue; } return x; });
   const amount=round2(sub*(cur==='2'?rate:1)*((V.on&&!V.incl)?1+V.rate/100:1));
   const prevInv=prev?invoices.find(i=>i.id===+prev.invId):null;
   if(prevInv){ const rets=invReturnsOf(prevInv.id);
@@ -8936,7 +9079,7 @@ function saveContract(){ if(!requireWrite()) return;
   if(!ok) return;
   const n=Math.floor(+$('ctN').value||0)||sched.length;
   const obj=Object.assign({}, prev||{}, { id, docNo, date, party, phone:cleanTextInput($('ctPhone').value).trim(), idNo:cleanTextInput($('ctIdNo').value).trim(), wh, cur, rate:cur==='2'?rate:1,
-    lines:invLines, total, down, n, first:$('ctFirst').value||'', every:+$('ctEvery').value||1, schedule:sched.map(s=>({due:s.due, amount:round2(s.amount)})),
+    lines:ctLines, total, down, n, first:$('ctFirst').value||'', every:+$('ctEvery').value||1, schedule:sched.map(s=>({due:s.due, amount:round2(s.amount)})),
     deliveryDate:$('ctDelDate').value||'', deliveryAddr:cleanTextInput($('ctDelAddr').value).trim(), install:$('ctInstall').value==='1', installDate:$('ctInstDate').value||'',
     warrantyMonths:Math.max(0,Math.floor(+$('ctWarranty').value||0)), notes:cleanTextInput($('ctNotes').value).trim(),
     rep:cleanTextInput($('ctRep').value).trim(), gov:cleanTextInput($('ctGov').value).trim(), area:cleanTextInput($('ctArea').value).trim(), floor:cleanTextInput($('ctFloor').value).trim(), invId, status:prev?prev.status:'active' });
@@ -8958,6 +9101,32 @@ function ctPay(id){ if(!requireWrite()) return; const c=contracts.find(x=>x.id==
   const idx=s.next?s.rows.indexOf(s.next):-1; const lbl=idx<0?'':(s.next.down?t('ctDownRow'):String(idx+(+c.down>0?0:1)));
   $('vcDesc').value=t('ctPayDesc').replace('{n}',lbl)+' — '+c.docNo;
 }
+// ---------- ASAS MTO: بنود «حسب الطلب» وحالتها والاستلام من الورشة ----------
+// صفوف «حسب الطلب» لفاتورة بيع (أو عقد): الكمية المستلمة من فواتير الورشة المرتبطة توزَّع على الأسطر بالترتيب
+function mtoRows(inv, ctLines, MT){ if(!inv) return []; MT=MT||mtoMatchAll(); const g=MT.got[+inv.id]||{}, used={};
+  const src=(ctLines&&ctLines.length?ctLines:(inv.lines||[])).filter(l=>l.src==='o' && (+l.qty||0)>0);
+  return src.map(l=>{ const have=((g[l.item]||{}).qty||0)-(used[l.item]||0); const r=Math.max(0,Math.min(+l.qty,have)); used[l.item]=(used[l.item]||0)+r;
+    return {l, got:r, left:Math.max(0,+l.qty-r)}; }); }
+function mtoState(inv, ctLines, MT){ const rows=mtoRows(inv,ctLines,MT); if(!rows.length) return null;
+  const left=rows.filter(r=>r.left>1e-9), got=rows.some(r=>r.got>1e-9);
+  const key=!left.length?'done':(ctLines&&left.some(r=>!r.l.ws)?'none':(got?'part':'ord'));
+  const due=left.map(r=>r.l.wsDue).filter(Boolean).sort()[0]||'';
+  return {rows, left, key, due, late:!!(left.length && due && due<todayISO())}; }
+function mtoChip(s){ if(!s) return ''; const m={done:['ok','mtoReceived'], part:['mid','mtoPartial'], ord:['','mtoOrdered'], none:['','mtoNotOrdered']}[s.key];
+  return `<span class="mto-chip ${m[0]}${s.late?' late':''}" title="${esc(s.due?t('ctWsDue')+': '+dateFmt(s.due):'')}">${esc(t(m[1]))}</span>`; }
+// يفتح فاتورة شراء من الورشة مرتبطة بفاتورة البيع (forInv) ومملوءة بالباقي
+function mtoReceive(saleId, ctLines, docNo){ if(!requireWrite()) return; const inv=invoices.find(i=>i.id===+saleId); if(!inv) return;
+  const left=mtoRows(inv, ctLines).filter(r=>r.left>1e-9); if(!left.length) return toast(t('ctRecvNone'));
+  const wss=[...new Set(left.map(r=>r.l.ws||''))]; const ws=wss.find(Boolean)||''; const pick=left.filter(r=>(r.l.ws||'')===(ws||wss[0]));
+  openInvoiceModal('purchase'); INV_FORINV=inv.id;
+  if(ws && $('invParty').querySelector(`option[value="${ws}"]`)) $('invParty').value=ws;
+  if(whById(inv.wh)) $('invWh').value=inv.wh; $('invPay').value='credit';
+  $('invLines').innerHTML=''; pick.forEach(r=>{ const it=itemById(r.l.item); addInvLine(it?it.code+' - '+it.name:'', round2(r.left)||r.left, r.l.wsCost!=null?r.l.wsCost:'', 'o'); });
+  $('invDesc').value=t('ctRecvDesc').replace('{n}', docNo||inv.docNo);
+  invPayChanged(); updateInvTotals(); refreshInvAvail(); invSheetSync();
+  if(wss.length>1){ const w=byCode(ws); toast(t('ctRecvPickWs').replace('{w}', w?w.name:ws), 'info'); }
+}
+function ctReceive(id){ const c=contracts.find(x=>x.id===+id); if(!c||c.status==='cancelled') return; mtoReceive(c.invId, c.lines, c.docNo); }
 function ctMark(id, what){ if(!requireWrite()) return; const c=contracts.find(x=>x.id===+id); if(!c||c.status==='cancelled') return;
   const k=what==='installed'?'installedAt':'deliveredAt'; c[k]=c[k]?'':todayISO();
   logAudit('update','contract',c.docNo+' — '+t(what==='installed'?'ctInstalled':'ctDelivered')+(c[k]?'':' ×')); persist(); renderAll(); }
@@ -8982,22 +9151,24 @@ function renderContracts(){
     + kpiCard(ico('alert'), t('ctKLate'), String(live.filter(x=>x.s.key==='late').length), fmt(round2(live.reduce((s,x)=>s+x.s.lateAmt*base(x),0)))+' '+C1(), live.some(x=>x.s.key==='late')?'pom':'')
     + kpiCard(ico('clock'), t('ctKSoon'), fmt(round2(live.reduce((s,x)=>s+x.s.soonAmt*base(x),0))), C1(), '');
   if(!list.length){ host.innerHTML=`<div class="empty">${esc(t('emptyContracts'))}${can('write')?`<div style="margin-top:10px"><button class="btn btn-primary btn-sm" onclick="openContractModal()">${esc(t('newContract'))}</button></div>`:''}</div>`; const tb=$('contractsTableTools'); if(tb) tb.style.display='none'; return; }
-  const w=can('write'), del=can('delete');
+  const w=can('write'), del=can('delete'), MT=mtoMatchAll();
   const rows=st.map(({c,s})=>{ const inv=invoices.find(i=>i.id===+c.invId); const cn=esc(ctCurName(c)); const pill=CT_PILL[s.key];
+    const ms=s.key!=='cancelled'?mtoState(inv, c.lines, MT):null;
     const lbl={active:'stActive',late:'stLate',done:'stDone',cancelled:'stCancelled'}[s.key];
-    const chips=[c.deliveredAt?`<span class="st-pill paid">${esc(t('ctDelivered'))}</span>`:'', c.install?(c.installedAt?`<span class="st-pill paid">${esc(t('ctInstalled'))}</span>`:`<span class="st-pill partial">${esc(t('ctInstallShort'))}</span>`):''].join('');
-    const nx=s.key==='cancelled'||s.key==='done'||!s.next?'—':`${fmt(s.next.left)} <span class="ct-sub">${dateFmt(s.next.due)}</span>`;
+    const chips=[c.deliveredAt?`<span class="st-pill paid">${esc(t('ctDelivered'))}</span>`:'', c.install?(c.installedAt?`<span class="st-pill paid">${esc(t('ctInstalled'))}</span>`:`<span class="st-pill partial">${esc(t('ctInstallShort'))}</span>`):'', mtoChip(ms)].join('');
+    const nx=s.key==='cancelled'||s.key==='done'||!s.next?'—':`${fmt(s.next.left)} <span class="ct-sub"><bdi>${dateFmt(s.next.due)}</bdi></span>`;
     const live=s.key!=='cancelled';
     const end=ctEndDate(c), loc=ctLoc(c);
     const dl=c.deliveryDate?dateFmt(c.deliveryDate):'—';
-    return `<tr data-st="${s.key}"><td><b>${esc(c.docNo)}</b>${inv?`<span class="ct-sub">${esc(inv.docNo)}</span>`:''}</td><td>${byCode(c.party)?accLink(c.party,byCode(c.party).name):'—'}${c.rep?`<span class="ct-sub">${esc(t('ctRep'))}: ${esc(c.rep)}</span>`:''}${loc?`<span class="ct-sub">${esc(loc)}</span>`:''}</td>
+    return `<tr data-st="${s.key}"><td style="white-space:nowrap"><b>${esc(c.docNo)}</b>${inv?`<span class="ct-sub">${esc(inv.docNo)}</span>`:''}</td><td class="ct-cust">${byCode(c.party)?accLink(c.party,byCode(c.party).name):'—'}${c.rep?`<span class="ct-sub">${esc(t('ctRep'))}: ${esc(c.rep)}</span>`:''}${loc?`<span class="ct-sub">${esc(loc)}</span>`:''}</td>
       <td>${dateFmt(c.date)}</td><td title="${esc(t('ctEndTip'))}">${end?dateFmt(end):'—'}</td><td>${dl}</td>
       <td class="num">${fmt(c.total)} ${cn}</td><td class="num">${live?fmt(s.paid):'—'}</td><td class="num">${live?fmt(s.remain):'—'}</td><td class="num">${nx}</td>
       <td><span class="st-pill ${pill}">${esc(t(lbl))}</span><div class="ct-chips" style="margin-top:3px">${chips}</div></td>
-      <td style="white-space:nowrap">${live&&w&&s.remain>0.005?`<button class="btn btn-primary btn-sm ct-pay" onclick="ctPay(${c.id})">${esc(t('ctPay'))}</button> `:''}
+      <td class="ct-act">${live&&w&&s.remain>0.005?`<button class="btn btn-primary btn-sm ct-pay" onclick="ctPay(${c.id})">${esc(t('ctPay'))}</button> `:''}
         <button class="btn btn-ghost btn-sm" title="${esc(t('print'))}" aria-label="${esc(t('print'))}" onclick="printContract(${c.id})"><svg class="ic"><use href="#i-print"/></svg></button>
         <button class="btn btn-ghost btn-sm ct-send" title="${esc(t('sendDoc'))}" aria-label="${esc(t('sendDoc'))}" onclick="sendContractDoc(${c.id})"><svg class="ic"><use href="#i-send"/></svg></button>
         ${live&&w?`<button class="btn btn-ghost btn-sm" title="${esc(t('edit'))}" aria-label="${esc(t('edit'))}" onclick="openContractModal(${c.id})"><svg class="ic"><use href="#i-edit"/></svg></button>
+        ${ms&&ms.left.length?`<button class="btn btn-ghost btn-sm ct-recv" onclick="ctReceive(${c.id})">${esc(t('ctReceive'))}</button>`:''}
         <button class="btn btn-ghost btn-sm ct-del" onclick="ctMark(${c.id},'delivered')">${esc(c.deliveredAt?t('ctDelivered')+' ✓':t('ctMarkDel'))}</button>
         ${c.install?`<button class="btn btn-ghost btn-sm ct-inst" onclick="ctMark(${c.id},'installed')">${esc(c.installedAt?t('ctInstalled')+' ✓':t('ctMarkInst'))}</button>`:''}`:''}
         ${live&&del?`<button class="btn btn-danger btn-sm ct-cancel" title="${esc(t('ctCancel'))}" aria-label="${esc(t('ctCancel'))}" onclick="cancelContract(${c.id})"><svg class="ic"><use href="#i-x"/></svg></button>`:''}</td></tr>`; }).join('');
@@ -9039,7 +9210,7 @@ ol{margin:2px 0;padding-inline-start:18px} li{margin:1px 0}
 </style></head><body>
 <div class="head"><div><div class="company">${esc(settings.company||'')}</div><div class="muted">${esc(settings.address||'')}${settings.phone?' — '+esc(settings.phone):''}</div></div>${settings.logo?`<img class="logo" src="${settings.logo}" alt="">`:''}</div>
 ${c.status==='cancelled'?`<div class="cancel">${L('stCancelled')} — ${dateFmt(c.cancelledAt)}</div>`:''}
-<h1>${L('ctDocTitle')}</h1><div class="no" dir="ltr">${esc(c.docNo)} · ${dateFmt(c.date)}</div>
+<h1>${L('ctDocTitle')}</h1><div class="no"><bdi>${esc(c.docNo)}</bdi> · <bdi>${dateFmt(c.date)}</bdi></div>
 <div class="parties"><div class="box"><h3>${L('ctSeller')}</h3><b>${esc(settings.company||'')}</b><div class="muted">${esc(settings.address||'')} ${settings.phone?'· '+esc(settings.phone):''}</div></div>
 <div class="box"><h3>${L('ctBuyer')}</h3><b>${esc(p.name||'')}</b><div class="muted">${c.idNo?L('ctIdNo')+': '+esc(c.idNo)+' · ':''}${c.phone?esc(c.phone):''}</div>${ctLoc(c)?`<div class="muted">${esc(ctLoc(c))}</div>`:''}</div></div>
 <div class="del" style="margin-bottom:6px"><span>${L('ctContractDate')}: <b>${dateFmt(c.date)}</b></span>${ctEndDate(c)?`<span>${L('ctEnd')}: <b>${dateFmt(ctEndDate(c))}</b></span>`:''}${c.deliveryDate?`<span>${L('ctDelDate')}: <b>${dateFmt(c.deliveryDate)}</b></span>`:''}${c.rep?`<span>${L('ctRep')}: <b>${esc(c.rep)}</b></span>`:''}</div>
@@ -9160,8 +9331,28 @@ function renderCtReports(){
       <td class="num">${fmt(s.lateAmt)} ${esc(ctCurName(c))}</td><td>${dateFmt(old)}</td><td class="num">${days(old)}</td><td>${can('write')?`<button class="btn btn-primary btn-sm" onclick="ctPay(${c.id})">${esc(t('ctPay'))}</button>`:''}</td></tr>`; });
   h+=crCard(t('crLate'), late.length?crTable([{l:t('ctNo')},{l:t('customer')},{l:t('ctRep')},{l:t('ctLocation')},{l:t('crKLate'),n:1},{l:t('crOldest')},{l:t('crDays'),n:1},{l:''}], lateRows,
     `<tr><td colspan="4">${esc(t('crTotalRow'))} (${esc(C1())})</td><td class="num">${F(lT)}</td><td colspan="3"></td></tr>`):none);
+  h+=mtoReportCards(inP, F);
   body.innerHTML=h;
 }
+// ربح كل عقد (الصافي بعد المرتجعات ناقص التكلفة من المحرّك) + طلبيات الورشات التي لم تصل فاتورتها
+function mtoReportCards(inP, F){ const MT=mtoMatchAll(); const none=`<div class="empty">${esc(t('mtoNoRows'))}</div>`;
+  const sumO=o=>Object.values(o||{}).reduce((a,v)=>a+(+v||0),0);
+  let tS=0,tC=0; const rows=inP.map(({c})=>{ const inv=invoices.find(i=>i.id===+c.invId); if(!inv) return '';
+    let sale=sumO(INV_NETS[inv.id]), cost=sumO(INV_COSTS[inv.id]);
+    invoices.forEach(r=>{ if(r.type==='saleReturn' && +r.refInv===+inv.id){ sale-=sumO(INV_NETS[r.id]); cost-=sumO(INV_COSTS[r.id]); } });
+    const ms=mtoState(inv, c.lines, MT), prov=!!(ms && ms.left.length); const pr=sale-cost; tS+=sale; tC+=cost; const p=byCode(c.party);
+    return `<tr${prov?' data-st="partial"':''}><td>${esc(c.docNo)}</td><td>${p?esc(p.name):'—'}</td><td class="num">${F(sale)}</td><td class="num">${F(cost)}</td><td class="num${pr<-0.005?' neg':''}">${F(pr)}</td><td class="num">${sale>0.005?(Math.round(pr/sale*1000)/10)+'%':'—'}</td><td><span class="st-pill ${prov?'partial':'paid'}">${esc(t(prov?'mtoProvisional':'mtoActual'))}</span></td></tr>`; }).filter(Boolean);
+  let h=crCard(t('mtoRepProfit'), rows.length?crTable([{l:t('ctNo')},{l:t('customer')},{l:t('crValue'),n:1},{l:t('mtoCost'),n:1},{l:t('mtoProfit'),n:1},{l:t('mtoMargin'),n:1},{l:t('status')}], rows,
+    `<tr><td colspan="2">${esc(t('crTotalRow'))} (${esc(C1())})</td><td class="num">${F(tS)}</td><td class="num">${F(tC)}</td><td class="num">${F(tS-tC)}</td><td class="num">${tS>0.005?(Math.round((tS-tC)/tS*1000)/10)+'%':'—'}</td><td></td></tr>`):none);
+  // المستحق للورشات: كل بنود «حسب الطلب» الباقية (عقود وفواتير بيع) × السعر المتفق، حسب الورشة
+  const ws=new Map(); invoices.forEach(inv=>{ if(inv.type!=='sale') return; const c=inv.contractId?contracts.find(x=>x.id===+inv.contractId):null; if(c&&c.status==='cancelled') return;
+    mtoRows(inv, c?c.lines:null, MT).forEach(r=>{ if(r.left<=1e-9) return; const k=r.l.ws||''; const o=ws.get(k)||{n:0,q:0,v:0,due:'',docs:new Set()};
+      o.n++; o.q+=r.left; o.v+=r.left*(+r.l.wsCost||0); if(r.l.wsDue && (!o.due||r.l.wsDue<o.due)) o.due=r.l.wsDue; o.docs.add(c?c.docNo:(inv.docNo||'#'+inv.id)); ws.set(k,o); }); });
+  const today=todayISO(); let wT=0; const wr=[...ws.entries()].sort((a,b)=>b[1].v-a[1].v).map(([k,o])=>{ const p=k?byCode(k):null; wT+=o.v;
+    return `<tr${o.due&&o.due<today?' data-st="late"':''}><td>${p?esc(p.name):esc(t('mtoNotOrdered'))}</td><td>${esc([...o.docs].join('، '))}</td><td class="num">${fmtQ(o.q)}</td><td class="num">${F(o.v)}</td><td>${o.due?dateFmt(o.due):'—'}</td></tr>`; });
+  h+=crCard(t('mtoRepOwed')+' — '+t('mtoOwedPending'), wr.length?crTable([{l:t('ctWs')},{l:t('ctNo')},{l:t('qty'),n:1},{l:t('ctWsCost'),n:1},{l:t('ctWsDue')}], wr,
+    `<tr><td colspan="3">${esc(t('crTotalRow'))} (${esc(C1())})</td><td class="num">${F(wT)}</td><td></td></tr>`):`<div class="empty">${esc(t('crNone'))}</div>`);
+  return h; }
 // ===== /ASAS CONTRACTS =====
 
 /* ============================================================
@@ -11835,7 +12026,7 @@ function renderBalances(){
   let html=`<table class="sk-table"><thead><tr><th>${t('itemCol')}</th><th>${t('skCat')}</th>`;
   if(showWh) whs.forEach(w=>html+=`<th class="num">${esc(w.name)}</th>`);
   html+=`<th class="num">${t('total')}</th><th class="num">${t('skCost')}</th><th class="num">${t('skSell')}</th><th class="num">${t('valueAtCost')}</th><th>${t('skStatus')}</th></tr></thead><tbody>`;
-  let grandVal=0; const catIdx={};
+  let grandVal=0; const catIdx={}; const MTb=contracts.length?mtoMatchAll():null;
   its.forEach(it=>{ let tot=0; let cells='';
     whs.forEach(w=>{ const qq=stockBalance(it.id,w.id); tot+=qq; if(showWh) cells+=`<td class="num ${qq<0?'neg':''}">${qq?fmtQ(qq):'—'}</td>`; });
     const uc=itemUnitCost(it), val=tot*uc; grandVal+=val;
@@ -11844,7 +12035,7 @@ function renderBalances(){
     const pct=all<=0?0:Math.min(100,Math.round(all/Math.max(mn*2,all,1)*100));
     const nm=(it.name||'').trim(), ini=esc(nm.charAt(0)||'•');
     const stLbl={ok:t('skOk'),low:t('skLow'),out:t('dxOutStock')}[st];
-    html+=`<tr><td class="sk-item"><div class="sk-row"><span class="sk-av c${catIdx[cat]%6}">${ini}</span><span class="sk-nm">${itemLink(it.id,it.name)}<small><span class="num">${esc(it.code)}</span> · ${esc(it.unit||'—')}${mn>0?' · '+esc(t('dxMinShort'))+' '+fmtQ(mn):''}</small></span></div></td><td><span class="sk-cat">${esc(cat||t('skNoCat'))}</span></td>${cells}<td class="num"><div class="sk-qty"><b class="${tot<0?'neg':''}">${fmtQ(tot)}</b><i class="sk-bar ${st}"><i style="width:${pct}%"></i></i></div></td><td class="num">${fmt(uc)}</td><td class="num">${+it.sell?fmt(+it.sell):'—'}</td><td class="num">${fmt(val)}</td><td><span class="sk-st ${st}" ${mn>0?`title="${esc(t('minQty'))}: ${fmtQ(mn)}"`:''}>${esc(stLbl)}</span></td></tr>`;
+    html+=`<tr><td class="sk-item"><div class="sk-row"><span class="sk-av c${catIdx[cat]%6}">${ini}</span><span class="sk-nm">${itemLink(it.id,it.name)}<small><span class="num">${esc(it.code)}</span> · ${esc(it.unit||'—')}${mn>0?' · '+esc(t('dxMinShort'))+' '+fmtQ(mn):''}${MTb?slHeldHTML(it,MTb).replace('<div class="sl-res"','<span class="sl-res sk-held"').replace(/<\/div>$/,'</span>'):''}</small></span></div></td><td><span class="sk-cat">${esc(cat||t('skNoCat'))}</span></td>${cells}<td class="num"><div class="sk-qty"><b class="${tot<0?'neg':''}">${fmtQ(tot)}</b><i class="sk-bar ${st}"><i style="width:${pct}%"></i></i></div></td><td class="num">${fmt(uc)}</td><td class="num">${+it.sell?fmt(+it.sell):'—'}</td><td class="num">${fmt(val)}</td><td><span class="sk-st ${st}" ${mn>0?`title="${esc(t('minQty'))}: ${fmtQ(mn)}"`:''}>${esc(stLbl)}</span></td></tr>`;
   });
   html+=`</tbody><tfoot><tr><td colspan="${2+(showWh?whs.length:0)}">${t('stockValue')}</td><td></td><td></td><td></td><td class="num">${fmt(grandVal)} ${C1()}</td><td></td></tr></tfoot></table>`;
   $('balTable').innerHTML=html;
@@ -11909,10 +12100,10 @@ function openItemModal(id, kind){
   if(editing){
     $('itParent').value=it.parent||''; $('itCode').value=it.code; $('itName').value=it.name;
     $('itUnit').value=it.unit||''; $('itSell').value=it.sell||'';
-    $('itFirstBuy').value=it.firstBuy||''; $('itLastBuy').value=it.lastBuy||''; $('itAvgBuy').value=it.avgBuy!=null?round2(it.avgBuy):''; $('itMinQty').value=it.minQty||''; $('itBarcode').value=it.barcode||'';
+    $('itFirstBuy').value=it.firstBuy||''; $('itLastBuy').value=it.lastBuy||''; $('itAvgBuy').value=it.avgBuy!=null?round2(it.avgBuy):''; $('itMinQty').value=it.minQty||''; $('itBarcode').value=it.barcode||''; $('itMto').checked=!!it.mto;
   }else{
     $('itParent').value=''; $('itCode').value=''; $('itName').value='';
-    $('itUnit').value=settings.defaultUnit||''; $('itSell').value=''; $('itFirstBuy').value=''; $('itLastBuy').value=''; $('itAvgBuy').value=''; $('itMinQty').value=''; $('itBarcode').value='';
+    $('itUnit').value=settings.defaultUnit||''; $('itSell').value=''; $('itFirstBuy').value=''; $('itLastBuy').value=''; $('itAvgBuy').value=''; $('itMinQty').value=''; $('itBarcode').value=''; $('itMto').checked=false;
   }
   bcPrevItem();
   // بعد أول حركة على الصنف تُحتسب الأسعار من الحركات (المتوسط المرجّح) ولا تُعدَّل يدوياً
@@ -11942,16 +12133,16 @@ function saveItem(){ if(!requireWrite())return;
   }else{
     const firstBuy=+$('itFirstBuy').value||0, lastBuy=+$('itLastBuy').value||0, sell=+$('itSell').value||0, minQty=Math.max(0,+$('itMinQty').value||0);
     const avgManual=$('itAvgBuy').value!==''?+$('itAvgBuy').value:null;
-    const unit=$('itUnit').value.trim(), barcode=bcClean($('itBarcode').value);
+    const unit=$('itUnit').value.trim(), barcode=bcClean($('itBarcode').value), mto=!!($('itMto')&&$('itMto').checked);
     if([firstBuy,lastBuy,sell,avgManual||0].some(badNum)) return toastErr(t('badValue')+t('price'));
     if(barcode && (bcTaken(barcode,id||null) || items.some(i=>i.kind==='item' && i.id!==id && String(i.barcode||'')===code))) return toastErr(t('tBcUsed'));
     if(id){
-      const it=itemById(id); Object.assign(it, {parent, kind, code, name, unit, sell, minQty}); if(barcode) it.barcode=barcode; else delete it.barcode;
+      const it=itemById(id); Object.assign(it, {parent, kind, code, name, unit, sell, minQty}); if(barcode) it.barcode=barcode; else delete it.barcode; if(mto) it.mto=true; else delete it.mto;
       // صنف بلا حركات: الأسعار المُدخلة تُحفظ كسعر مرجعي افتتاحي (تبقى بعد إعادة الاحتساب)
       if(!itemHasActivity(id)){ const avg=avgManual!=null?avgManual:(firstBuy||lastBuy); Object.assign(it,{openFirstBuy:firstBuy||avg, openAvg:avg, openQty:0, firstBuy:firstBuy||avg, lastBuy:lastBuy||avg, avgBuy:avg, buy:avg}); }
     }else{
       const avg = avgManual!=null?avgManual:(firstBuy||lastBuy);
-      items.push({id:items.length?Math.max(...items.map(i=>i.id))+1:1, parent, kind, code, name, unit, openFirstBuy:firstBuy||avg, openAvg:avg, openQty:0, firstBuy:firstBuy||avg, lastBuy:lastBuy||avg, avgBuy:avg, qtyAcc:0, buy:avg, sell, minQty, ...(barcode?{barcode}:{})});
+      items.push({id:items.length?Math.max(...items.map(i=>i.id))+1:1, parent, kind, code, name, unit, openFirstBuy:firstBuy||avg, openAvg:avg, openQty:0, firstBuy:firstBuy||avg, lastBuy:lastBuy||avg, avgBuy:avg, qtyAcc:0, buy:avg, sell, minQty, ...(barcode?{barcode}:{}), ...(mto?{mto:true}:{})});
     }
   }
   if(kind!=='cat') recomputeInvoices();
@@ -13159,7 +13350,7 @@ document.addEventListener('keydown', e=>{
 });
 window.addEventListener('beforeunload', e=>{ if(dirty && !fileHandle){ e.preventDefault(); e.returnValue=''; } });
 
-function seedAll(){ accounts=seedAccounts(); entries=seedEntries(); items=seedItems(); warehouses=seedWarehouses(); stockMoves=seedStockMoves(); invoices=[]; projects=seedProjects(); certificates=seedCertificates(); subcontracts=seedSubcontracts(); projectCosts=seedProjectCosts(); costCenters=seedCostCenters(); cheques=seedCheques(); vouchers=[]; advances=[]; contracts=[]; ensureChequeAccounts(); ensureVatCogsAccounts(); ensureFxAccounts(); }
+function seedAll(){ accounts=seedAccounts(); entries=seedEntries(); items=seedItems(); warehouses=seedWarehouses(); stockMoves=seedStockMoves(); invoices=[]; projects=seedProjects(); certificates=seedCertificates(); subcontracts=seedSubcontracts(); projectCosts=seedProjectCosts(); costCenters=seedCostCenters(); cheques=seedCheques(); vouchers=[]; advances=[]; contracts=[]; ensureChequeAccounts(); ensureVatCogsAccounts(); ensureFxAccounts(); ensureMtoAccounts(); }
 
 /* تمّ نقل كتلة الإقلاع (init) إلى نهاية السكربت لضمان تعريف كل الثوابت/الدوال قبل تشغيلها */
 
@@ -13181,8 +13372,8 @@ async function aesDecrypt(key, obj){ const pt=await crypto.subtle.decrypt({name:
 async function sha256Hex(str){ const h=await crypto.subtle.digest('SHA-256', enc.encode(str)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
 /* ---------- إصدار المنتج (لتمييز أحدث نسخة عند التوزيع) ---------- */
-const APP_VERSION='2.3';
-const APP_BUILD='2026-12-08';
+const APP_VERSION='2.4';
+const APP_BUILD='2026-12-09';
 /* ---------- ترخيص الجهاز الإجباري (مستقل عن الأمان) ---------- */
 const LIC_KEY='contracting_license_v1';
 const LICENSE_REQUIRED=true;  // اجعلها false لتعطيل الترخيص الإجباري
@@ -13262,6 +13453,7 @@ function deviceLicenseStatus(){
   const lic=effLicense();
   if(LICENSE_REQUIRED===false) return {ok:true, unlimited:true, id:lic.id};
   if(!lic.activated) return {ok:false, neverActivated:true, id:lic.id};
+  if(!lic.site && lic.rvk && licNonceOf(lic)===lic.rvk) return {ok:false, revoked:true, id:lic.id}; // سحبه البائع (مسروق/مُشارَك): قراءة فقط، والبيانات لا تُمسّ؛ مفتاح جديد يرفعه
   if(!lic.exp) return {ok:true, unlimited:true, id:lic.id};
   const now=Date.now(); const ms=lic.exp-now;
   const daysLeft=Math.ceil(ms/86400000);
@@ -13550,7 +13742,7 @@ function applyLicenseLock(){
   document.body.classList.toggle('license-locked', locked);
   const banner=$('licenseBanner');
   if(banner){
-    if(locked){ const dl=deviceLicenseStatus(); banner.innerHTML=`<span>${ico('lock')} ${dl.neverActivated?t('previewModeMsg'):t('licenseExpiredMsg')}</span><button class="btn btn-gold btn-sm" onclick="openActivateModal()">${ico('key')} ${t('activateBtn')}</button>`; banner.style.display='flex'; }
+    if(locked){ const dl=deviceLicenseStatus(); banner.innerHTML=`<span>${ico('lock')} ${dl.neverActivated?t('previewModeMsg'):dl.revoked?t('licenseRevokedMsg'):t('licenseExpiredMsg')}</span><button class="btn btn-gold btn-sm" onclick="openActivateModal()">${ico('key')} ${t('activateBtn')}</button>`; banner.style.display='flex'; }
     else banner.style.display='none';
   }
 }
@@ -13580,7 +13772,7 @@ async function submitActivateModal(){
   $('actErr').textContent=t('checking');
   const _pd=deviceLicenseStatus(), prevF=lwFeat(), wasOk=_pd.ok && !_pd.neverActivated;
   const r=await activateDeviceKey(key);
-  if(r.ok){ closeModal('activateModal'); toast(r.days>=9000?t('licenseActivatedUnlimited'):t('licenseActivatedDays').replace('{d}',r.days)); applyLicenseLock(); updateLicenseChip(); applySettingsToUI(); fillAllSelects(); renderAll(); if(typeof renderUsers==='function' && document.querySelector('#page-users.active')) renderUsers(); confetti();
+  if(r.ok){ cbkActEvent(r.days); closeModal('activateModal'); toast(r.days>=9000?t('licenseActivatedUnlimited'):t('licenseActivatedDays').replace('{d}',r.days)); applyLicenseLock(); updateLicenseChip(); applySettingsToUI(); fillAllSelects(); renderAll(); if(typeof renderUsers==='function' && document.querySelector('#page-users.active')) renderUsers(); confetti();
     const _wz=$('welcomeModal').classList.contains('open') && WIZ && WIZ.first; if(_wz) closeModal('welcomeModal'); closeModal('pvModal');
     openLicWizard({prevF, wasOk, setup:_wz}); }
   else if(r.used) $('actErr').textContent=t('keyAlreadyUsed');
@@ -13679,7 +13871,8 @@ function openPreviewWelcome(){
   $('pvBody').innerHTML=`<div class="pv-hero"><div class="lw-badge">${ico('eye')}</div><b style="font-size:17px">${t('pvHead')}</b><p>${t('pvMsg')}</p></div>
   <div class="lw-mods">${PV_TOUR.map(([ic,k])=>`<div class="lw-mod"><div class="lw-ic">${ico(ic)}</div><div><b>${t(k)}</b><span>${t(k+'S')}</span></div></div>`).join('')}</div>
   <div class="pv-id"><span>${t('licenseIdLabel')}</span><code id="pvDevId">${esc(dl.id)}</code><button class="btn btn-ghost btn-sm" onclick="copyText('${esc(dl.id)}',this)">${ico('copy')}</button>${SUPPORT_WHATSAPP?`<button class="btn btn-gold btn-sm" onclick="pvAskKey()">${ico('chat')} ${t('pvAskKey')}</button>`:''}</div>
-  <div class="lw-note">${t('pvNote')}</div>`;
+  <div class="lw-note">${t('pvNote')}</div>
+  <div style="text-align:center;margin-top:10px"><button class="btn btn-ghost btn-sm" id="pvCbkBtn" onclick="cbkOpenRestore()">${ico('download')} ${t('cbkRestorePv')}</button></div>`;
   $('pvModal').classList.add('open'); }
 function pvAskKey(){ const dl=deviceLicenseStatus(); window.open('https://wa.me/'+SUPPORT_WHATSAPP.replace(/\D/g,'')+'?text='+encodeURIComponent(t('pvAskTxt')+'\n'+t('licenseIdLabel')+': '+dl.id),'_blank','noopener'); }
 // أول تشغيل: بلا ترخيص ← ترحيب المعاينة، وإلا معالج الإعداد
@@ -13696,7 +13889,8 @@ async function afterLogin(){
   $('loginScreen').style.display='none'; setAppLocked(false);
   updateUserChip(); updateLicenseChip(); applyLicenseLock(); startStatusClock(); renderStatusBar();
   const dl=deviceLicenseStatus();
-  if(!dl.unlimited && dl.ok && dl.daysLeft<=7) toast(t('licenseWarn').replace('{d}', dl.daysLeft));
+  if(!dl.unlimited && dl.ok && dl.daysLeft<=14) toast(t('licenseWarn').replace('{d}', dl.daysLeft), dl.daysLeft<=3?'warn':'info', 8000);
+  vmRender(); setTimeout(()=>{ try{ noticeCheck(!!getDeviceLicense().rvk); }catch(e){} }, 6000);
   tryReconnectHandle().then(()=>updateLinkStatus());
   checkBackupReminder(); scheduleUpdateCheck(); syncBoot();
   lgRemember();
@@ -14121,7 +14315,7 @@ function showLicenseExpired(){
     <div class="lg-card">
       <div class="lg-logo">${logo}</div>
       <div class="lg-head"><b>${esc(settings.company)||t('systemTitle')}</b><small>${t('secLoginSub')}</small></div>
-      <div class="lg-lic bad">${ico('lock')} ${t('licenseExpiredMsg')}</div>
+      <div class="lg-lic bad">${ico('lock')} ${dl.revoked?t('licenseRevokedMsg'):t('licenseExpiredMsg')}</div>
       <div class="lg-field"><label>${t('licenseIdLabel')}</label>
         <div class="lg-idbox"><code>${esc(dl.id||'')}</code><button type="button" class="lg-copy" title="${t('copyId')}" onclick="copyText('${esc(dl.id||'')}',this)"><svg class="ic"><use href="#i-copy"/></svg></button></div>
         <div style="font-size:10.5px;color:var(--muted);margin-top:5px">${t('sendIdToVendor')}</div></div>
@@ -14807,7 +15001,7 @@ function elogText(list){
 let _elogBusy=false;
 async function elogFlush(force){
   if(_elogBusy||!elogLive()||(typeof navigator!=='undefined'&&navigator.onLine===false)) return 'skip';
-  const o=elogGet(); if(o.off) return 'off';
+  const o=elogGet(); if(o.off||remoteOff('elog')) return 'off';
   const pend=elogPending(o); if(!pend.length) return 'empty';
   // يُرسل فقط إن كان فيه خطأ جديد لم يُبلَّغ، أو تكرار لخطأ قديم في يوم جديد
   const day=localISO(new Date()); if(o.day!==day){ o.day=day; o.dn=0; }
@@ -14833,10 +15027,344 @@ function elogRenderCard(){ const b=$('elogCardBody'); if(!b) return; const o=elo
   (o.at?`<div style="font-size:12px;color:var(--muted);margin-top:8px">${esc(t('elogLast'))}: ${esc(new Date(o.at).toLocaleString())}</div>`:''); }
 if(typeof window!=='undefined'){ window.addEventListener('online',()=>setTimeout(()=>elogFlush(),3000)); setInterval(()=>elogFlush(), 10*60000); setTimeout(()=>elogFlush(), 20000); }
 
+// ===== ASAS CLOUD — نسخة سحابية مشفّرة =====
+// البيانات تُضغط وتُشفّر على هذا الجهاز برمز من 25 خانة لا يغادره؛ الوسيط (Cloudflare Worker ← Firestore) يرى نصاً مشفّراً فقط.
+// من الرمز: المعرّف id، وإثبات الملكية auth (يحفظ الخادم بصمته فقط)، ومفتاح التشفير. ضياع الرمز = لا استرجاع (ولا نحن نستطيع).
+// الحالة في asas_cloud_v1 (بلا بيانات محاسبية): الرمز مشفّر بـ DEK إن كان الأمان مفعّلاً، وإلا صريح مثل البيانات نفسها.
+const CBK_KEY='asas_cloud_v1', CBK_MAX=7*1024*1024, CBK_EVERY=6*3600000, CBK_BACKOFF=3600000;
+const CBK_ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+let _cbkBusy=false, _cbkPend=null;
+function cbkGet(){ try{ const o=JSON.parse(localStorage.getItem(CBK_KEY)||'null'); return o&&typeof o==='object'?o:{}; }catch(e){ return {}; } }
+function cbkPut(o){ try{ localStorage.setItem(CBK_KEY, JSON.stringify(o)); }catch(e){} }
+function cbkNorm(c){ const s=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''); if(s.length!==25) return null; for(const ch of s) if(CBK_ALPHA.indexOf(ch)<0) return null; return s.match(/.{5}/g).join('-'); }
+async function cbkDerive(code){
+  const id=(await sha256Hex('ASAS-CBK1|id|'+code)).slice(0,32), auth=await sha256Hex('ASAS-CBK1|auth|'+code);
+  const kb=await crypto.subtle.digest('SHA-256', enc.encode('ASAS-CBK1|key|'+code));
+  return {id, auth, key:await crypto.subtle.importKey('raw', kb, 'AES-GCM', false, ['encrypt','decrypt'])}; }
+// الترخيص الذي يُثبت أن الجهاز عميل: مفتاح هذا الجهاز، وإلا ترخيص المنشأة من الخادم المحلي
+function cbkLic(){ const L=getDeviceLicense(); if(L.activated && L.key) return {key:L.key, dev:L.id};
+  try{ if(siteLicense() && SYLIC && SYLIC.key && SYLIC.id) return {key:SYLIC.key, dev:SYLIC.id}; }catch(e){} return null; }
+async function cbkCodeGet(){ const o=cbkGet(); if(o.code) return o.code;
+  if(o.codeEnc && SESSION && SESSION.dek){ try{ return await aesDecrypt(SESSION.dek, o.codeEnc); }catch(e){} } return null; }
+async function cbkCodeSet(code){ const o=cbkGet(); delete o.code; delete o.codeEnc;
+  if(code){ if(securityEnabled()){ if(!SESSION.dek) throw new Error('locked'); o.codeEnc=await aesEncrypt(SESSION.dek, code); } else o.code=code; }
+  cbkPut(o); }
+async function cbkGzip(str){ const b=enc.encode(str); if(typeof CompressionStream==='undefined') return b;
+  try{ return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()); }catch(e){ return b; } }
+async function cbkGunzip(u8){ if(u8[0]===0x1f && u8[1]===0x8b) return await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); return dec.decode(u8); }
+async function cbkFetch(path, body, text){
+  if(!REPORT_URL) return {err:'notready'};
+  let tm=0; try{ const ctl=typeof AbortController!=='undefined'?new AbortController():null; if(ctl) tm=setTimeout(()=>ctl.abort(),120000);
+    const res=await fetch(REPORT_URL+path,{method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body, signal:ctl?ctl.signal:undefined, credentials:'omit', cache:'no-store'});
+    if(res.ok){ if(text) return {ok:true, text:await res.text()}; let j={}; try{ j=await res.json(); }catch(e){} return Object.assign({},j,{ok:true}); }
+    let j={}; try{ j=await res.json(); }catch(e){}
+    const st=res.status;
+    return {err: j.err==='broken'?'broken': st===403?(j.err==='nolicense'?'nolicense':'auth'): st===404?'none': st===413?'toolarge': st===429?'rate': st===409?'busy': st===503?'notready':'server', status:st};
+  }catch(e){ return {err:'net'}; } finally{ clearTimeout(tm); } }
+function cbkErrText(e){ const k='cbkErr_'+(e||'server'); const v=t(k); return v&&v!==k?v:t('cbkErr_server'); }
+function cbkCanRun(){ if(!REPORT_URL || isViewerDevice() || DATA_TOO_NEW || DATA_LOAD_FAILED) return 'locked';
+  if(typeof navigator!=='undefined' && navigator.onLine===false) return 'net';
+  if(securityEnabled() && !(SESSION && SESSION.dek)) return 'locked'; return ''; }
+// بصمة البيانات بلا وقت الحفظ (savedAt يتغيّر في كل لقطة)
+async function cbkFp(){ const o=snapshot(); delete o.savedAt; return sha256Hex(JSON.stringify(o)); }
+async function cbkUpload(code){
+  const lic=cbkLic(); if(!lic) return {err:'nolicense'};
+  if(!code) return {err:'nocode'};
+  let obj; try{ obj=await buildExportObject(); }catch(e){ return {err:'locked'}; }
+  const plain=JSON.stringify(obj);
+  const psha=await cbkFp(); // البصمة نفسها التي يقارنها cbkAuto
+  const d=await cbkDerive(code), iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=b64(await crypto.subtle.encrypt({name:'AES-GCM', iv}, d.key, await cbkGzip(plain)));
+  if(ct.length>CBK_MAX) return {err:'toolarge'};
+  const head={v:1, id:d.id, auth:d.auth, key:lic.key, dev:lic.dev, licTag:(()=>{ try{ return licTag(); }catch(e){ return ''; } })(), app:APP_VERSION, iv:b64(iv), sha:await sha256Hex(ct), size:plain.length};
+  const r=await cbkFetch('backup', JSON.stringify(head)+'\n'+ct);
+  const o=cbkGet();
+  if(r.ok){ Object.assign(o,{at:Date.now(), size:ct.length, psha, id:d.id, err:'', errAt:0}); cbkPut(o); return {ok:true}; }
+  o.err=r.err; o.errAt=Date.now(); cbkPut(o); return {err:r.err}; }
+// تلقائياً: عند تغيّر البيانات وبعد 6 ساعات من آخر نسخة؛ بعد فشل ينتظر ساعة
+async function cbkAuto(){ const o=cbkGet(); if(!o.on || _cbkBusy || cbkCanRun() || remoteOff('cloud')) return;
+  if(o.errAt && Date.now()-o.errAt<CBK_BACKOFF) return;
+  if(o.at && Date.now()-o.at<CBK_EVERY) return;
+  if(o.code && securityEnabled() && SESSION.dek){ try{ await cbkCodeSet(o.code); }catch(e){} } // فُعّل الأمان بعد التفعيل: يُشفَّر الرمز
+  const code=await cbkCodeGet(); if(!code) return;
+  try{ if(await cbkFp()===o.psha) return; }catch(e){ return; }
+  _cbkBusy=true; try{ await cbkUpload(code); }catch(e){} finally{ _cbkBusy=false; } try{ cbkRenderCard(); }catch(e){} }
+async function cbkNow(){ if(_cbkBusy) return; const why=cbkCanRun(); if(why){ toastErr(cbkErrText(why)); return; }
+  const code=await cbkCodeGet(); if(!code){ toastErr(cbkErrText('nocode')); return; }
+  _cbkBusy=true; cbkRenderCard(); let r; try{ r=await cbkUpload(code); }catch(e){ r={err:'server'}; } finally{ _cbkBusy=false; }
+  cbkRenderCard(); if(r.ok) toast(t('cbkDone'),'success'); else toastErr(cbkErrText(r.err)); return r; }
+function cbkFmtSize(n){ n=+n||0; return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'; }
+function cbkRenderCard(){ const b=$('cbkCardBody'); if(!b) return; const o=cbkGet(), lic=!!cbkLic(), ro=isViewerDevice();
+  const note=(x,c)=>`<div style="font-size:12px;color:${c||'var(--muted)'};margin-top:8px">${x}</div>`;
+  let h=`<p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">${esc(t('cbkHint'))}</p>`;
+  if(!o.on){
+    h+=`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" id="cbkOnBtn" onclick="cbkEnable()" ${lic&&!ro&&can('settings')?'':'disabled'}>${ico('upload')} ${esc(t('cbkEnable'))}</button><button class="btn btn-ghost btn-sm" id="cbkRestoreBtn" onclick="cbkOpenRestore()">${ico('download')} ${esc(t('cbkRestore'))}</button></div>`;
+    if(!lic) h+=note(esc(t('cbkNeedLic')));
+  } else {
+    h+=`<div style="display:flex;align-items:center;gap:8px;font-size:13px"><span class="st-pill ${o.err?'unpaid':'paid'}">${esc(t(o.err?'cbkStErr':'cbkStOn'))}</span><span>${o.at?esc(t('cbkLast'))+': <b>'+esc(new Date(o.at).toLocaleString())+'</b> · '+cbkFmtSize(o.size):esc(t('cbkNever'))}</span></div>`;
+    if(o.err) h+=note(esc(cbkErrText(o.err)),'var(--pom)');
+    h+=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary btn-sm" id="cbkNowBtn" onclick="cbkNow()" ${_cbkBusy||ro?'disabled':''}>${ico('refresh')} ${esc(t(_cbkBusy?'cbkBusy':'cbkNow'))}</button><button class="btn btn-ghost btn-sm" id="cbkRestoreBtn" onclick="cbkOpenRestore()">${ico('download')} ${esc(t('cbkRestore'))}</button><button class="btn btn-ghost btn-sm" onclick="cbkNewCode()" ${can('settings')?'':'disabled'}>${ico('key')} ${esc(t('cbkNewCode'))}</button><button class="btn btn-ghost btn-sm" onclick="cbkOff()" ${can('settings')?'':'disabled'}>${esc(t('cbkOff'))}</button><button class="btn btn-danger btn-sm" onclick="cbkDelete()" ${can('settings')?'':'disabled'}>${ico('trash')} ${esc(t('cbkDel'))}</button></div>`;
+    h+=note(esc(t('cbkAutoNote')));
+  }
+  b.innerHTML=h; }
+function cbkModal(title, body, foot){ $('cbkMTitle').textContent=title; $('cbkMBody').innerHTML=body; $('cbkMFoot').innerHTML=foot; $('cbkModal').classList.add('open'); }
+// عرض الرمز مرة واحدة: لا يُكمل حتى يؤكّد المستخدم أنه كتبه
+function cbkShowCode(code, then){ _cbkPend={code, then};
+  cbkModal(t('cbkCodeTitle'), `<p style="font-size:13px;margin:0 0 10px">${esc(t('cbkCodeMsg'))}</p>
+    <div style="display:flex;gap:8px;align-items:center;justify-content:center;margin:12px 0"><code id="cbkCodeShow" dir="ltr" style="font-size:17px;font-weight:800;letter-spacing:1px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)">${esc(code)}</code><button class="btn btn-ghost btn-sm" onclick="copyText($('cbkCodeShow').textContent,this)">${ico('copy')}</button></div>
+    <div style="font-size:12.5px;color:var(--pom);font-weight:700;margin-bottom:10px">${esc(t('cbkCodeWarn'))}</div>
+    <label style="display:flex;gap:8px;align-items:center;cursor:pointer;font-size:13px"><input type="checkbox" id="cbkWrote" onchange="$('cbkCodeOk').disabled=!this.checked"> ${esc(t('cbkWrote'))}</label>`,
+    `<button class="btn btn-ghost" onclick="_cbkPend=null;closeModal('cbkModal')">${esc(t('cancel'))}</button><button class="btn btn-primary" id="cbkCodeOk" disabled onclick="cbkCodeConfirm()">${esc(t('cbkStart'))}</button>`); }
+async function cbkCodeConfirm(){ const p=_cbkPend; _cbkPend=null; closeModal('cbkModal'); if(p && p.then) await p.then(p.code); }
+function cbkGuard(){ if(!can('settings')){ toastErr(t('noPermission')); return false; } if(securityEnabled() && !SESSION.dek){ toastErr(cbkErrText('locked')); return false; } return true; }
+async function cbkEnable(){ if(!cbkGuard()) return; if(!cbkLic()){ toastErr(t('cbkNeedLic')); return; }
+  cbkShowCode(genRecoveryCode(), async code=>{ try{ await cbkCodeSet(code); }catch(e){ toastErr(cbkErrText('locked')); return; }
+    const o=cbkGet(); Object.assign(o,{on:true, id:(await cbkDerive(code)).id, at:0, size:0, psha:'', err:'', errAt:0}); cbkPut(o);
+    try{ logAudit('update','settings','cloud backup on'); persist&&persist(); }catch(e){} cbkRenderCard(); await cbkNow(); }); }
+async function cbkNewCode(){ if(!cbkGuard()) return; const why=cbkCanRun(); if(why){ toastErr(cbkErrText(why)); return; }
+  const old=await cbkCodeGet();
+  cbkShowCode(genRecoveryCode(), async code=>{ _cbkBusy=true; cbkRenderCard(); let r; try{ r=await cbkUpload(code); }catch(e){ r={err:'server'}; } finally{ _cbkBusy=false; }
+    if(!r.ok){ cbkRenderCard(); toastErr(cbkErrText(r.err)); return; } // الرمز القديم يبقى كما هو
+    await cbkCodeSet(code); const o=cbkGet(); o.on=true; cbkPut(o);
+    if(old && old!==code){ try{ const d=await cbkDerive(old); await cbkFetch('backup/delete', JSON.stringify({id:d.id, auth:d.auth})); }catch(e){} }
+    try{ logAudit('update','settings','cloud backup new code'); persist&&persist(); }catch(e){} cbkRenderCard(); toast(t('cbkDone'),'success'); }); }
+async function cbkOff(){ if(!cbkGuard()) return; if(!(await uiConfirm(t('cbkOffQ'),{danger:false}))) return;
+  await cbkCodeSet(null); const o=cbkGet(); o.on=false; o.err=''; o.errAt=0; cbkPut(o); try{ logAudit('update','settings','cloud backup off'); persist&&persist(); }catch(e){} cbkRenderCard(); }
+async function cbkDelete(){ if(!cbkGuard()) return; if(!(await uiConfirm(t('cbkDelQ')))) return;
+  const code=await cbkCodeGet(); if(code){ const d=await cbkDerive(code); const r=await cbkFetch('backup/delete', JSON.stringify({id:d.id, auth:d.auth})); if(!r.ok){ toastErr(cbkErrText(r.err)); return; } }
+  await cbkCodeSet(null); cbkPut({}); try{ logAudit('delete','settings','cloud backup deleted'); persist&&persist(); }catch(e){} cbkRenderCard(); toast(t('cbkDeleted'),'success'); }
+// الاسترجاع: الرمز ← قائمة النسختين ← تنزيل وفكّ التشفير هنا ← الاستيراد العادي (مع نسخة قبل الاستبدال)
+async function cbkOpenRestore(){
+  if(dev().mode==='sync' && syncOn()){ toastErr(t('syNoImport')); return; }
+  if(!isViewerDevice() && securityEnabled() && (!SESSION.dek || !can('settings'))){ toastErr(SESSION.dek?t('adminOnly'):t('noPermission')); return; }
+  const own=(await cbkCodeGet())||'';
+  cbkModal(t('cbkRestoreTitle'), `<p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">${esc(t('cbkRestoreHint'))}</p>
+    <div class="field"><label>${esc(t('cbkCodeLbl'))}</label><input id="cbkCodeIn" dir="ltr" autocomplete="off" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" value="${esc(own)}" onkeydown="if(event.key==='Enter')cbkFind()"></div>
+    <div id="cbkFindOut" style="min-height:18px;font-size:12.5px"></div>`,
+    `<button class="btn btn-ghost" onclick="closeModal('cbkModal')">${esc(t('cancel'))}</button><button class="btn btn-primary" id="cbkFindBtn" onclick="cbkFind()">${ico('search')} ${esc(t('cbkFind'))}</button>`);
+  setTimeout(()=>{ const i=$('cbkCodeIn'); if(i) i.focus(); },60); }
+async function cbkFind(){ const out=$('cbkFindOut'), btn=$('cbkFindBtn'); const code=cbkNorm($('cbkCodeIn').value);
+  if(!code){ out.innerHTML=`<span style="color:var(--pom);font-weight:700">${esc(cbkErrText('badcode'))}</span>`; return; }
+  $('cbkCodeIn').value=code; out.textContent=t('checking'); btn.disabled=true;
+  let r; try{ const d=await cbkDerive(code); r=await cbkFetch('backup/info', JSON.stringify({id:d.id, auth:d.auth})); }catch(e){ r={err:'server'}; } finally{ btn.disabled=false; }
+  if(!r.ok || !Array.isArray(r.gens) || !r.gens.length){ out.innerHTML=`<span style="color:var(--pom);font-weight:700">${esc(cbkErrText(r.ok?'none':r.err))}</span>`; return; }
+  out.innerHTML=r.gens.map((g,i)=>`<div style="display:flex;align-items:center;gap:10px;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line)"><div><b>${esc(t(i?'cbkPrev':'cbkLatest'))}</b><br><span style="color:var(--muted)">${esc(new Date(g.at).toLocaleString())} · ${cbkFmtSize(g.size)}${g.app?' · v'+esc(g.app):''}</span></div><button class="btn btn-primary btn-sm cbk-get" onclick="cbkDoRestore(${i})">${ico('download')} ${esc(t('cbkRestoreThis'))}</button></div>`).join(''); }
+async function cbkDoRestore(gen){ const code=cbkNorm($('cbkCodeIn').value); if(!code) return; const out=$('cbkFindOut');
+  document.querySelectorAll('#cbkFindOut .cbk-get').forEach(b=>b.disabled=true); const st=document.createElement('div'); st.textContent=t('cbkDownloading'); st.style.marginTop='6px'; out.appendChild(st);
+  let res;
+  try{ const d=await cbkDerive(code); const r=await cbkFetch('backup/get', JSON.stringify({id:d.id, auth:d.auth, gen}), true);
+    if(!r.ok) res={err:r.err};
+    else { const n=r.text.indexOf('\n'); const h=JSON.parse(r.text.slice(0,n)), ct=r.text.slice(n+1);
+      if(h.sha && await sha256Hex(ct)!==h.sha) res={err:'broken'};
+      else { let pt; try{ pt=await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(h.iv)}, d.key, unb64(ct)); }catch(e){ res={err:'decrypt'}; }
+        if(pt) res={ok:true, text:await cbkGunzip(new Uint8Array(pt))}; } }
+  }catch(e){ res={err:'broken'}; }
+  if(!res.ok){ st.style.color='var(--pom)'; st.style.fontWeight='700'; st.textContent=cbkErrText(res.err); document.querySelectorAll('#cbkFindOut .cbk-get').forEach(b=>b.disabled=false); return; }
+  closeModal('cbkModal'); closeModal('pvModal');
+  if(isViewerDevice()){ await viewerApplyText(res.text, true); return; }
+  const ok=await importText(res.text);
+  // نسخة صريحة طُبّقت على جهاز لم يفعّل النسخ السحابي بعد: يستمر النسخ بالرمز نفسه إن كان مرخَّصاً
+  if(ok===true && !cbkGet().on && cbkLic()){ try{ await cbkCodeSet(code); const o=cbkGet(); Object.assign(o,{on:true, id:(await cbkDerive(code)).id, at:Date.now(), psha:await cbkFp(), err:'', errAt:0}); cbkPut(o); }catch(e){} }
+  try{ logAudit('import','settings','cloud restore'); }catch(e){} try{ cbkRenderCard(); }catch(e){} }
+// حدث التفعيل للوحة البائع (بلا بيانات محاسبية؛ يُطفأ مع «الدعم الفني»)
+function cbkActEvent(days){ try{ if(!elogLive() || !elogEnabled()) return; const L=getDeviceLicense();
+  const id='E-'+String(L.id||'x').replace(/[^0-9A-Za-z]/g,'').slice(0,16)+'-'+Date.now().toString(36);
+  fetch(REPORT_URL+'event',{method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, credentials:'omit', cache:'no-store',
+    body:JSON.stringify({v:1, id, type:'act', app:APP_VERSION, licTag:(()=>{ try{ return licTag(); }catch(e){ return ''; } })(), dev:L.id||'', key:L.key||'', company:settings.company||'', lang:settings.lang==='en'?'en':'ar', details:(days>=9000?'unlimited':days+'d')+(L.movedFrom?' · moved':'')})}).catch(()=>{}); }catch(e){} }
+/* ===== ASAS CBOT — ملخص يومي على تيليغرام لصاحب المنشأة (عبر الوسيط /cbot) =====
+   الأرقام تُرسل نصاً صريحاً إلى تيليغرام (معلَن في البطاقة والاتفاقية). sid عشوائي لكل جهاز، لا يُشتق من الترخيص. */
+const CBOT_KEY='asas_cbot_v1', CBOT_EVERY=5*60000;
+let _cbotBusy=false, _cbotPollT=0;
+function cbotGet(){ try{ const o=JSON.parse(localStorage.getItem(CBOT_KEY)||'null'); return o&&typeof o==='object'?o:{}; }catch(e){ return {}; } }
+function cbotPut(o){ try{ localStorage.setItem(CBOT_KEY, JSON.stringify(o)); }catch(e){} }
+function cbotSid(){ const o=cbotGet(); if(/^[0-9a-f]{64}$/.test(o.sid||'')) return o.sid;
+  o.sid=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join(''); cbotPut(o); return o.sid; }
+function cbotTime(){ const s=String(cbotGet().time||'21:00'); return /^([01]\d|2[0-3]):[0-5]\d$/.test(s)?s:'21:00'; }
+async function cbotFetch(path, obj){ const r=await cbkFetch('cbot/'+path, JSON.stringify(obj));
+  if(r.status===410) r.err='blocked'; else if(r.status===403) r.err='nolicense'; else if(r.status===409 && path==='send') r.err='notlinked'; return r; }
+function cbotErrText(e){ const k='cbotErr_'+(e||''); const v=t(k); return v&&v!==k?v:cbkErrText(e); }
+function cbotCanUse(){ return !!REPORT_URL && !!cbkLic() && !isViewerDevice() && !remoteOff('cbot'); }
+// قيمة المستند بالعملة الأساسية
+function cbotBase(inv){ return (+inv.amount||0)*(inv.cur==='2'?(+inv.rate||settings.fxRate||1):1); }
+function cbotSummary(day){
+  const en=settings.lang==='en', L=(a,b)=>en?b:a, cur=' '+(C1()||''), M=n=>fmt(n)+cur;
+  const sales=invoices.filter(i=>i.type==='sale' && i.date===day), rets=invoices.filter(i=>i.type==='saleReturn' && i.date===day);
+  const purch=invoices.filter(i=>i.type==='purchase' && i.date===day);
+  const vals=sales.map(cbotBase), tot=round2(vals.reduce((s,v)=>s+v,0)), retT=round2(rets.reduce((s,i)=>s+cbotBase(i),0));
+  const cash=sales.filter(i=>i.pay==='cash').length;
+  const pname=i=>{ const p=i.party&&byCode(i.party); return p?p.name:L('زبون نقدي','Walk-in customer'); };
+  const doc=i=>(i.docNo||('#'+i.id));
+  const out=[]; const add=s=>out.push(s);
+  add(L('الملخص اليومي','Daily summary')+' — '+(settings.company||'ASAS Books'));
+  add(day+'\n');
+  add(L('المبيعات','Sales'));
+  if(!sales.length) add('• '+L('لا مبيعات في هذا اليوم','No sales on this day'));
+  else {
+    add('• '+L('عدد الفواتير: ','Invoices: ')+sales.length+L(' (نقدي '+cash+'، آجل '+(sales.length-cash)+')',' (cash '+cash+', credit '+(sales.length-cash)+')'));
+    add('• '+L('الإجمالي: ','Total: ')+M(tot));
+    add('• '+L('متوسط الفاتورة: ','Average invoice: ')+M(tot/sales.length));
+    let mx=0, mn=0; vals.forEach((v,i)=>{ if(v>vals[mx]) mx=i; if(v<vals[mn]) mn=i; });
+    add('• '+L('أكبر فاتورة: ','Largest invoice: ')+M(vals[mx])+' — '+doc(sales[mx])+' — '+pname(sales[mx]));
+    if(sales.length>1) add('• '+L('أصغر فاتورة: ','Smallest invoice: ')+M(vals[mn])+' — '+doc(sales[mn])+' — '+pname(sales[mn]));
+  }
+  if(rets.length) add('• '+L('المرتجعات: ','Returns: ')+rets.length+' — '+M(retT));
+  const sbd=salesByDay(), net=sbd[day]||0, yd=sbd[isoAddDays(day,-1)]||0;
+  let w=0; for(let k=1;k<=7;k++) w+=sbd[isoAddDays(day,-k)]||0; w=round2(w/7);
+  add('• '+L('صافي المبيعات: ','Net sales: ')+M(net));
+  add('• '+L('أمس: ','Yesterday: ')+M(yd)+' · '+L('متوسط آخر 7 أيام: ','7-day average: ')+M(w));
+  // الصندوق
+  const box=(code)=>{ let inn=0,outv=0,bal=0; if(!code) return null; entries.forEach(e=>{ if(!e.date||e.date>day) return; e.lines.forEach(l=>{ if(l.acc!==code) return; const d=+l.d||0, c=+l.c||0; bal+=d-c; if(e.date===day){ inn+=d; outv+=c; } }); }); return {inn:round2(inn), out:round2(outv), bal:round2(bal)}; };
+  const cb=box(settings.map.cash), bk=box(settings.map.bank);
+  add('\n'+L('الصندوق','Cash box'));
+  if(cb){ add('• '+L('دخل اليوم: ','In today: ')+M(cb.inn)+' · '+L('خرج: ','Out: ')+M(cb.out)); add('• '+L('الرصيد نهاية اليوم: ','End-of-day balance: ')+M(cb.bal)); }
+  if(bk && (bk.bal||bk.inn||bk.out)) add('• '+L('رصيد البنك: ','Bank balance: ')+M(bk.bal));
+  // أخرى
+  const rc=vouchers.filter(v=>v.kind==='receipt' && v.date===day), rcT=round2(rc.reduce((s,v)=>s+(+v.amount||0),0));
+  const pT=round2(purch.reduce((s,i)=>s+cbotBase(i),0));
+  add('\n'+L('حركة أخرى','Other activity'));
+  add('• '+L('مقبوضات من الزبائن: ','Customer receipts: ')+rc.length+' — '+M(rcT));
+  add('• '+L('المشتريات: ','Purchases: ')+purch.length+' — '+M(pT));
+  const q={}; sales.forEach(i=>(i.lines||[]).forEach(l=>{ if(!l.item) return; q[l.item]=(q[l.item]||0)+(+l.qty||0); }));
+  const top=Object.entries(q).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([id,n])=>{ const it=itemById(id); return (it?it.name:'#'+id)+' ('+fmt(n)+')'; });
+  if(top.length) add('• '+L('الأكثر مبيعاً: ','Top items: ')+top.join(L('، ',', ')));
+  // الذمم والأقساط
+  try{ const custs=allParties().filter(a=>a.det1===settings.map.customers); let owed=0; custs.forEach(a=>{ const x=ownTotals(a.code); owed+=x.d-x.c; });
+    add('• '+L('مستحق على الزبائن: ','Owed by customers: ')+M(round2(owed))); }catch(e){}
+  try{ if(typeof contracts!=='undefined' && contracts.length){ const cache={}; let late=0, lateN=0, due=0;
+    contracts.forEach(c=>{ if(c.status==='cancelled') return; const s=ctState(c,cache); if(s.key==='late'){ lateN++; late+=+s.lateAmt||0; } (s.rows||[]).forEach(r=>{ if(r.due===day) due+=+r.amount||0; }); });
+    if(lateN) add('• '+L('أقساط متأخرة: ','Late instalments: ')+lateN+L(' عقد — ',' contracts — ')+M(round2(late)));
+    if(due) add('• '+L('أقساط مستحقة اليوم: ','Instalments due today: ')+M(round2(due))); } }catch(e){}
+  try{ const its=items.filter(i=>i.kind==='item'); const low=its.filter(i=>(+i.minQty||0)>0 && stockBalanceAll(i.id)<=+i.minQty && stockBalanceAll(i.id)>0).length, zero=its.filter(i=>stockBalanceAll(i.id)<=0 && (+i.minQty||0)>0).length;
+    if(low||zero) add('\n'+L('المخزون','Stock')+'\n• '+L('تحت حد إعادة الطلب: ','Below reorder level: ')+low+' · '+L('نافد: ','Out of stock: ')+zero); }catch(e){}
+  add('\n'+L('— من ASAS Books','— from ASAS Books'));
+  return out.join('\n'); }
+async function cbotSend(day){ const lic=cbkLic(); if(!lic) return {err:'nolicense'};
+  const r=await cbotFetch('send',{sid:cbotSid(), dev:lic.dev, text:cbotSummary(day)}); const o=cbotGet();
+  if(r.ok){ o.last=day; o.err=''; o.errAt=0; o.sentAt=Date.now(); }
+  else { o.err=r.err; o.errAt=Date.now(); if(r.err==='blocked'||r.err==='notlinked'){ o.linked=false; o.name=''; } }
+  cbotPut(o); try{ cbotRenderCard(); }catch(e){} return r; }
+// كل 5 دقائق: إن حان وقت الإرسال ولم يُرسل ملخص اليوم بعد (أو فات أمس والجهاز مغلق) يُرسل مرة واحدة
+async function cbotTick(){ const o=cbotGet(); if(!o.on || !o.linked || _cbotBusy || !cbotCanUse() || cbkCanRun()) return;
+  if(o.errAt && Date.now()-o.errAt<15*60000) return;
+  const now=new Date(), today=localISO(now), hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  let day=hm>=cbotTime()?today:isoAddDays(today,-1);
+  const since=o.enabledAt?localISO(new Date(o.enabledAt)):today;
+  if(day<since || (o.last && o.last>=day)) return;
+  _cbotBusy=true; try{ await cbotSend(day); }catch(e){} finally{ _cbotBusy=false; } }
+async function cbotLink(){ if(!cbotCanUse() || !can('settings')){ toastErr(cbotErrText(cbkLic()?'locked':'nolicense')); return; }
+  const lic=cbkLic(); const r=await cbotFetch('link',{sid:cbotSid(), dev:lic.dev, key:lic.key, company:String(settings.company||'').slice(0,80)});
+  if(!r.ok){ toastErr(cbotErrText(r.err)); return; }
+  const o=cbotGet(); o.on=true; if(!o.enabledAt) o.enabledAt=Date.now(); if(r.linked){ o.linked=true; } cbotPut(o);
+  const url=String(r.url||''); if(!/^https:\/\/t\.me\/[A-Za-z0-9_]{3,40}\?start=[A-Z2-9]{12}$/.test(url)){ toastErr(cbotErrText('server')); return; }
+  cbkModal(t('cbotLinkTitle'), `<p style="font-size:13px;margin:0 0 10px">${esc(t('cbotLinkMsg'))}</p>
+    <div style="display:flex;justify-content:center;margin:8px 0" id="cbotQr">${qrSvg(url)}</div>
+    <div style="text-align:center;font-size:12.5px;color:var(--muted)">${esc(t('cbotLinkCode'))} <code dir="ltr" id="cbotCodeShow">${esc(r.code||'')}</code></div>
+    <div id="cbotWait" style="text-align:center;font-size:12.5px;margin-top:10px;color:var(--muted)">${esc(t('cbotWaiting'))}</div>`,
+    `<button class="btn btn-primary" id="cbotOpenTg">${ico('send')} ${esc(t('cbotOpenTg'))}</button><button class="btn btn-ghost" onclick="closeModal('cbkModal')">${esc(t('close'))}</button>`);
+  $('cbotOpenTg').onclick=()=>{ try{ window.open(url,'_blank','noopener'); }catch(e){} };
+  cbotPoll(0); cbotRenderCard(); }
+function cbotPoll(n){ clearTimeout(_cbotPollT); if(n>100 || !$('cbkModal').classList.contains('open') || !$('cbotWait')) return;
+  _cbotPollT=setTimeout(async ()=>{ const r=await cbotFetch('status',{sid:cbotSid()});
+    if(r.ok && r.linked){ const o=cbotGet(); o.linked=true; o.name=String(r.name||'').slice(0,60); o.err=''; cbotPut(o);
+      closeModal('cbkModal'); toast(t('cbotLinked'),'success'); try{ logAudit('settings','settings','telegram summary linked'); }catch(e){} cbotRenderCard(); return; }
+    cbotPoll(n+1); }, 3000); }
+async function cbotUnlink(){ if(!can('settings')) return; if(!confirm(t('cbotUnlinkQ'))) return;
+  const r=await cbotFetch('unlink',{sid:cbotSid()}); const o=cbotGet();
+  if(!r.ok && r.err!=='none'){ toastErr(cbotErrText(r.err)); return; }
+  cbotPut({sid:o.sid, time:o.time}); try{ logAudit('settings','settings','telegram summary off'); }catch(e){} toast(t('cbotOffDone'),'success'); cbotRenderCard(); }
+async function cbotSendNow(){ if(_cbotBusy) return; if(!cbotCanUse()){ toastErr(cbotErrText('nolicense')); return; }
+  _cbotBusy=true; cbotRenderCard(); let r; try{ r=await cbotSend(todayISO()); }catch(e){ r={err:'server'}; } finally{ _cbotBusy=false; }
+  cbotRenderCard(); if(r.ok) toast(t('cbotSent'),'success'); else toastErr(cbotErrText(r.err)); }
+function cbotPreview(){ cbkModal(t('cbotPreview'), `<pre id="cbotPrev" style="white-space:pre-wrap;font:inherit;font-size:13px;line-height:1.7;margin:0;max-height:60vh;overflow:auto">${esc(cbotSummary(todayISO()))}</pre>`,
+  `<button class="btn btn-ghost" onclick="closeModal('cbkModal')">${esc(t('close'))}</button>`); }
+function cbotSetTime(v){ if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(v)) return; const o=cbotGet(); o.time=v; cbotPut(o); toast(t('saved'),'success'); }
+function cbotRenderCard(){ const b=$('cbotCardBody'); if(!b) return; const o=cbotGet(), lic=!!cbkLic(), ok=cbotCanUse()&&can('settings');
+  const note=(x,c)=>`<div style="font-size:12px;color:${c||'var(--muted)'};margin-top:8px">${x}</div>`;
+  let h=`<p style="font-size:12.5px;color:var(--muted);margin:0 0 6px">${esc(t('cbotHint'))}</p>`+note(esc(t('cbotPrivacy')),'var(--ink-3)');
+  if(remoteOff('cbot')) h+=note(esc(t('cbotRemoteOff')),'var(--warn)');
+  if(!o.linked){
+    h+=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary btn-sm" id="cbotLinkBtn" onclick="cbotLink()" ${ok?'':'disabled'}>${ico('send')} ${esc(t('cbotLink'))}</button><button class="btn btn-ghost btn-sm" id="cbotPrevBtn" onclick="cbotPreview()">${esc(t('cbotPreview'))}</button></div>`;
+    if(!lic) h+=note(esc(t('cbotNeedLic')));
+    if(o.err==='blocked'||o.err==='notlinked') h+=note(esc(cbotErrText(o.err)),'var(--pom)');
+  } else {
+    h+=`<div style="display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px;flex-wrap:wrap"><span class="st-pill ${o.err?'unpaid':'paid'}" id="cbotState">${esc(t(o.err?'cbkStErr':'cbkStOn'))}</span><span>${esc(t('cbotTo'))} <b>${esc(o.name||'Telegram')}</b></span>${o.last?`<span style="color:var(--muted)">· ${esc(t('cbotLast'))}: ${esc(o.last)}</span>`:''}</div>`;
+    if(o.err) h+=note(esc(cbotErrText(o.err)),'var(--pom)');
+    h+=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px"><label style="font-size:12.5px">${esc(t('cbotTimeLbl'))} <input type="time" id="cbotTime" value="${esc(cbotTime())}" onchange="cbotSetTime(this.value)" ${can('settings')?'':'disabled'} style="width:auto"></label>
+      <button class="btn btn-primary btn-sm" id="cbotNowBtn" onclick="cbotSendNow()" ${_cbotBusy||!ok?'disabled':''}>${ico('send')} ${esc(t(_cbotBusy?'cbkBusy':'cbotNow'))}</button><button class="btn btn-ghost btn-sm" id="cbotPrevBtn" onclick="cbotPreview()">${esc(t('cbotPreview'))}</button><button class="btn btn-ghost btn-sm" id="cbotOffBtn" onclick="cbotUnlink()" ${can('settings')?'':'disabled'}>${esc(t('cbotUnlink'))}</button></div>`;
+    h+=note(esc(t('cbotAutoNote')));
+  }
+  b.innerHTML=h; }
+setTimeout(()=>{ try{ cbotTick(); }catch(e){} }, 20000);
+setInterval(()=>{ try{ cbotTick(); }catch(e){} }, CBOT_EVERY);
+
+/* ===== ASAS VMSG — رسائل البائع وحالة الترخيص والإيقاف عن بُعد (عبر الوسيط /notice) =====
+   كل 6 ساعات (وبعد الدخول) إن كان الجهاز مفعَّلاً بمفتاحه: يرسل معرّف الجهاز وعلامته ونص مفتاحه والإصدار (واسم المنشأة فقط مع «الدعم الفني»)،
+   ويستلم: رسائل البائع، والوحدات المطفأة مؤقتاً (cloud/elog/update/report)، وهل سُحب الترخيص. الحالة في asas_msgs_v1 (غير مشفّرة، بلا بيانات محاسبية). */
+const MSG_KEY='asas_msgs_v1', NOTICE_EVERY=6*3600000, VM_OFF_KEYS=['cloud','elog','update','report','cbot'];
+function vmGet(){ const d={msgs:[],seen:[],off:[],at:0}; try{ const o=JSON.parse(localStorage.getItem(MSG_KEY)||'null'); if(o&&typeof o==='object') return {msgs:Array.isArray(o.msgs)?o.msgs:[], seen:Array.isArray(o.seen)?o.seen:[], off:Array.isArray(o.off)?o.off:[], at:+o.at||0}; }catch(e){} return d; }
+function vmPut(o){ try{ localStorage.setItem(MSG_KEY, JSON.stringify(o)); }catch(e){} }
+function remoteOff(k){ try{ return vmGet().off.includes(k); }catch(e){ return false; } }
+function licNonceOf(L){ const u=L&&L.usedKeys; return u&&u.length?String(u[u.length-1]).toUpperCase():''; }
+function noticeLive(){ return !!REPORT_URL && (typeof window!=='undefined'&&(window.__elogForce||window.__noticeForce) || (typeof APP_INTEGRITY!=='undefined')); }
+let _ntcBusy=false;
+async function noticeCheck(force){
+  if(_ntcBusy||!noticeLive()||(typeof navigator!=='undefined'&&navigator.onLine===false)) return 'skip';
+  const L=getDeviceLicense(); if(!L.activated) return 'nolic';
+  const o=vmGet(); if(!force && o.at && Date.now()-o.at<NOTICE_EVERY) return 'recent';
+  _ntcBusy=true;
+  try{
+    const share=(()=>{ try{ return elogEnabled(); }catch(e){ return false; } })();
+    const r=await fetch(REPORT_URL+'notice',{method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, credentials:'omit', cache:'no-store',
+      body:JSON.stringify({v:1, dev:L.id||'', tag:(()=>{ try{ return licTag(); }catch(e){ return ''; } })(), app:APP_VERSION, lang:settings.lang==='en'?'en':'ar', key:L.key||'', company:share?(settings.company||''):'', start:L.start||0})});
+    if(!r.ok) return 'http';
+    const j=await r.json(); if(!j||j.ok!==true) return 'bad';
+    o.at=Date.now();
+    o.msgs=(Array.isArray(j.msgs)?j.msgs:[]).slice(0,20).map(m=>({id:String(m&&m.id||'').slice(0,60), at:+(m&&m.at)||0, level:['info','warn','danger'].includes(m&&m.level)?m.level:'info', text:String(m&&m.text||'').slice(0,1500)})).filter(m=>m.id&&m.text);
+    o.seen=o.seen.filter(id=>o.msgs.some(m=>m.id===id));
+    o.off=(Array.isArray(j.off)?j.off:[]).filter(k=>VM_OFF_KEYS.includes(k));
+    vmPut(o);
+    const st=j.lic&&j.lic.st, L2=getDeviceLicense(), n=licNonceOf(L2);
+    if(st==='revoked' && n && String(j.lic.n||'').toUpperCase()===n && L2.rvk!==n){ L2.rvk=n; setDeviceLicense(L2); try{ logAudit('license','settings','revoked by vendor'); }catch(e){} vmLicChanged(); }
+    else if(st==='ok' && L2.rvk){ delete L2.rvk; setDeviceLicense(L2); vmLicChanged(); }
+    vmRender(); return 'ok';
+  }catch(e){ return 'err'; } finally{ _ntcBusy=false; }
+}
+function vmLicChanged(){ try{ applyLicenseLock(); updateLicenseChip(); renderStatusBar(); }catch(e){} }
+function vmIcon(l){ return l==='danger'||l==='warn'?'alert':'bell'; }
+function vmFmt(at){ try{ return at?dateFmt(localISO(new Date(at))):''; }catch(e){ return ''; } }
+function vmRender(){
+  const o=vmGet(), bar=$('vmsgBar'), btn=$('vmsgBtn'), cnt=$('vmsgCount'); if(!bar) return;
+  const unseen=o.msgs.filter(m=>!o.seen.includes(m.id));
+  if(btn) btn.style.display=o.msgs.length?'':'none';
+  if(cnt){ cnt.textContent=String(unseen.length); cnt.style.display=unseen.length?'':'none'; }
+  const m=unseen.sort((a,b)=>({danger:0,warn:1,info:2}[a.level]-{danger:0,warn:1,info:2}[b.level])||b.at-a.at)[0];
+  bar.textContent='';
+  if(!m || !SESSION_ACTIVE()){ bar.style.display='none'; return; }
+  bar.className='vmsg-bar vm-'+m.level; bar.dataset.id=m.id;
+  const ic=document.createElement('span'); ic.innerHTML=ico(vmIcon(m.level)); bar.appendChild(ic.firstElementChild||ic);
+  const tx=document.createElement('div'); tx.className='vm-t'; tx.textContent=m.text; bar.appendChild(tx);
+  const bx=document.createElement('div'); bx.className='vm-b';
+  const b1=document.createElement('button'); b1.className='btn btn-ghost btn-sm'; b1.textContent=t('vmAll'); b1.onclick=openVmsg;
+  const b2=document.createElement('button'); b2.className='btn btn-ghost btn-sm'; b2.textContent=t('vmDismiss'); b2.onclick=()=>vmSeen([m.id]);
+  bx.appendChild(b1); bx.appendChild(b2); bar.appendChild(bx); bar.style.display='flex';
+}
+function SESSION_ACTIVE(){ const ls=$('loginScreen'); return !ls || ls.style.display==='none' || getComputedStyle(ls).display==='none'; }
+function vmSeen(ids){ const o=vmGet(); ids.forEach(id=>{ if(!o.seen.includes(id)) o.seen.push(id); }); vmPut(o); vmRender(); }
+function openVmsg(){
+  const o=vmGet(), box=$('vmsgList'); if(!box) return; box.textContent='';
+  if(!o.msgs.length){ const e=document.createElement('div'); e.className='empty'; e.textContent=t('vmNone'); box.appendChild(e); }
+  o.msgs.slice().sort((a,b)=>b.at-a.at).forEach(m=>{ const it=document.createElement('div'); it.className='vm-item vm-'+m.level+(o.seen.includes(m.id)?'':' vm-new');
+    const d=document.createElement('div'); d.className='vm-d'; d.textContent=vmFmt(m.at); const tx=document.createElement('div'); tx.className='vm-t'; tx.textContent=m.text;
+    it.appendChild(d); it.appendChild(tx); box.appendChild(it); });
+  $('vmsgModal').classList.add('open'); vmSeen(o.msgs.map(m=>m.id)); }
+if(typeof window!=='undefined'){ setInterval(()=>{ try{ if(SESSION_ACTIVE()) noticeCheck(); }catch(e){} }, 30*60000); window.addEventListener('online',()=>setTimeout(()=>{ try{ if(SESSION_ACTIVE()) noticeCheck(); }catch(e){} },8000)); }
+if(typeof window!=='undefined'){ setTimeout(()=>cbkAuto(), 90000); setInterval(()=>cbkAuto(), 30*60000); window.addEventListener('online',()=>setTimeout(()=>cbkAuto(),5000)); }
+
 async function fbSend(how){
   if(!fbValidate()) return;
   const r=fbCollect();
   if(how==='direct'){
+    if(remoteOff('report')){ toast(t('vmOffRep'),'warn',7000); return; }
     const b=$('fbDirectBtn'); if(b.disabled) return; b.disabled=true; const lbl=b.querySelector('span'); lbl.textContent=t('fbSending');
     let res; try{ await fbHistSave(r,'pend'); res=await fbPost(r); } finally{ b.disabled=false; lbl.textContent=t('fbDirect'); }
     if(res==='bad'){ try{ await fbStore('readwrite', s=>s.delete(r.id)); }catch(e){} toast(t('fbSendBad'),'warn',6000); return; } // النموذج يبقى لإرساله بطريقة أخرى
@@ -15101,7 +15629,7 @@ function syncApplyRemote(ops){ let n=0; const me=dev().id;
 function syncAfterChange(){
   items.forEach(it=>{ if(it.kind==='item'){ if(it.firstBuy==null) it.firstBuy=+it.buy||0; if(it.lastBuy==null) it.lastBuy=+it.buy||0; if(it.avgBuy==null) it.avgBuy=+it.buy||0; if(it.qtyAcc==null) it.qtyAcc=0; } });
   ['invoices','vouchers','stockMoves','entries','accounts','items'].forEach(e=>{ const a=syncArr(e); if(e!=='accounts') a.sort((x,y)=>(+x.id||0)-(+y.id||0)); });
-  syncBumpSeqs(); try{ ensureChequeAccounts(); ensureVatCogsAccounts(); ensureFxAccounts(); }catch(e){}
+  syncBumpSeqs(); try{ ensureChequeAccounts(); ensureVatCogsAccounts(); ensureFxAccounts(); ensureMtoAccounts(); }catch(e){}
   if(invoices.length) recomputeInvoices(); else { entries=entries.filter(e=>!e.invId && !e.mvGen); stockMoves=stockMoves.filter(m=>!m.invId); }
   writeLocalSnapshot(); if(typeof autoWrite==='function' && fileHandle && !isViewerDevice()) autoWrite();
   try{ applySettingsToUI(); }catch(e){}
@@ -15122,7 +15650,7 @@ function syncRenumber(op, code){ const arr=syncArr(op.ent)||[]; const r=arr.find
   op.data=JSON.parse(JSON.stringify(r)); SYNC.base.set(op.ent+'|'+op.uid,{b:syncBody(op.ent,r), r:r.rev}); return moved||true; }
 // بعد إعادة ترقيم معرّف: السجلات التي أنشأها هذا الجهاز وتشير إلى الرقم القديم تُحدَّث إلى الجديد
 // (سجلات الأجهزة الأخرى بالرقم نفسه تشير إلى سجلها هي، فلا تُمسّ). الحقل 'lines.x' داخل السطور، و'alloc:inv' تخصيصات السندات.
-const SY_REFS={invoices:[['invoices','refInv'],['vouchers','alloc:inv'],['contracts','invId']], contracts:[['invoices','contractId']], vouchers:[['entries','voucherId']], cheques:[['entries','chequeId']],
+const SY_REFS={invoices:[['invoices','refInv'],['invoices','forInv'],['vouchers','alloc:inv'],['contracts','invId']], contracts:[['invoices','contractId']], vouchers:[['entries','voucherId']], cheques:[['entries','chequeId']],
   certificates:[['vouchers','alloc:cert'],['entries','certId']], projectCosts:[['entries','costId']], advances:[['entries','advanceId']],
   items:[['invoices','lines.item'],['stockMoves','lines.item'],['items','parent'],['contracts','lines.item']], warehouses:[['invoices','wh'],['stockMoves','wh'],['stockMoves','wh2'],['contracts','wh']],
   projects:['invoices','stockMoves','certificates','subcontracts','projectCosts','entries','advances','cheques','vouchers'].map(e=>[e,'project']).concat([['entries','lines.project']]),
@@ -15578,11 +16106,23 @@ function slRun(force){ const inp=$('slInput'), out=$('slOut'); if(!inp||!out) re
     (c && can('write') ? `<div class="sl-link"><label>${esc(t('slLinkTo'))}</label><div class="bc-row"><input id="slLinkItem" list="slItemsDl" dir="auto" autocomplete="off" placeholder="${esc(t('slLinkPh'))}"><button type="button" class="btn btn-primary btn-sm" onclick="slLinkCode()">${esc(t('slLinkBtn'))}</button></div><datalist id="slItemsDl">${items.filter(i=>i.kind==='item'&&!i.barcode).slice(0,400).map(i=>`<option value="${esc(i.code+' - '+i.name)}">`).join('')}</datalist>
      <button type="button" class="btn btn-ghost btn-sm" onclick="slNewItem()">${ico('plus')} ${esc(t('slNewItem'))}</button></div>`:'')+`</div>`; }
 function slPick(id){ const it=itemById(id); if(!it) return; $('slOut').innerHTML=slCard(it); }
+// ASAS MTO — بضاعة في المعرض خرجت من الرصيد الدفتري لأنها بيعت بعقد لم يُسلَّم بعد:
+// res = بنود «من المخزون» محجوزة، wait = بنود «حسب الطلب» استُلمت من الورشة وتنتظر التسليم
+function itemHeld(id,MT0){ const out={res:0, wait:0, docs:[]}; const MT=MT0||mtoMatchAll();
+  contracts.forEach(c=>{ if(c.status==='cancelled'||c.deliveredAt) return; const inv=invoices.find(i=>i.id===+c.invId); if(!inv) return; let hit=false;
+    const sq=(c.lines||[]).filter(l=>+l.item===+id && l.src!=='o').reduce((a,l)=>a+(+l.qty||0),0);
+    if(sq>0){ const q=Math.max(0, sq-returnedQty(inv.id, +id)); if(q>1e-9){ out.res+=q; hit=true; } }
+    mtoRows(inv, c.lines, MT).forEach(r=>{ if(+r.l.item===+id && r.got>1e-9){ out.wait+=r.got; hit=true; } });
+    if(hit) out.docs.push(c.docNo); });
+  return out; }
+function slHeldHTML(it,MT){ const h=itemHeld(it.id,MT); if(!(h.res>0)&&!(h.wait>0)) return '';
+  const p=[]; if(h.res>0) p.push(`${esc(t('reservedQ'))}: <b class="num">${fmtQ(h.res)}</b>`); if(h.wait>0) p.push(`${esc(t('awaitDel').replace('{n}', h.docs.join('، ')))}: <b class="num">${fmtQ(h.wait)}</b>`);
+  return `<div class="sl-res">${p.join(' · ')}${h.res>0&&h.docs.length?` <small>(${esc(h.docs.join('، '))})</small>`:''}</div>`; }
 function slCard(it){ const s=stockByWh(it), st=skState(it,s.total), cat=skCatName(it);
   const stLbl={ok:t('skOk'),low:t('skLow'),out:t('skOut')}[st]||'';
   return `<div class="sl-card"><div class="sl-top"><span class="sl-av">${esc(String(it.name||'?').trim().charAt(0))}</span><span class="sl-nm"><b>${esc(it.name)}</b><small dir="ltr">${esc(it.code)}${it.barcode?' · '+esc(it.barcode):''}${it.unit?' · '+esc(it.unit):''}</small>${cat?`<small>${esc(cat)}</small>`:''}</span><span class="st-pill sk-${st}">${esc(stLbl)}</span></div>
     <div class="sl-total"><small>${esc(t('slTotal'))}</small><b class="num ${s.total<=0?'neg':''}">${fmtQ(s.total)}</b>${it.unit?`<i>${esc(it.unit)}</i>`:''}${+it.sell?`<span class="sl-price"><small>${esc(t('sellPrice'))}</small><b class="num">${fmt(it.sell)}</b></span>`:''}</div>
-    <div class="sl-whs">`+s.rows.map(r=>`<div class="sl-wh ${r.q<=0?'zero':''}"><span>${ico('inventory')}${esc(r.w.name)}</span><b class="num">${fmtQ(r.q)}</b></div>`).join('')+`</div>
+    ${slHeldHTML(it)}<div class="sl-whs">`+s.rows.map(r=>`<div class="sl-wh ${r.q<=0?'zero':''}"><span>${ico('inventory')}${esc(r.w.name)}</span><b class="num">${fmtQ(r.q)}</b></div>`).join('')+`</div>
     <div class="sl-act"><button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('stockLkModal');openItem(${+it.id})">${ico('file')} ${esc(t('tabCard'))}</button><button type="button" class="btn btn-ghost btn-sm" onclick="openLabels([${+it.id}])">${ico('print')} ${esc(t('bcLabelPrint'))}</button>${bcCamSupported()?`<button type="button" class="btn btn-primary btn-sm" onclick="slScan()">${ico('barcode')} ${esc(t('slScanNext'))}</button>`:''}</div></div>`; }
 function slLinkCode(){ if(!requireWrite()) return; const c=bcClean($('slInput').value); const it=itemFromLabel($('slLinkItem').value.trim());
   if(!it||it.kind!=='item') return toastErr(t('invNotFound')+$('slLinkItem').value);
@@ -16382,6 +16922,6 @@ document.addEventListener('click', e=>{ const tb=e.target.closest('#invTabs butt
 })();
 
 </script>
-<script id="asasInt">const APP_INTEGRITY={sha256:'d6ff48cc3d161bf3087da10c83a8fef1509593fc13d24051dfae5dead379c252',sig:'8BD4498BF95F1E36A287D0136834D6CFC38C4B0069AFA963099DC9F0AED8B813AF3285373AF25DD12245C9C23C9716AE138841C34BA0734131592A543C6FD769'};</script>
+<script id="asasInt">const APP_INTEGRITY={sha256:'a15383ebf020f3b33f5064df1bb25dd2cf82d7720b700f990458f43f29b31537',sig:'6FDAB23F27588CAFC73AF5C6E518A322411AF2A08D0A362A7D2C8E8649BE04CF461F1A8FDA6B011F2382AA08F375BCF4EC54E4BE37ECA3090003F5EA13016439'};</script>
 </body>
 </html>

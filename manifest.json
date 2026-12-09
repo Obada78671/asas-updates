@@ -1,11 +1,11 @@
 {
-  "version": "2.3",
-  "build": "2026-12-08",
-  "date": "2026-12-08",
-  "sha256": "7ee5d4d46849da52b3db36f764f9b0a9116cc2e2fe5f6767f3531b99be79220a",
-  "size": 1956824,
-  "sig": "C3FB39E95702C850D4D1DBEABFA8EC102A1CD73AB5CE090398C2A29ADF014CD9B28A0EE9D436782EE0CB45F7551ED8E23CD8DE2278920B351F6C6AC3589B2AA6",
-  "notes_ar": "قسم جديد «العقود والتقسيط» يجمع العقود والتسليمات وتقارير العقود",
-  "notes_en": "New Contracts & Instalments section grouping contracts, deliveries and contract reports",
+  "version": "2.4",
+  "build": "2026-12-09",
+  "date": "2026-12-09",
+  "sha256": "8511c7619650f643c4175bd3141c6f5f5b71d5eaf3f1bb5c6f659d3943f869a2",
+  "size": 2031164,
+  "sig": "CB7448F052703F7A3280D7AB5CED9D3DFBCDE8F10B1899591CEFA4B0CE9D69124A4FED50CBD90D47E4D8206F9629D5A88C5B34934DF362345FF78D52D2DD8417",
+  "notes_ar": "البضاعة حسب الطلب من الورشات مع الاستلام والحجز للزبون، نسخة سحابية مشفّرة، الملخص اليومي على تيليغرام، رسائل الدعم الفني، وإصلاح رقم العقد وتاريخه",
+  "notes_en": "Made-to-order goods from workshops with receiving and customer holds, encrypted cloud backup, daily Telegram summary, support messages, and a fix for contract number and date",
   "file": "ASAS_Books.html"
 }
