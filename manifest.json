@@ -1,11 +1,11 @@
 {
-  "version": "2.5",
+  "version": "2.6",
   "build": "2026-12-09",
   "date": "2026-12-09",
-  "sha256": "5e16490228800b9bf1e8f9683d8a122f4db7fc334cc5dd2035d923bce4127e1f",
-  "size": 2050327,
-  "sig": "DC7678D9310C021997968B976A0B8B8FC95FEDFA8A09535CB1E49D361643C4374577CA070DC78328981AC1FC5513A102FE2D9003DB0829A82D0C7CE5EE05BD87",
-  "notes_ar": "اختيار الزبون أو المورد بالبحث وإضافة جهة جديدة من داخل الفاتورة والعقد والسند، إخفاء حقل المشروع خارج المقاولات، وتطوير التسليمات: الهاتف الثاني والسائق والفني والمشال والباقي، التصفية بالسائق والمحافظة، الإسناد السريع، وطباعة ورقة لكل سائق",
-  "notes_en": "Search and add a customer or supplier from inside invoices, contracts and vouchers; project field hidden outside contracting; deliveries upgrade: second phone, driver, technician, carrying fee and remaining amount, driver/governorate filters, quick assign, and a print sheet per driver",
+  "sha256": "a9278cbd748aa47fb272ac1955da592d3b15628595e47a2672287d871631291e",
+  "size": 2056639,
+  "sig": "4E07E1571DFB884E16ACA0EF6537DD9132CF8651E7FCB5B01FC989353D6D9D3B7D389258C7557B766A6D2AF018A413AA6A77BB197140D7FE466A8EAB13D659A5",
+  "notes_ar": "تحسينات في الثبات والأمان: حماية أقوى من حقن النصوص، حماية البيانات المشفّرة إن تلف ملف الأمان، نسخة احتياطية مضمونة قبل الاسترجاع، إيقاف المزامنة عند الخروج، وحدود أدق للخادم.",
+  "notes_en": "Stability and security improvements: stronger text-injection protection, encrypted data protected if the security file is damaged, guaranteed backup before restore, sync stops on sign-out, and tighter server limits.",
   "file": "ASAS_Books.html"
 }

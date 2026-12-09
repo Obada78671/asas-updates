@@ -5100,6 +5100,7 @@ ctCopies:'حُرّر هذا العقد من نسختين، بيد كل طرف ن
   actCreate:'إضافة', actUpdate:'تعديل', actDelete:'حذف', actRestore:'استرجاع', actSettle:'تسوية', actPost:'ترحيل',
   cheque:'شيك', subcontract:'عقد باطن', stockMove:'حركة مخزون', noAudit:'لا توجد سجلات', noTrash:'السلة فارغة',
   restore:'استرجاع', purge:'حذف نهائي', emptyTrash:'إفراغ السلة', purgeConfirm:'حذف نهائي لا يمكن التراجع عنه. متابعة؟',
+  bootErr:'تعذّر تشغيل البرنامج كاملاً. بياناتك محفوظة ولم يُمسّ شيء منها. أعد التحميل، وإن تكرّر الأمر أرسل بلاغاً للدعم.', bootReload:'إعادة التحميل', syStoreErr:'تعذّر حفظ سجل المزامنة على هذا الجهاز (قد تكون المساحة ممتلئة). التعديلات ما زالت في الذاكرة وستُرسل عند الاتصال؛ لا تغلق البرنامج قبل ذلك.',
   emptyTrashConfirm:'إفراغ السلة نهائياً؟ لا يمكن التراجع.', trashIdConflict:'يوجد عنصر بنفس المعرّف', tOpenAfterTx:'تاريخ الرصيد الافتتاحي بعد أول حركة مسجّلة ({d}). اجعله في ذلك التاريخ أو قبله، وإلا تتغيّر تكلفة مبيعات سابقة.', tRestoreDupNo:'لا يمكن الاسترجاع: يوجد مستند حيّ بالرقم نفسه ', tRestoreNoOrig:'لا يمكن استرجاع المرتجع: فاتورته الأصلية محذوفة. استرجعها أولاً.', dataNewerOverwrite:'البيانات الحالية حفظها الإصدار {v} الأحدث. استبدالها سيُفقد ما أُضيف فيه. احفظها في ملف أولاً. متابعة الاستبدال؟', bkFailed:'تعذّر حفظ النسخة الاحتياطية: مساحة المتصفح ممتلئة. احفظ نسخة في ملف.', bkFailedContinue:'تعذّر إنشاء نسخة احتياطية داخلية (المساحة ممتلئة). المتابعة بلا نسخة؟ يُنصح بحفظ نسخة في ملف أولاً.', impAdoptUsers:'سيُستبدل كل ما في هذا الجهاز ببيانات الملف المحمي، ويصبح مستخدمو الملف وكلمات مرورهم هم مستخدمي هذا الجهاز. ستُحفظ نسخة من البيانات الحالية أولاً. متابعة؟', impNoRoomPrev:'لا توجد مساحة لحفظ نسخة من البيانات الحالية. احفظ نسخة في ملف أولاً ثم أعد المحاولة.', chqSettleDate:'تاريخ التسوية', chqDateBefore:'تاريخ التسوية قبل تاريخ الشيك', tRestoreAllocTrim:'استُرجع السند، وعُدّل تخصيصه لأن بعض المستندات سُدّدت أو حُذفت بعد حذفه؛ الباقي على الحساب.',
   tRestoredItem:'تم الاسترجاع', tPurged:'تم الحذف النهائي', tTrashEmptied:'أُفرغت السلة',
   exportAllExcel:'تصدير كل البيانات إلى Excel', tExcelExported:'تم تصدير ملف Excel', avgCost:'متوسط التكلفة',
@@ -5562,6 +5563,7 @@ ctCopies:'This contract is made in two copies, one for each party.', ctSignS:'Se
   actCreate:'Create', actUpdate:'Update', actDelete:'Delete', actRestore:'Restore', actSettle:'Settle', actPost:'Post',
   cheque:'Cheque', subcontract:'Subcontract', stockMove:'Stock move', noAudit:'No records', noTrash:'Trash is empty',
   restore:'Restore', purge:'Delete forever', emptyTrash:'Empty trash', purgeConfirm:'Permanent delete cannot be undone. Continue?',
+  bootErr:'The program could not start fully. Your data is safe and untouched. Reload, and if it happens again send a report to support.', bootReload:'Reload', syStoreErr:'Could not save the sync log on this device (storage may be full). Your changes are still in memory and will be sent when connected; do not close the program before then.',
   emptyTrashConfirm:'Empty the trash permanently? Cannot be undone.', trashIdConflict:'An item with the same ID exists', tOpenAfterTx:'The opening balance date is after the first recorded transaction ({d}). Set it on or before that date, or the cost of earlier sales will change.', tRestoreDupNo:'Cannot restore: a live document already has number ', tRestoreNoOrig:'Cannot restore this return: its original invoice is deleted. Restore that first.', dataNewerOverwrite:'The current data was saved by the newer version {v}. Replacing it loses what was added there. Save it to a file first. Replace anyway?', bkFailed:'The backup could not be saved: browser storage is full. Save a backup file.', bkFailedContinue:'An internal backup could not be made (storage is full). Continue without a backup? Saving a backup file first is recommended.', impAdoptUsers:'Everything on this device will be replaced by the protected file, and the file\'s users and passwords become this device\'s users. A copy of the current data is kept first. Continue?', impNoRoomPrev:'There is no room to keep a copy of the current data. Save a backup file first, then try again.', chqSettleDate:'Settlement date', chqDateBefore:'The settlement date is before the cheque date', tRestoreAllocTrim:'Voucher restored; its allocation was reduced because some documents were paid or deleted meanwhile. The rest stays on account.',
   tRestoredItem:'Restored', tPurged:'Permanently deleted', tTrashEmptied:'Trash emptied',
   exportAllExcel:'Export all data to Excel', tExcelExported:'Excel file exported', avgCost:'Avg cost',
@@ -5973,6 +5975,7 @@ function dataLoadFailed(key){
   sysBanner('<span style="flex:1">'+t('dataLoadFailed')+'</span><button class="btn btn-gold btn-sm" onclick="openFromFilePicker()">'+t('dlfOpenFile')+'</button><button class="btn btn-ghost btn-sm" style="color:#fff;border-color:#fff" onclick="openBackups()">'+t('dlfBackups')+'</button><button class="btn btn-ghost btn-sm" style="color:#fff" onclick="startFreshAfterFail()">'+t('dlfFresh')+'</button>');
 }
 async function startFreshAfterFail(){ if(!await uiConfirm(t('dlfFreshConfirm'))) return;
+  if(typeof secMetaBroken==='function' && secMetaBroken()){ secKeepBroken(); try{ localStorage.removeItem(SEC_KEY); localStorage.removeItem(SEC_META); }catch(e){} } // الخزنة التالفة محفوظة جانباً (_bad_)
   DATA_LOAD_FAILED=false; sysBanner(''); seedAll(); persist(); applySettingsToUI(); fillAllSelects(); renderAll(); openWizard(true); }
 function persist(){ if(!storeWritable()){ persistBlockedNote(); return; } try{ syncTrack(); }catch(e){ console.warn('syncTrack',e); } _chgSeq++; _localSavedAt=new Date().toISOString(); safeSet(STORE_KEY, JSON.stringify(snapshot())); setDirty(true); autoWrite(); }
 // كتابة اللقطة محلياً مع احترام التشفير: لا تُكتب نصّاً صريحاً إذا كان الأمان مفعّلاً
@@ -6009,7 +6012,8 @@ async function restoreBackup(ts){
   let snap;
   try{ snap = rec.enc ? await aesDecrypt(SESSION.dek, rec.box) : rec.data; }catch(e){ toastErr(t('tBadFile')); return; }
   let parsed; try{ parsed=JSON.parse(snap); }catch(e){ toastErr(t('tBadFile')); return; }
-  try{ await createBackup(t('beforeRisky'), true); }catch(e){} // نسخة من الحالة الحالية قبل الاستبدال، فالاستعادة نفسها قابلة للتراجع
+  let _bk=false; try{ _bk=await createBackup(t('beforeRisky'), true); }catch(e){} // نسخة من الحالة الحالية قبل الاستبدال، فالاستعادة نفسها قابلة للتراجع
+  if(!_bk && !(await uiConfirm(t('bkFailedContinue')))) return;
   try{ safeApply(parsed); }catch(e){ toastErr(e&&e.newer?e.message:t('tBadFile')); return; }
   writeLocalSnapshot(); setDirty(false); applySettingsToUI(); fillAllSelects(); renderAll(); closeModal('backupsModal'); toast(t('tRestoredBackup'));
 }
@@ -6530,9 +6534,9 @@ async function submitImportAuth(){
     const prevSnap=snapshot();
     try{ applySnapshot(snap); }catch(e){ try{ applySnapshot(prevSnap); applySettingsToUI(); fillAllSelects(); renderAll(); }catch(_){} throw e; }
     // إن تعذّر حفظ الخزنة الجديدة (التخزين ممتلئ) يعود كل شيء كما كان ولا يُحذف شيء
-    const prevMetaRaw=localStorage.getItem(SEC_META), prevSess=SESSION, prevUser=CURRENT_USER, prevLF=DATA_LOAD_FAILED; let prevSS=null; try{ prevSS=sessionStorage.getItem(SESS_KEY); }catch(e){}
+    const prevMetaRaw=localStorage.getItem(SEC_META), prevSess=SESSION, prevUser=CURRENT_USER, prevLF=DATA_LOAD_FAILED; const prevSS=sessRawGet();
     const rollback=()=>{ try{ if(prevMetaRaw==null) localStorage.removeItem(SEC_META); else localStorage.setItem(SEC_META, prevMetaRaw); }catch(e){}
-      SESSION=prevSess; CURRENT_USER=prevUser; DATA_LOAD_FAILED=prevLF; try{ if(prevSS==null) sessionStorage.removeItem(SESS_KEY); else sessionStorage.setItem(SESS_KEY, prevSS); }catch(e){}
+      SESSION=prevSess; CURRENT_USER=prevUser; DATA_LOAD_FAILED=prevLF; sessRawSet(prevSS);
       try{ applySnapshot(prevSnap); applySettingsToUI(); fillAllSelects(); renderAll(); }catch(e){} };
     try{ setSecMeta(raw.meta); }catch(e){ rollback(); $('impErr').textContent=t('impNoRoomPrev'); storageFullError(); return; }
     SESSION={ user:u, role:user.role, dek }; CURRENT_USER=u; saveSession(dekRaw);
@@ -13548,7 +13552,7 @@ async function aesDecrypt(key, obj){ const pt=await crypto.subtle.decrypt({name:
 async function sha256Hex(str){ const h=await crypto.subtle.digest('SHA-256', enc.encode(str)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
 /* ---------- إصدار المنتج (لتمييز أحدث نسخة عند التوزيع) ---------- */
-const APP_VERSION='2.5';
+const APP_VERSION='2.6';
 const APP_BUILD='2026-12-09';
 /* ---------- ترخيص الجهاز الإجباري (مستقل عن الأمان) ---------- */
 const LIC_KEY='contracting_license_v1';
@@ -13665,6 +13669,9 @@ async function activateDeviceKey(key){
 function getSecMeta(){ try{ return JSON.parse(localStorage.getItem(SEC_META)||'null'); }catch(e){ return null; } }
 function setSecMeta(m){ if(!safeSet(SEC_META, JSON.stringify(m))) throw new Error('storage'); }
 function securityEnabled(){ return !!getSecMeta(); }
+// الأمان غير مفعّل ظاهرياً لكن في التخزين خزنة أو بيانات وصفية تالفة: لا يُكتب فوقهما
+function secMetaBroken(){ if(getSecMeta()) return false; try{ return localStorage.getItem(SEC_KEY)!=null || localStorage.getItem(SEC_META)!=null; }catch(e){ return false; } }
+function secKeepBroken(){ try{ const ts=Date.now(); [SEC_KEY,SEC_META].forEach(k=>{ const v=localStorage.getItem(k); if(v!=null) localStorage.setItem(k+'_bad_'+ts, v); }); }catch(e){} }
 
 // إنشاء مستخدم: يولّد نسخة من DEK مغلّفة بكلمة مروره
 const PBKDF2_ITERS=600000; // للمستخدمين الجدد (OWASP 2024+). القدامى يحتفظون بعدد تكراراتهم المخزّن.
@@ -13681,6 +13688,7 @@ function genRecoveryCode(){
   return s;
 }
 async function setupSecurity(adminUser, adminPass, licDays){
+  if(secMetaBroken()) secKeepBroken(); // الخزنة القديمة التالفة تُحفظ جانباً قبل إنشاء خزنة جديدة
   const dekRaw=crypto.getRandomValues(new Uint8Array(32));
   const admin={ username:adminUser, role:'admin', active:true, ...(await wrapDEKForUser(dekRaw, adminPass)) };
   const now=Date.now();
@@ -13727,7 +13735,7 @@ async function recoverWithCode(code, newPass){
   return {ok:true, user:admin.username};
 }
 // استخراج DEK الخام من الجلسة الحالية (مخزّن مؤقتاً في sessionStorage أثناء الجلسة)
-function sessionDekRaw(){ try{ const s=JSON.parse(sessionStorage.getItem(SESS_KEY)||'null'); return (s&&s.dek)?unb64(s.dek):null; }catch(e){ return null; } }
+function sessionDekRaw(){ try{ const s=_SESS; return (s&&s.dek)?unb64(s.dek):null; }catch(e){ return null; } }
 // ——— واجهات رمز الاسترداد ———
 function showRecoveryCode(code, firstTime){
   if(!code) return;
@@ -13774,7 +13782,10 @@ async function submitRecovery(){
   closeModal('recoveryModal'); logAudit('post','entry',t('recoveryUsed'));
   await afterLogin(); toast(t('recoveryDone'));
 }
-async function saveEncrypted(){ if(!SESSION.dek || DATA_LOAD_FAILED || READONLY_TAB || DATA_TOO_NEW) return false; try{ const box=await aesEncrypt(SESSION.dek, JSON.stringify(snapshot())); return safeSet(SEC_KEY, JSON.stringify(box)); }catch(e){ console.error('save failed', e); storageFullError(); return false; } }
+// حفظ متسلسل: كل حفظ ينتظر السابق ويأخذ اللقطة عند تنفيذه، فلا تكتب نسخة أقدم فوق أحدث
+let _saveChain=Promise.resolve(true);
+function saveEncrypted(){ const p=_saveChain.then(()=>saveEncryptedNow(), ()=>saveEncryptedNow()); _saveChain=p.catch(()=>false); return p; }
+async function saveEncryptedNow(){ if(!SESSION.dek || DATA_LOAD_FAILED || READONLY_TAB || DATA_TOO_NEW) return false; try{ const box=await aesEncrypt(SESSION.dek, JSON.stringify(snapshot())); return safeSet(SEC_KEY, JSON.stringify(box)); }catch(e){ console.error('save failed', e); storageFullError(); return false; } }
 // 'ok' | 'none' (لا مخزن بعد) | 'error' (مخزن موجود تعذّرت قراءته — لا يُستبدل)
 async function loadEncrypted(){ const raw=localStorage.getItem(SEC_KEY); if(!raw||!SESSION.dek) return 'none'; try{ const box=JSON.parse(raw); const pt=await aesDecrypt(SESSION.dek, box); const sn=JSON.parse(pt); if(!validSnapshot(sn)) throw 0; applySnapshot(sn); _localSavedAt=sn.savedAt||''; return 'ok'; }catch(e){ return 'error'; } }
 
@@ -13785,17 +13796,23 @@ function licenseStatus(){ const m=getSecMeta(); if(!m||!m.licenseExp) return {ok
 // ---------- استمرارية الجلسة عبر تحديث الصفحة (sessionStorage) ----------
 // تبقى الجلسة عند تحديث الصفحة، وتُمسح عند: إغلاق التبويب · الخروج · القفل بالخمول
 const SESS_KEY='contracting_session_v1';
-function saveSession(dekRaw){ try{ sessionStorage.setItem(SESS_KEY, JSON.stringify({user:SESSION.user, role:SESSION.role, dek:b64(dekRaw), at:Date.now()})); }catch(e){} }
-addEventListener('pagehide',()=>{ try{ const r=sessionStorage.getItem(SESS_KEY); if(r){ const s=JSON.parse(r); s.at=Date.now(); sessionStorage.setItem(SESS_KEY, JSON.stringify(s)); } }catch(e){} });
-function clearSession(){ try{ sessionStorage.removeItem(SESS_KEY); }catch(e){} }
+// مفتاح الجلسة في الذاكرة فقط؛ يُكتب في sessionStorage لحظة مغادرة الصفحة (إعادة التحميل) ويُمسح فور استعادته
+let _SESS=null;
+function sessRawGet(){ return _SESS?JSON.stringify(_SESS):null; }
+function sessRawSet(r){ try{ _SESS=r?JSON.parse(r):null; }catch(e){ _SESS=null; } try{ sessionStorage.removeItem(SESS_KEY); }catch(e){} }
+function saveSession(dekRaw){ _SESS={user:SESSION.user, role:SESSION.role, dek:b64(dekRaw), at:Date.now()}; try{ sessionStorage.removeItem(SESS_KEY); }catch(e){} }
+addEventListener('pagehide',()=>{ try{ if(_SESS && SESSION && SESSION.user){ _SESS.at=Date.now(); sessionStorage.setItem(SESS_KEY, JSON.stringify(_SESS)); } }catch(e){} });
+addEventListener('pageshow',e=>{ if(e.persisted){ try{ sessionStorage.removeItem(SESS_KEY); }catch(x){} } });
+function clearSession(){ _SESS=null; try{ sessionStorage.removeItem(SESS_KEY); }catch(e){} }
 async function restoreSession(){
   try{
     const raw=sessionStorage.getItem(SESS_KEY); if(!raw) return false;
+    try{ sessionStorage.removeItem(SESS_KEY); }catch(e){}
     const s=JSON.parse(raw); const m=getSecMeta();
     if(!s.at || Date.now()-s.at>30000 || Date.now()<s.at){ clearSession(); return false; }
     const u=m&&m.users.find(x=>x.username===s.user && x.active); if(!u){ clearSession(); return false; }
     SESSION={ user:s.user, role:u.role, dek:await crypto.subtle.importKey('raw', unb64(s.dek), 'AES-GCM', false, ['encrypt','decrypt']) };
-    CURRENT_USER=s.user; return true;
+    CURRENT_USER=s.user; _SESS={user:s.user, role:u.role, dek:s.dek, at:Date.now()}; return true;
   }catch(e){ clearSession(); return false; }
 }
 async function doLogin(username, password){
@@ -13873,6 +13890,9 @@ async function bootSecurity(){
   if(securityEnabled()){
     if(await restoreSession()){ await afterLogin(); }   // جلسة محفوظة → لا حاجة لإعادة الدخول عند التحديث
     else showLoginScreen();
+  } else if(secMetaBroken()){
+    // خزنة مشفّرة بلا بيانات وصفية صالحة (تلف): لا نبدأ ببيانات فارغة فوقها، للقراءة فقط مع خيارات الاستعادة
+    seedAll(); dataLoadFailed(SEC_KEY); applySettingsToUI(); fillAllSelects(); renderAll();
   } else {
     let hasLocal=loadLocal(); if(hasLocal==='error'){ seedAll(); dataLoadFailed(STORE_KEY); hasLocal=true; } applySettingsToUI();
     if(hasLocal){ fillAllSelects(); renderAll(); setDirty(false); tryReconnectHandle().then(()=>updateLinkStatus()); checkBackupReminder(); }
@@ -14084,8 +14104,13 @@ function renderPwStrength(pw, elId){ const el=$(elId); if(!el) return; const s=p
 let _idleTimer=null;
 function resetIdle(){ if(!securityEnabled()||!SESSION.user) return; clearTimeout(_idleTimer); _idleTimer=setTimeout(idleLock, Math.max(1,(+settings.idleMin||10))*60000); }
 // القفل عند الخمول: حفظ ما لم يُحفظ ثم إعادة التحميل، فلا تبقى البيانات المفكوكة ولا المفتاح في ذاكرة الصفحة
+// قبل إسقاط المفتاح: أوقف المزامنة والمؤقتات وانتظر كتابة سجل العمليات (حتى 3 ثوانٍ) فلا يُكتب شيء بلا تشفير
+async function sessionWindDown(){ try{ if(typeof syncDisconnect==='function') syncDisconnect(); clearTimeout(SYNC.timer); SYNC.timer=null; }catch(e){}
+  try{ if(typeof _saveChain!=='undefined') await Promise.race([_saveChain, new Promise(r=>setTimeout(r,3000))]); }catch(e){}
+  try{ await Promise.race([_syncWr, new Promise(r=>setTimeout(r,3000))]); }catch(e){} }
 async function idleLock(){ if(!securityEnabled()||!SESSION.user) return; clearTimeout(_idleTimer);
   try{ if(!DATA_TOO_NEW && !DATA_LOAD_FAILED) await saveEncrypted(); }catch(e){}
+  await sessionWindDown();
   SESSION={user:null,role:null,dek:null}; clearSession();
   showLoginScreen(); try{ sessionStorage.setItem('asas_idle_locked','1'); }catch(e){} location.reload(); }
 ['mousemove','keydown','click','scroll','touchstart'].forEach(ev=>document.addEventListener(ev, resetIdle, {passive:true}));
@@ -14713,7 +14738,7 @@ function renderUsers(){
       <button class="btn btn-primary btn-sm" title="${t('copyId')}" onclick="copyText('${dl.id}',this)"><svg class="ic"><use href="#i-copy"/></svg> ${t('copyId')}</button>
     </div>
     <div style="font-size:12px;margin-top:9px">${t('licenseUsersLabel')}: <b>${_luShared&&SYLIC?Math.max(0,(+SYLIC.users||0)-(+SYLIC.usersHere||0))+_luLocal:_luLocal}</b> / ${licenseMaxUsers()>0?licenseMaxUsers():'∞ '+t('licenseUnlimited')}${_luShared?` <span style="color:var(--muted)">· ${t('licUsersAllDevices')}</span>`:''}</div>
-    ${_luDevs!=null?`<div style="font-size:12px;margin-top:5px">${t('licDevicesLabel')}: <b>${SYLIC&&SYLIC.devices?SYLIC.devices:'—'}</b> / ${_luDevs>0?_luDevs:'∞ '+t('licenseUnlimited')}</div>`:''}
+    ${_luDevs!=null?`<div style="font-size:12px;margin-top:5px">${t('licDevicesLabel')}: <b>${SYLIC&&+SYLIC.devices>0?+SYLIC.devices:'—'}</b> / ${_luDevs>0?_luDevs:'∞ '+t('licenseUnlimited')}</div>`:''}
     ${effLicense().site?`<div style="font-size:11px;color:var(--muted);margin-top:5px">${t('licFromServer')}</div>`:''}
     <div style="font-size:10.5px;color:var(--muted);margin-top:6px">${t('sendIdToVendor')}</div>
   </div>`;
@@ -14777,7 +14802,7 @@ async function submitSetupSecurity(){
   toast(t('tSecurityEnabled'));
   showRecoveryCode(recoveryCode, true); // اعرض رمز الاسترداد مرة واحدة
 }
-async function doLogout(){ if(!await uiConfirm(t('logoutConfirm'))) return; SESSION={user:null,role:null,dek:null}; clearSession(); location.reload(); }
+async function doLogout(){ if(!await uiConfirm(t('logoutConfirm'))) return; await sessionWindDown(); SESSION={user:null,role:null,dek:null}; clearSession(); location.reload(); }
 
 /* ============================================================
    دليل الاستخدام داخل التطبيق — «كيف يعمل النظام»
@@ -15261,10 +15286,13 @@ async function cbkUpload(code){
 async function cbkAuto(){ const o=cbkGet(); if(!o.on || _cbkBusy || cbkCanRun() || remoteOff('cloud')) return;
   if(o.errAt && Date.now()-o.errAt<CBK_BACKOFF) return;
   if(o.at && Date.now()-o.at<CBK_EVERY) return;
+  _cbkBusy=true; try{ await cbkAutoRun(o); } finally{ _cbkBusy=false; } try{ cbkRenderCard(); }catch(e){} }
+// الحجز قبل أول await: مؤقّتان أو مؤقّت وزر لا يرفعان النسخة مرتين معاً
+async function cbkAutoRun(o){
   if(o.code && securityEnabled() && SESSION.dek){ try{ await cbkCodeSet(o.code); }catch(e){} } // فُعّل الأمان بعد التفعيل: يُشفَّر الرمز
   const code=await cbkCodeGet(); if(!code) return;
   try{ if(await cbkFp()===o.psha) return; }catch(e){ return; }
-  _cbkBusy=true; try{ await cbkUpload(code); }catch(e){} finally{ _cbkBusy=false; } try{ cbkRenderCard(); }catch(e){} }
+  try{ await cbkUpload(code); }catch(e){} }
 async function cbkNow(){ if(_cbkBusy) return; const why=cbkCanRun(); if(why){ toastErr(cbkErrText(why)); return; }
   const code=await cbkCodeGet(); if(!code){ toastErr(cbkErrText('nocode')); return; }
   _cbkBusy=true; cbkRenderCard(); let r; try{ r=await cbkUpload(code); }catch(e){ r={err:'server'}; } finally{ _cbkBusy=false; }
@@ -15490,10 +15518,11 @@ async function noticeCheck(force){
   _ntcBusy=true;
   try{
     const share=(()=>{ try{ return elogEnabled(); }catch(e){ return false; } })();
-    const r=await fetch(REPORT_URL+'notice',{method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, credentials:'omit', cache:'no-store',
+    const ac=(typeof AbortController!=='undefined')?new AbortController():null; const tmo=ac?setTimeout(()=>{ try{ ac.abort(); }catch(e){} },20000):0; // اتصال معلّق لا يُبقي _ntcBusy إلى الأبد
+    const r=await fetch(REPORT_URL+'notice',{method:'POST', signal:ac?ac.signal:undefined, headers:{'Content-Type':'text/plain;charset=utf-8'}, credentials:'omit', cache:'no-store',
       body:JSON.stringify({v:1, dev:L.id||'', tag:(()=>{ try{ return licTag(); }catch(e){ return ''; } })(), app:APP_VERSION, lang:settings.lang==='en'?'en':'ar', key:L.key||'', company:share?(settings.company||''):'', start:L.start||0})});
-    if(!r.ok) return 'http';
-    const j=await r.json(); if(!j||j.ok!==true) return 'bad';
+    if(!r.ok){ clearTimeout(tmo); return 'http'; }
+    let j; try{ j=await r.json(); } finally{ clearTimeout(tmo); } if(!j||j.ok!==true) return 'bad';
     o.at=Date.now();
     o.msgs=(Array.isArray(j.msgs)?j.msgs:[]).slice(0,20).map(m=>({id:String(m&&m.id||'').slice(0,60), at:+(m&&m.at)||0, level:['info','warn','danger'].includes(m&&m.level)?m.level:'info', text:String(m&&m.text||'').slice(0,1500)})).filter(m=>m.id&&m.text);
     o.seen=o.seen.filter(id=>o.msgs.some(m=>m.id===id));
@@ -15757,12 +15786,14 @@ function syncDb(){ return _syncDbP||(_syncDbP=new Promise((res,rej)=>{ const q=i
   q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); })); }
 function idbReq(store,mode,fn){ return syncDb().then(db=>new Promise((res,rej)=>{ const tx=db.transaction(store,mode); const q=fn(tx.objectStore(store)); let out; if(q) q.onsuccess=()=>{ out=q.result; }; tx.oncomplete=()=>res(out); tx.onerror=()=>rej(tx.error); tx.onabort=()=>rej(tx.error); })); }
 async function syncPack(op){ const rec={opId:op.opId, st:op.st, at:op.ts, seq:op.seq||0, why:op.why||''};
-  if(typeof securityEnabled==='function' && securityEnabled() && SESSION && SESSION.dek){ rec.box=await aesEncrypt(SESSION.dek, JSON.stringify(op)); } else rec.op=op; return rec; }
+  if(typeof securityEnabled==='function' && securityEnabled()){ if(!(SESSION && SESSION.dek)) throw new Error('nodek'); rec.box=await aesEncrypt(SESSION.dek, JSON.stringify(op)); } else rec.op=op; return rec; }
 async function syncUnpack(rec){ let op=rec.op; if(!op && rec.box){ if(!(SESSION&&SESSION.dek)) return null; try{ op=JSON.parse(await aesDecrypt(SESSION.dek, rec.box)); }catch(e){ return null; } }
   if(!op) return null; op.st=rec.st; op.seq=rec.seq; op.why=rec.why; return op; }
 let _syncWr=Promise.resolve();
 function syncStore(ops){ const list=ops.slice(); _syncWr=_syncWr.then(async()=>{ const recs=[]; for(const op of list) recs.push(await syncPack(op));
-  await idbReq('ops','readwrite',st=>{ recs.forEach(r=>st.put(r)); }); }).catch(e=>console.warn('sync log',e)); return _syncWr; }
+  await idbReq('ops','readwrite',st=>{ recs.forEach(r=>st.put(r)); }); SYNC.storeErr=0; }).catch(e=>{ console.warn('sync log',e); syncStoreFail(e); }); return _syncWr; }
+// فشل كتابة سجل العمليات: تنبيه مرة كل 10 دقائق (العمليات باقية في طابور الذاكرة)، لا عند الخروج المقصود
+function syncStoreFail(e){ if(e && e.message==='nodek') return; SYNC.storeErr=(SYNC.storeErr||0)+1; const now=Date.now(); if(now-(SYNC.storeWarnAt||0)<600000) return; SYNC.storeWarnAt=now; try{ toastWarn(t('syStoreErr')); }catch(x){} }
 function syncMetaSave(){ const m={lastSeq:SYNC.meta.lastSeq, sid:SYNC.meta.sid, tomb:SYNC.tomb}; _syncWr=_syncWr.then(()=>idbReq('meta','readwrite',st=>{ st.put(m,'m'); })).catch(()=>{}); return _syncWr; }
 function syncLog(ops){ const on=dev().mode==='sync' && syncOn();
   ops.forEach(op=>{ op.st=on?'p':'l'; if(on) SYNC.q.push(op); });
@@ -15849,7 +15880,7 @@ async function syncPush(){ const done=[];
     for(const op of batch){ const x=byId[op.opId]; if(!x) continue;
       if(x.ok){ op.st='s'; op.seq=x.seq; done.push(op); progress=true; }
       else if(op.base===0 && (x.code==='dupId'||x.code==='dupDocNo') && (op.rn||0)<3){ op.rn=(op.rn||0)+1; dups.push([op,x.code]); }
-      else { op.st='r'; op.why=x.code||'rejected'; SYNC.rej.push(op); done.push(op); progress=true; if(op.why!=='stale') revert.push(op); } }
+      else { op.st='r'; op.why=(typeof x.code==='string'&&/^[A-Za-z]{1,24}$/.test(x.code))?x.code:'rejected'; SYNC.rej.push(op); done.push(op); progress=true; if(op.why!=='stale') revert.push(op); } }
     // رفض بلا تعديل منافس (المخزون، الصلاحية، بيانات غير صالحة): يعود السجل محلياً إلى نسخة الخادم
     for(const op of revert){ try{ await syncRevert(op); }catch(e){ console.warn('revert',e); } }
     if(dups.length){ await syncPull(); // أولاً: نسخة الطرف الآخر، ثم الرقم التالي بعدها
@@ -15918,7 +15949,7 @@ function syncConnectEvents(){ syncDisconnect(); if(!syncOn()) return; const d=de
    ويرفع عدد مستخدميه النشطين (/api/seats) فيُحسب حدّ المستخدمين على كل الأجهزة معاً (مفاتيح v5). */
 let SYLIC=null; // آخر رد من /api/license أو /api/seats
 function syncLicRefreshUI(){ try{ applyLicenseLock(); updateLicenseChip(); applyRoleUI(); if(typeof updateNavGroups==='function') updateNavGroups(); if(document.querySelector('#page-users.active')) renderUsers(); }catch(e){} }
-async function syncLicenseApply(r){ if(!r||typeof r!=='object'||r.error) return; SYLIC=r; const L=getDeviceLicense(), d=dev(); let site=null;
+async function syncLicenseApply(r){ if(!r||typeof r!=='object'||r.error) return; ['devices','users','usersHere','maxUsers','maxDevices'].forEach(k=>{ if(r[k]!=null) r[k]=Math.max(0,Math.floor(+r[k]||0)); }); SYLIC=r; const L=getDeviceLicense(), d=dev(); let site=null;
   if(r.key && r.id){ const v=await verifyLicenseKey(r.key, String(r.id)); if(v.ok) site={v:v.v, days:v.days, start:Math.min(Date.now(), +r.start||Date.now()), maxUsers:v.maxUsers||0, maxDevices:v.v===5?v.maxDevices:null, modes:v.modes||7, features:v.features==null?null:v.features, server:d.server}; }
   if(JSON.stringify(L.site||null)===JSON.stringify(site)){ if(site && Date.now()-(+L.siteChecked||0)>3600000){ L.siteChecked=Date.now(); setDeviceLicense(L); } return; }
   if(site) L.siteChecked=Date.now();
@@ -16028,7 +16059,7 @@ function syncRenderCard(){ if(DESK) deskRenderCard(); const el=$('syncCardBody')
       <span class="sy-meta">${t('syPending')}: <b>${fmt(SYNC.q.length)}</b> · ${t('sySeq')}: <b>${fmt(SYNC.meta.lastSeq)}</b>${SYNC.lastOk?' · '+t('syLast')+' '+new Date(SYNC.lastOk).toLocaleTimeString(dispLocale(),{hour:'2-digit',minute:'2-digit'}):''}</span>
       <button class="btn btn-ghost btn-sm sy-keep" onclick="SYNC.joinHold=false;syncNow()">${ico('refresh')} ${t('syNow')}</button></div>`;
     if(SYNC.rej.length){ const latest={}; SYNC.rej.forEach(o=>{ latest[o.ent+'|'+o.uid]=o; });
-      h+=`<div class="sy-rej"><b>${ico('alert')} ${t('syRejTitle')}</b><p>${t('syRejHint')}</p>`+Object.values(latest).map(o=>`<div class="sy-rej-row"><span>${syncRejLabel(o)} <small>${t('syWhy_'+o.why)||esc(o.why||'')}</small></span><span><button class="btn btn-ghost btn-sm sy-keep" onclick="syncRejApply('${o.opId}',true)">${t('syRejKeepMine')}</button> <button class="btn btn-ghost btn-sm sy-keep" onclick="syncRejApply('${o.opId}',false)">${t('syRejDrop')}</button></span></div>`).join('')+`</div>`; }
+      h+=`<div class="sy-rej"><b>${ico('alert')} ${t('syRejTitle')}</b><p>${t('syRejHint')}</p>`+Object.values(latest).map(o=>`<div class="sy-rej-row"><span>${syncRejLabel(o)} <small>${esc(/^[A-Za-z]{1,24}$/.test(String(o.why||''))?t('syWhy_'+o.why):'')}</small></span><span><button class="btn btn-ghost btn-sm sy-keep" onclick="syncRejApply('${o.opId}',true)">${t('syRejKeepMine')}</button> <button class="btn btn-ghost btn-sm sy-keep" onclick="syncRejApply('${o.opId}',false)">${t('syRejDrop')}</button></span></div>`).join('')+`</div>`; }
   }
   h+=`<p class="sy-note">${t('dvId')}: <code dir="ltr">${esc(d.id.slice(0,13))}</code>${syncOn()&&SYNC.role?' · '+t('syRole')+': <b>'+esc(t('syRole_'+SYNC.role))+'</b>':''}</p>`;
   el.innerHTML=h; }
@@ -16048,8 +16079,14 @@ function showOtherTabOpen(){ READONLY_TAB=true;
   if(!(await singleTabGuard())){ showOtherTabOpen(); return; }
   try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}
   try{ await bootSecurity(); }
-  catch(e){ console.error('boot error', e); }
+  catch(e){ console.error('boot error', e); bootFailed(e); }
 })();
+// خطأ في الإقلاع: شريط واضح بدل صفحة صامتة، دون لمس البيانات
+function bootFailed(e){ try{ if(typeof elogAdd==='function') elogAdd('boot: '+((e&&e.message)||e), 'boot'); }catch(x){}
+  try{ if(document.getElementById('bootErrBar')) return; const d=document.createElement('div'); d.id='bootErrBar'; d.setAttribute('role','alert');
+    d.style.cssText='position:fixed;inset:auto 12px 12px 12px;z-index:9999;background:#fff;color:#1f2328;border:1px solid #d6455d;border-radius:12px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:14px/1.8 Cairo,Tahoma,sans-serif;display:flex;gap:12px;align-items:center;flex-wrap:wrap';
+    const p=document.createElement('div'); p.style.flex='1 1 260px'; p.textContent=t('bootErr'); const b=document.createElement('button'); b.className='btn btn-primary'; b.textContent=t('bootReload'); b.onclick=()=>location.reload();
+    d.appendChild(p); d.appendChild(b); document.body.appendChild(d); }catch(x){} }
 
 
 /* ============================================================
@@ -16174,7 +16211,7 @@ function updCrumb(page){
    - الرسم SVG بوحدات مم وعرض الوحدة عدد صحيح من نقاط الطابعة (حدّة على الطابعات الحرارية).
    - إعدادات الملصق لكل جهاز في asas_label_v1 (ليست من بيانات المنشأة ولا تُزامَن).
 ============================================================ */
-function bcClean(v){ return String(v==null?'':v).replace(/[\s‎‏‪-‮]/g,'').replace(/[^\x21-\x7e]/g,'').slice(0,48); }
+function bcClean(v){ return String(v==null?'':v).replace(/[\s‎‏‪-‮]/g,'').replace(/[^\x21-\x7e]/g,'').replace(/[<>"'`]/g,'').slice(0,48); }
 function ean13Check(d12){ let s=0; for(let i=0;i<12;i++) s+=(+d12[i])*(i%2?3:1); return (10-s%10)%10; }
 function ean13Valid(c){ return /^\d{13}$/.test(c) && ean13Check(c.slice(0,12))===+c[12]; }
 function bcTaken(code,exceptId){ code=String(code); return items.some(i=>i.kind==='item' && i.id!==exceptId && ((i.barcode&&String(i.barcode)===code)||String(i.code)===code)); }
@@ -16344,7 +16381,9 @@ const KNOWN_PRINTERS=[
 ];
 function lblDetect(name){ return KNOWN_PRINTERS.find(p=>p.re.test(String(name||'')))||null; }
 function lblCfg(){ let c={}; try{ c=JSON.parse(localStorage.getItem(LBL_KEY)||'{}')||{}; }catch(e){}
-  const o=Object.assign({}, LBL_DEF, c); o.fields=Object.assign({}, LBL_DEF.fields, c.fields||{}); return o; }
+  const o=Object.assign({}, LBL_DEF, c); o.fields=Object.assign({}, LBL_DEF.fields, (c.fields&&typeof c.fields==='object')?c.fields:{});
+  for(const k in LBL_DEF){ const d=LBL_DEF[k]; if(typeof d==='number'){ const n=+o[k]; o[k]=Number.isFinite(n)?n:d; } else if(typeof d==='boolean') o[k]=!!o[k]; else if(typeof d==='string') o[k]=String(o[k]==null?d:o[k]).replace(/[<>"'`]/g,'').slice(0,120); } // قيم من localStorage: أرقام أو نص منظّف فقط (تدخل CSS والطباعة)
+  for(const k in o.fields) o.fields[k]=!!o.fields[k]; if(!/^(left|center|right)$/.test(o.align)) o.align='center'; return o; }
 function lblSave(c){ try{ localStorage.setItem(LBL_KEY, JSON.stringify(c)); }catch(e){} }
 function lblPresetName(p){ const sz=p.w+'×'+p.h+' '+t('mm');
   if(p.page!=='label') return 'A4 · '+(p.cols*p.rows)+' '+t('lblPerSheet')+' ('+sz+')';
@@ -16530,7 +16569,7 @@ async function rsLoad(){ try{ const r=await syncFetch('/api/scan/targets?dev='+e
   rsRenderTargets(); }
 function rsTargetName(x){ return (x.name==='main'?t('rsMain'):x.name)+(x.label?' · '+t('rsKind_'+x.label):''); }
 function rsRenderTargets(){ const to=rsPrefs().to;
-  $('rsTargets').innerHTML=RS.targets.length?RS.targets.map(x=>`<button type="button" class="rs-tg${x.id===to?' on':''}" onclick="rsSavePrefs({to:'${esc(x.id)}'});rsRenderTargets()">${ico(x.label==='android'?'user':'database')}<span><b>${esc(rsTargetName(x))}</b><small>${esc(t('rsOnline'))}</small></span>${x.id===to?ico('check'):''}</button>`).join('')+`<button type="button" class="btn btn-ghost btn-sm" onclick="rsLoad()">${ico('refresh')} ${esc(t('lblRefresh'))}</button>`
+  $('rsTargets').innerHTML=RS.targets.length?RS.targets.map(x=>`<button type="button" class="rs-tg${x.id===to?' on':''}" data-to="${esc(x.id)}" onclick="rsSavePrefs({to:this.dataset.to});rsRenderTargets()">${ico(x.label==='android'?'user':'database')}<span><b>${esc(rsTargetName(x))}</b><small>${esc(t('rsOnline'))}</small></span>${x.id===to?ico('check'):''}</button>`).join('')+`<button type="button" class="btn btn-ghost btn-sm" onclick="rsLoad()">${ico('refresh')} ${esc(t('lblRefresh'))}</button>`
    :`<div class="sl-none">${ico('alert')}<p>${esc(t('rsNoTargets'))}</p><button type="button" class="btn btn-ghost btn-sm" onclick="rsLoad()">${ico('refresh')} ${esc(t('lblRefresh'))}</button></div>`; }
 async function rsSend(code){ code=bcClean(code); if(!code) return false; const to=rsPrefs().to; if(!to) { toastErr(t('rsPick')); return false; }
   const row={code, st:'…'}; RS.log.unshift(row); RS.log=RS.log.slice(0,30); rsRenderLog();
@@ -17098,6 +17137,6 @@ document.addEventListener('click', e=>{ const tb=e.target.closest('#invTabs butt
 })();
 
 </script>
-<script id="asasInt">const APP_INTEGRITY={sha256:'850e737bb2a78b424347c42826567e694922dd16de6709f6fece2b15e241ef99',sig:'19878345A75F15734644E3AD5C07509A7E46F324F0A9ED3A61A1F587938782242E42CE0B65CB94314C015D2AA1BE834DEB22C56C841551F2368F7C3CCFB7DC95'};</script>
+<script id="asasInt">const APP_INTEGRITY={sha256:'17f87e5d89a64cfed4e12df2cec6c5bcf10067dc953097da12a858d918f8c094',sig:'2061EB0E3A9CEBC05D7FFD1FEB12ECA236398C173551473EDA9EEBC63B92A3D11EAC6BFA5D51CE36C693D14EBCAB4087F6D0086BC63E619031A4C892BF15F734'};</script>
 </body>
 </html>
