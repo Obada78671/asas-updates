@@ -537,6 +537,9 @@ table.ct-tbl .ct-ltot{white-space:nowrap;font-weight:700}
 #crBody .card{margin-top:14px}
 #crBody tfoot td{font-weight:800;border-top:2px solid var(--line)}
 .dl-items{font-size:12px;line-height:1.5}
+.dl-who{display:inline-flex;align-items:center;gap:4px;margin-inline-end:8px;white-space:nowrap}.dl-who .ic{width:14px;height:14px;opacity:.7}
+.dl-late{color:var(--pom)} .dl-porter{color:var(--warn)}
+#page-ctDeliveries .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#page-ctDeliveries .actions select{max-width:170px;width:auto}
 /* ===== /ASAS CONTRACTS ===== */
 
 
@@ -2593,6 +2596,23 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 78
 #ctLines .ct-mto{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px} #ctLines tr:not(.ct-o) .ct-mto{display:none}
 .sl-res{font-size:12px;color:var(--warn,#b45309)}
 .sl-res{margin:4px 0}.sk-held{display:block;margin:2px 0 0;font-size:11.5px}
+/* ===== ASAS PARTY PICKER — بحث في الجهات وإضافة جهة جديدة من الفاتورة والعقد والسند ===== */
+select.pp-sel{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden;clip:rect(0 0 0 0)}
+.pp{position:relative}
+.pp-row{display:flex;gap:6px;align-items:stretch}
+.pp-box{position:relative;flex:1;min-width:0}
+.pp-box .ic{position:absolute;inset-inline-start:9px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--muted);pointer-events:none}
+.pp-in{width:100%;padding-inline-start:30px!important}
+.pp-add{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;padding:0 10px}
+.pp-add .ic{width:15px;height:15px}
+.pp-list{display:none;position:absolute;inset-inline:0;top:calc(100% + 4px);z-index:70;background:var(--card,#fff);border:1px solid var(--line,#e3e7ee);border-radius:10px;box-shadow:0 10px 28px rgba(10,16,28,.16);max-height:260px;overflow:auto;padding:4px}
+.pp.open .pp-list{display:block}
+.pp-it{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:7px;cursor:pointer;font-size:13.5px}
+.pp-it small{color:var(--muted);direction:ltr;unicode-bidi:isolate}
+.pp-it.on,.pp-it:hover{background:var(--pill-bg,#e6f4f3)}
+.pp-it.pp-new{color:var(--navy,#0f766e);font-weight:600;border-top:1px solid var(--line,#e3e7ee);margin-top:2px}
+.pp-empty{padding:8px 10px;color:var(--muted);font-size:13px}
+#partyModal.pt-top{z-index:60}
 </style>
 </head>
 <body>
@@ -2618,6 +2638,7 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 78
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4z"/></symbol>
   <symbol id="i-bookopen" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
   <symbol id="i-scale" viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21"/><line x1="5" y1="7" x2="19" y2="7"/><path d="M5 7 2 14a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/><line x1="7" y1="21" x2="17" y2="21"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M1 4h13v12H1z"/><path d="M14 8h4l4 4v4h-8"/><circle cx="5.5" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></symbol>
   <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1.3"/><circle cx="19" cy="21" r="1.3"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></symbol>
   <symbol id="i-activity" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
   <symbol id="i-bank" viewBox="0 0 24 24"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></symbol>
@@ -3002,7 +3023,7 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 78
       <div class="kpi-grid" id="ctKpis"></div>
       <div class="card"><div class="table-wrap" id="contractsTable"></div></div>
     </section>
-<section class="page" id="page-ctDeliveries"><div class="page-head"><div><h2 data-i18n="nCtDeliveries"></h2><p data-i18n="ctDeliveriesSub"></p></div><div class="actions"><button class="btn btn-ghost" id="dlPrintBtn" onclick="printDeliveries()"><svg class="ic"><use href="#i-print"/></svg> <span data-i18n="dlPrintList"></span></button></div></div><div class="kpi-grid" id="dlKpis"></div><div class="card"><div class="table-wrap" id="ctDelTable"></div></div></section>
+<section class="page" id="page-ctDeliveries"><div class="page-head"><div><h2 data-i18n="nCtDeliveries"></h2><p data-i18n="ctDeliveriesSub"></p></div><div class="actions"><select id="dlDrv" onchange="DLF.drv=this.value;renderCtDeliveries()" data-i18n-title="ctDriver" aria-label="driver"></select><select id="dlGov" onchange="DLF.gov=this.value;renderCtDeliveries()" data-i18n-title="ctGov" aria-label="governorate"></select><button class="btn btn-ghost" id="dlPrintBtn" onclick="printDeliveries()"><svg class="ic"><use href="#i-print"/></svg> <span data-i18n="dlPrintList"></span></button></div></div><div class="kpi-grid" id="dlKpis"></div><div class="card"><div class="table-wrap" id="ctDelTable"></div></div></section>
 <section class="page" id="page-ctReports"><div class="page-head"><div><h2 data-i18n="nCtReports"></h2><p data-i18n="ctReportsSub"></p></div><div class="actions"><button class="btn btn-ghost" onclick="window.print()"><svg class="ic"><use href="#i-print"/></svg> <span data-i18n="print"></span></button></div></div>
 <div class="card"><div class="card-body"><div class="cr-filters"><div class="field"><label data-i18n="crFrom"></label><input type="date" id="crFrom" onchange="CR.from=this.value; renderCtReports()"></div><div class="field"><label data-i18n="crTo"></label><input type="date" id="crTo" onchange="CR.to=this.value; renderCtReports()"></div>
 <div class="field"><label>&nbsp;</label><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" onclick="crPreset('m')" data-i18n="crThisMonth"></button><button class="btn btn-ghost btn-sm" onclick="crPreset('y')" data-i18n="crThisYear"></button><button class="btn btn-ghost btn-sm" onclick="crPreset('all')" data-i18n="crAll"></button></div></div></div><div class="cr-note" id="crNote"></div></div></div>
@@ -4478,6 +4499,7 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 78
       </div>
       <div class="form-grid">
         <div class="field"><label data-i18n="ctPhone"></label><input id="ctPhone" dir="ltr" inputmode="tel"></div>
+        <div class="field"><label data-i18n="ctPhone2"></label><input id="ctPhone2" dir="ltr" inputmode="tel"></div>
         <div class="field"><label data-i18n="ctIdNo"></label><input id="ctIdNo" dir="ltr"></div>
         <div class="field"><label data-i18n="whCol"></label><select id="ctWh"></select></div>
       </div>
@@ -4511,6 +4533,12 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 78
         <div class="field"><label data-i18n="ctFloor"></label><input id="ctFloor" autocomplete="off"></div>
       </div>
       <div class="form-grid">
+        <div class="field"><label data-i18n="ctDriver"></label><input id="ctDriver" list="ctDrvList" autocomplete="off"><datalist id="ctDrvList"></datalist></div>
+        <div class="field"><label data-i18n="ctTech"></label><input id="ctTech" list="ctTechList" autocomplete="off"><datalist id="ctTechList"></datalist></div>
+        <div class="field"><label data-i18n="ctPorter"></label><input id="ctPorter" autocomplete="off" data-i18n-ph="ctPorterPh"></div>
+      </div>
+      <div class="field"><label data-i18n="ctHanded"></label><input id="ctHanded" autocomplete="off" data-i18n-ph="ctHandedPh"></div>
+      <div class="form-grid">
         <div class="field"><label data-i18n="ctInstall"></label><select id="ctInstall"><option value="1" data-i18n="ctInstallYes"></option><option value="0" data-i18n="ctNoInstall"></option></select></div>
         <div class="field"><label data-i18n="ctInstDate"></label><input type="date" id="ctInstDate"></div>
         <div class="field"><label data-i18n="ctWarranty"></label><input type="number" step="1" min="0" max="120" id="ctWarranty"></div>
@@ -4521,6 +4549,29 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 78
     <div class="modal-foot">
       <button class="btn btn-ghost" onclick="closeModal('contractModal')" data-i18n="cancel"></button>
       <button class="btn btn-primary ct-save" onclick="saveContract()" data-i18n="save"></button>
+    </div>
+  </div>
+</div>
+
+<!-- إسناد التسليم: الموعد والسائق والفني -->
+<div class="modal-bg" id="dlAsgModal">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-head"><h3 id="dlAsgTitle"></h3><button class="x" onclick="closeModal('dlAsgModal')"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field"><label data-i18n="ctDelDate"></label><input type="date" id="dlaDate"></div>
+        <div class="field"><label data-i18n="ctDriver"></label><input id="dlaDriver" list="ctDrvList" autocomplete="off"></div>
+        <div class="field"><label data-i18n="ctTech"></label><input id="dlaTech" list="ctTechList" autocomplete="off"></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label data-i18n="ctPorter"></label><input id="dlaPorter" autocomplete="off" data-i18n-ph="ctPorterPh"></div>
+        <div class="field"><label data-i18n="ctHanded"></label><input id="dlaHanded" autocomplete="off" data-i18n-ph="ctHandedPh"></div>
+      </div>
+      <input type="hidden" id="dlaId">
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('dlAsgModal')" data-i18n="cancel"></button>
+      <button class="btn btn-primary dla-save" onclick="saveDlAssign()" data-i18n="save"></button>
     </div>
   </div>
 </div>
@@ -4732,6 +4783,8 @@ ctAlertLate:'قسط متأخر', ctAlertSoon:'قسط يستحق قريباً',
 ctGov:'المحافظة', ctArea:'المنطقة', ctFloor:'الطابق', ctRep:'مندوب المبيعات', ctEnd:'تاريخ السداد', ctEndTip:'تاريخ آخر قسط', ctContractDate:'تاريخ التعاقد', ctLocation:'العنوان', ctFloorN:'طابق {n}',
 nCtDeliveries:'التسليمات', ctDeliveriesSub:'مواعيد تسليم بضاعة العقود وتركيبها: المتأخر واليوم والقادم وما سُلّم', stToday:'اليوم', stUpcoming:'قادم', stNodate:'بلا موعد', stDelivered:'سُلّم',
 dlKLate:'تسليم متأخر', dlKToday:'تسليم اليوم', dlKWeek:'خلال 7 أيام', dlKInst:'بانتظار التركيب', dlItems:'البضاعة', dlPrintList:'طباعة قائمة التسليم', dlListTitle:'قائمة التسليم', dlSign:'توقيع المستلم', dlAlertLate:'تسليم متأخر',
+ctPhone2:'هاتف آخر', ctDriver:'السائق', ctTech:'الفني', ctPorter:'المشال', ctPorterPh:'مثال: 20$ مشال، أو على الزبون', ctHanded:'أصناف سُلّمت مباشرة', ctHandedS:'سُلّم مباشرة', ctHandedPh:'ما أخذه الزبون من المعرض وقت العقد',
+dlAllDrivers:'كل السائقين', dlNoDriver:'بلا سائق', dlAllGovs:'كل المحافظات', dlNoMatch:'لا تسليمات تطابق التصفية.', dlKCollect:'عليها باقٍ', dlKCollectSub:'تسليمات لم تُسدَّد كاملاً', dlRemain:'الباقي', dlNextDue:'الاستحقاق', dlPaidUp:'مسدَّد', dlCrew:'السائق والفني', dlAssign:'إسناد التسليم', dlAssigned:'حُفظ موعد التسليم والفريق.', dlStops:'تسليمات', dlTotCollect:'مجموع الباقي على الزبائن',
 emptyDeliveries:'لا توجد عقود بعد. حين تنشئ عقداً بموعد تسليم يظهر هنا.', dlNothing:'لا توجد تسليمات بانتظار التنفيذ.',
 nCtReports:'تقارير العقود', ctReportsSub:'ملخص العقود والتحصيل حسب المندوب والمنطقة والشهر، مع الأقساط المستحقة والمتأخرة', crFrom:'من تاريخ', crTo:'إلى تاريخ', crThisMonth:'هذا الشهر', crThisYear:'هذه السنة', crAll:'كل الفترات',
 crKCount:'عدد العقود', crKValue:'قيمة العقود', crKPaid:'المحصَّل منها', crKRemain:'الباقي منها', crKLate:'المتأخر منها',
@@ -4890,7 +4943,7 @@ ctCopies:'حُرّر هذا العقد من نسختين، بيد كل طرف ن
   firstBuy:'أول شراء', lastBuy:'آخر شراء', avgBuy:'متوسط الشراء', avgHint:'يُحتسب تلقائياً (متوسط مرجّح) مع كل فاتورة شراء، ويمكنك تعديله يدوياً.',
   rootCat:'بدون أب (تصنيف جذر)',
   nParties:'الزبائن والموردون', gParties:'الجهات', partiesSub:'إدارة حسابات الزبائن والموردين بسهولة من مكان واحد',
-  customersTab:'الزبائن', suppliersTab:'الموردون', addCustomer:'زبون جديد', addSupplier:'مورد جديد',
+  customersTab:'الزبائن', suppliersTab:'الموردون', addCustomer:'زبون جديد', addSupplier:'مورد جديد', ppFindCust:'ابحث عن زبون بالاسم أو الرمز أو الهاتف', ppFindSupp:'ابحث عن مورد بالاسم أو الرمز أو الهاتف', ppNewCust:'زبون جديد', ppNewSupp:'مورد جديد', ppNone:'لا نتائج. أضفه جهة جديدة من الزر أدناه.',
   partyCode:'الرمز', openingBalRow:'رصيد أول المدة', openingBal:'الرصيد الافتتاحي', partyBalance:'الرصيد الحالي',
   tPartySaved:'تم الحفظ', newParty:'جهة جديدة', autoCode:'(يُولّد تلقائياً)',
   nOpening:'الرصيد الافتتاحي', gOpening:'الافتتاح', openingSub:'أدخل أرصدة بداية المدة للحسابات والأصناف — تُحوّل لقيد افتتاحي وحركة مخزون تلقائياً',
@@ -5208,6 +5261,8 @@ ctAlertLate:'Instalment overdue', ctAlertSoon:'Instalment due soon',
 ctGov:'Governorate', ctArea:'Area', ctFloor:'Floor', ctRep:'Salesperson', ctEnd:'Payoff date', ctEndTip:'Date of the last instalment', ctContractDate:'Contract date', ctLocation:'Location', ctFloorN:'Floor {n}',
 nCtDeliveries:'Deliveries', ctDeliveriesSub:'Contract delivery and installation schedule: late, today, upcoming and delivered', stToday:'Today', stUpcoming:'Upcoming', stNodate:'No date', stDelivered:'Delivered',
 dlKLate:'Late deliveries', dlKToday:'Delivering today', dlKWeek:'Next 7 days', dlKInst:'Awaiting installation', dlItems:'Goods', dlPrintList:'Print delivery list', dlListTitle:'Delivery list', dlSign:'Receiver signature', dlAlertLate:'Late delivery',
+ctPhone2:'Other phone', ctDriver:'Driver', ctTech:'Technician', ctPorter:'Carrying fee', ctPorterPh:'e.g. $20 carrying, or paid by customer', ctHanded:'Items handed over directly', ctHandedS:'Handed over', ctHandedPh:'What the customer took from the showroom at signing',
+dlAllDrivers:'All drivers', dlNoDriver:'No driver', dlAllGovs:'All governorates', dlNoMatch:'No deliveries match the filter.', dlKCollect:'With balance due', dlKCollectSub:'Deliveries not fully paid', dlRemain:'Remaining', dlNextDue:'Due', dlPaidUp:'Paid up', dlCrew:'Driver and technician', dlAssign:'Assign delivery', dlAssigned:'Delivery date and crew saved.', dlStops:'deliveries', dlTotCollect:'Total remaining on customers',
 emptyDeliveries:'No contracts yet. Once you create a contract with a delivery date it shows here.', dlNothing:'No deliveries are waiting.',
 nCtReports:'Contract reports', ctReportsSub:'Contracts and collections by salesperson, area and month, with due and late instalments', crFrom:'From', crTo:'To', crThisMonth:'This month', crThisYear:'This year', crAll:'All periods',
 crKCount:'Contracts', crKValue:'Contract value', crKPaid:'Collected', crKRemain:'Remaining', crKLate:'Overdue',
@@ -5362,7 +5417,7 @@ ctCopies:'This contract is made in two copies, one for each party.', ctSignS:'Se
   firstBuy:'First buy', lastBuy:'Last buy', avgBuy:'Average buy', avgHint:'Auto-computed (weighted average) on each purchase invoice; you can override it manually.',
   rootCat:'No parent (root category)',
   nParties:'Customers & Suppliers', gParties:'Parties', partiesSub:'Manage customer and supplier accounts easily in one place',
-  customersTab:'Customers', suppliersTab:'Suppliers', addCustomer:'New customer', addSupplier:'New supplier',
+  customersTab:'Customers', suppliersTab:'Suppliers', addCustomer:'New customer', addSupplier:'New supplier', ppFindCust:'Search customers by name, code or phone', ppFindSupp:'Search suppliers by name, code or phone', ppNewCust:'New customer', ppNewSupp:'New supplier', ppNone:'No matches. Add a new one with the button below.',
   partyCode:'Code', openingBalRow:'Balance brought forward', openingBal:'Opening balance', partyBalance:'Current balance',
   tPartySaved:'Saved', newParty:'New party', autoCode:'(auto-generated)',
   nOpening:'Opening Balance', gOpening:'Opening', openingSub:'Enter period-start balances for accounts and items — converted to an opening entry and stock movement automatically',
@@ -8028,7 +8083,7 @@ function invSheetSync(){ const type=$('invType').value, base=baseInvType(type), 
 function invSwitchKind(k){ if(k===$('invType').value||$('invEditId').value) return; if(readInvLines().some(l=>l.item)&&!confirm(t('invSwitchConfirm'))) return; openInvoiceModal(k); }
 function invPaySeg(){ const sel=$('invPay'), box=$('invPaySeg'); if(!box) return;
   box.innerHTML=[...sel.options].map(o=>`<button type="button" class="${o.value===sel.value?'on':''}" onclick="$('invPay').value='${o.value}';invPayChanged()">${ico(o.value==='cash'?'wallet':'card')}<span>${esc(o.textContent)}</span></button>`).join(''); }
-function invPartyInfo(){ const box=$('invPartyInfo'); if(!box) return; const code=$('invParty').value, base=baseInvType($('invType').value);
+function invPartyInfo(){ ppSync('invParty'); const box=$('invPartyInfo'); if(!box) return; const code=$('invParty').value, base=baseInvType($('invType').value);
   if(!code){ box.innerHTML=`<div class="inv-p-none">${ico('users')}<span>${esc(t(base==='sale'?'invPNone':'invPNoneSup'))}</span></div>`; return; }
   const a=byCode(code)||{}, tt=ownTotals(code), bal=round2(base==='sale'?tt.d-tt.c:tt.c-tt.d);
   const n=invoices.filter(i=>i.party===code&&baseInvType(i.type)===base&&!isReturnType(i.type)).length;
@@ -8956,7 +9011,9 @@ function ctUniq(a){ return [...new Set(a.map(x=>String(x||'').trim()).filter(Boo
 function ctFillLists(){ const opt=a=>a.map(x=>`<option value="${esc(x)}">`).join('');
   const gl=$('ctGovList'); if(gl) gl.innerHTML=opt(ctUniq(contracts.map(c=>c.gov).concat(CT_GOVS[settings.country]||CT_GOVS.SY)));
   const al=$('ctAreaList'); if(al) al.innerHTML=opt(ctUniq(contracts.map(c=>c.area)));
-  const rl=$('ctRepList'); if(rl) rl.innerHTML=opt(ctUniq(contracts.map(c=>c.rep))); }
+  const rl=$('ctRepList'); if(rl) rl.innerHTML=opt(ctUniq(contracts.map(c=>c.rep)));
+  const dl=$('ctDrvList'); if(dl) dl.innerHTML=opt(ctUniq(contracts.map(c=>c.driver)));
+  const tl=$('ctTechList'); if(tl) tl.innerHTML=opt(ctUniq(contracts.map(c=>c.tech))); }
 
 // ---------- النافذة ----------
 function openContractModal(id){
@@ -8979,17 +9036,19 @@ function openContractModal(id){
     $('ctDelDate').value=c.deliveryDate||''; $('ctDelAddr').value=c.deliveryAddr||''; $('ctInstall').value=c.install?'1':'0'; $('ctInstDate').value=c.installDate||'';
     $('ctWarranty').value=c.warrantyMonths!=null?c.warrantyMonths:''; $('ctNotes').value=c.notes||'';
     $('ctRep').value=c.rep||''; $('ctGov').value=c.gov||''; $('ctArea').value=c.area||''; $('ctFloor').value=c.floor||'';
+    $('ctPhone2').value=c.phone2||''; $('ctDriver').value=c.driver||''; $('ctTech').value=c.tech||''; $('ctPorter').value=c.porter||''; $('ctHanded').value=c.handed||'';
   } else {
     $('ctrNo').value='CT-'+pad(nextSeqNum(contracts,'docNo'),4); $('ctrDate').value=todayISO(); $('ctParty').value=''; $('ctPhone').value=''; $('ctIdNo').value='';
     $('ctCur').value='1'; $('ctRate').value=''; ctAddLine(); ctAddLine(); $('ctDown').value=''; $('ctN').value='';
     $('ctFirst').value=ctAddMonths(todayISO(),1); $('ctEvery').value='1';
     $('ctDelDate').value=''; $('ctDelAddr').value=''; $('ctInstall').value='1'; $('ctInstDate').value=''; $('ctWarranty').value='12'; $('ctNotes').value='';
     $('ctRep').value=''; $('ctGov').value=''; $('ctArea').value=''; $('ctFloor').value='';
+    ['ctPhone2','ctDriver','ctTech','ctPorter','ctHanded'].forEach(k=>$(k).value='');
   }
-  ctFillLists(); ctCurChanged(true); $('contractModal').classList.add('open');
+  ctFillLists(); ctCurChanged(true); ppSync('ctParty'); $('contractModal').classList.add('open');
 }
 function ctCurChanged(keep){ const two=$('ctCur').value==='2'; $('ctRateField').style.display=two?'':'none'; if(two && !$('ctRate').value) $('ctRate').value=settings.fxRate||''; ctRecalc(); }
-function ctPartyChanged(){ const a=byCode($('ctParty').value); if(a && a.phone && !$('ctPhone').value) $('ctPhone').value=a.phone; if(a && a.address && !$('ctDelAddr').value) $('ctDelAddr').value=a.address; }
+function ctPartyChanged(){ ppSync('ctParty'); const a=byCode($('ctParty').value); if(a && a.phone && !$('ctPhone').value) $('ctPhone').value=a.phone; if(a && a.address && !$('ctDelAddr').value) $('ctDelAddr').value=a.address; }
 function ctWsOptions(sel){ return '<option value="">'+esc(t('ctWs'))+' —</option>'+partyAccounts('purchase').map(p=>`<option value="${p.code}"${p.code===sel?' selected':''}>${esc(accLabel(p))}</option>`).join(''); }
 function ctSrcSet(tr, src){ tr.dataset.src=src; tr.classList.toggle('ct-o', src==='o'); const b=tr.querySelector('.iv-src'); if(b) srcPaint(b, src); }
 function ctSrcToggle(b){ const tr=b.closest('tr'); tr.dataset.user='1'; ctSrcSet(tr, tr.dataset.src==='o'?'s':'o'); }
@@ -9083,6 +9142,7 @@ function saveContract(){ if(!requireWrite()) return;
     deliveryDate:$('ctDelDate').value||'', deliveryAddr:cleanTextInput($('ctDelAddr').value).trim(), install:$('ctInstall').value==='1', installDate:$('ctInstDate').value||'',
     warrantyMonths:Math.max(0,Math.floor(+$('ctWarranty').value||0)), notes:cleanTextInput($('ctNotes').value).trim(),
     rep:cleanTextInput($('ctRep').value).trim(), gov:cleanTextInput($('ctGov').value).trim(), area:cleanTextInput($('ctArea').value).trim(), floor:cleanTextInput($('ctFloor').value).trim(), invId, status:prev?prev.status:'active' });
+  ['phone2','driver','tech','porter','handed'].forEach(k=>{ const v=cleanTextInput($('ct'+k[0].toUpperCase()+k.slice(1)).value).trim().slice(0,200); if(v) obj[k]=v; else delete obj[k]; });
   if(prev){ const i=contracts.findIndex(x=>x.id===id); contracts[i]=obj; } else contracts.push(obj);
   logAudit(prev?'update':'create','contract',docNo+' — '+fmt(total)+' '+ctCurName(obj));
   persist(); closeModal('contractModal'); fillAllSelects(); renderAll(); toast(t('ctSaved'));
@@ -9236,45 +9296,82 @@ function dlKey(c){ if(c.deliveredAt) return 'delivered'; if(!c.deliveryDate) ret
 const DL_PILL={late:'unpaid', today:'partial', upcoming:'partial', nodate:'returned', delivered:'paid'};
 const DL_ORD={late:0, today:1, upcoming:2, nodate:3, delivered:4};
 function dlItemsText(c){ return (c.lines||[]).map(l=>{ const it=itemById(l.item); return (it?it.name:String(l.item))+' × '+fmt(l.qty); }).join('، '); }
-function dlList(){ return contracts.filter(c=>c.status!=='cancelled').map(c=>({c, k:dlKey(c)})).sort((a,b)=>DL_ORD[a.k]-DL_ORD[b.k]
+const DLF={drv:'', gov:''};
+function dlList(all){ return contracts.filter(c=>c.status!=='cancelled').filter(c=>all||((!DLF.drv||(DLF.drv==='-'?!c.driver:c.driver===DLF.drv)) && (!DLF.gov||c.gov===DLF.gov))).map(c=>({c, k:dlKey(c)})).sort((a,b)=>DL_ORD[a.k]-DL_ORD[b.k]
   || (a.k==='delivered'?(b.c.deliveredAt||'').localeCompare(a.c.deliveredAt||''):(a.c.deliveryDate||'').localeCompare(b.c.deliveryDate||'')) || a.c.id-b.c.id); }
+function dlPhones(c){ return [c.phone, c.phone2].filter(Boolean); }
+// قوائم التصفية: السائقون والمحافظات المستعملة
+function dlFillFilters(){ const act=contracts.filter(c=>c.status!=='cancelled');
+  const dv=$('dlDrv'); if(dv){ const L=ctUniq(act.map(c=>c.driver)); if(DLF.drv && DLF.drv!=='-' && !L.includes(DLF.drv)) DLF.drv='';
+    dv.innerHTML=`<option value="">${esc(t('dlAllDrivers'))}</option>`+L.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')+(act.some(c=>!c.driver)?`<option value="-">${esc(t('dlNoDriver'))}</option>`:'');
+    dv.value=DLF.drv; dv.style.display=L.length?'':'none'; }
+  const gv=$('dlGov'); if(gv){ const L=ctUniq(act.map(c=>c.gov)); if(DLF.gov && !L.includes(DLF.gov)) DLF.gov='';
+    gv.innerHTML=`<option value="">${esc(t('dlAllGovs'))}</option>`+L.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join(''); gv.value=DLF.gov; gv.style.display=L.length>1||DLF.gov?'':'none'; } }
 function renderCtDeliveries(){
-  const host=$('ctDelTable'); if(!host) return; const L=dlList(); const today=todayISO(), wk=localISO(new Date(Date.now()+7*864e5));
-  const kp=$('dlKpis');
+  const host=$('ctDelTable'); if(!host) return; dlFillFilters(); const L=dlList(); const today=todayISO(), wk=localISO(new Date(Date.now()+7*864e5));
+  const cache={}; const S=new Map(L.map(x=>[x.c.id, ctState(x.c, cache)]));
+  const kp=$('dlKpis'); const open=L.filter(x=>x.k!=='delivered');
   if(kp) kp.innerHTML=kpiCard(ico('alert'), t('dlKLate'), String(L.filter(x=>x.k==='late').length), '', L.some(x=>x.k==='late')?'pom':'')
     + kpiCard(ico('check'), t('dlKToday'), String(L.filter(x=>x.k==='today').length), dateFmt(today), '')
     + kpiCard(ico('clock'), t('dlKWeek'), String(L.filter(x=>x.k==='upcoming'&&x.c.deliveryDate<=wk).length), '', '')
-    + kpiCard(ico('gear'), t('dlKInst'), String(L.filter(x=>x.c.install&&!x.c.installedAt).length), '', '');
-  if(!L.length){ host.innerHTML=`<div class="empty">${esc(t('emptyDeliveries'))}</div>`; const tb=$('ctDelTableTools'); if(tb) tb.style.display='none'; return; }
+    + kpiCard(ico('gear'), t('dlKInst'), String(L.filter(x=>x.c.install&&!x.c.installedAt).length), '', '')
+    + kpiCard(ico('wallet'), t('dlKCollect'), String(open.filter(x=>S.get(x.c.id).remain>0.005).length), t('dlKCollectSub'), '');
+  if(!L.length){ host.innerHTML=`<div class="empty">${esc(t(contracts.some(c=>c.status!=='cancelled')?'dlNoMatch':'emptyDeliveries'))}</div>`; const tb=$('ctDelTableTools'); if(tb) tb.style.display='none'; return; }
   const w=can('write');
-  const rows=L.map(({c,k})=>{ const p=byCode(c.party); const loc=ctLoc(c);
-    const inst=c.install?(c.installedAt?`<span class="st-pill paid">${esc(t('ctInstalled'))}</span>`:`<span class="st-pill partial">${esc(t('ctInstallShort'))}${c.installDate?' '+dateFmt(c.installDate):''}</span>`):'—';
+  const rows=L.map(({c,k})=>{ const p=byCode(c.party); const loc=ctLoc(c); const st=S.get(c.id); const cn=esc(ctCurName(c));
+    const inst=c.install?(c.installedAt?`<span class="st-pill paid">${esc(t('ctInstalled'))}</span>`:`<span class="st-pill partial">${esc(t('ctInstallShort'))}${c.installDate?' '+dateFmt(c.installDate):''}</span>`):'';
     const when=k==='delivered'?dateFmt(c.deliveredAt):(c.deliveryDate?dateFmt(c.deliveryDate):'—');
+    const rem=st.key==='cancelled'?'—':(st.remain>0.005?`<b class="dl-rem">${fmt(st.remain)}</b> ${cn}${st.next?`<span class="ct-sub">${esc(t('dlNextDue'))}: ${dateFmt(st.next.due)}</span>`:''}${st.lateAmt>0.005?`<span class="ct-sub dl-late">${esc(t('stLate'))}: ${fmt(st.lateAmt)}</span>`:''}`:`<span class="st-pill paid">${esc(t('dlPaidUp'))}</span>`);
+    const crew=[c.driver?`<span class="dl-who">${ico('truck')} ${esc(c.driver)}</span>`:'', c.tech?`<span class="dl-who">${ico('gear')} ${esc(c.tech)}</span>`:''].join('');
     return `<tr data-st="${k}"><td><b>${when}</b><span class="ct-sub"><span class="st-pill ${DL_PILL[k]}">${esc(t('st'+k[0].toUpperCase()+k.slice(1)))}</span></span></td>
       <td><b>${esc(c.docNo)}</b><span class="ct-sub">${dateFmt(c.date)}</span></td>
-      <td>${p?accLink(c.party,p.name):'—'}${c.phone?`<span class="ct-sub" dir="ltr">${esc(c.phone)}</span>`:''}</td>
+      <td>${p?accLink(c.party,p.name):'—'}<span class="ct-sub" dir="ltr">${esc(c.party||'')}</span>${dlPhones(c).map(x=>`<span class="ct-sub" dir="ltr">${esc(x)}</span>`).join('')}</td>
       <td>${esc(loc||'—')}${c.deliveryAddr?`<span class="ct-sub">${esc(c.deliveryAddr)}</span>`:''}</td>
-      <td class="dl-items">${esc(dlItemsText(c))}</td><td>${esc(c.rep||'—')}</td><td>${inst}</td>
+      <td class="dl-items">${esc(dlItemsText(c))}${c.handed?`<span class="ct-sub">${esc(t('ctHandedS'))}: ${esc(c.handed)}</span>`:''}${c.porter?`<span class="ct-sub dl-porter">${esc(t('ctPorter'))}: ${esc(c.porter)}</span>`:''}</td>
+      <td class="num">${rem}</td>
+      <td>${crew||`<span class="muted">${esc(t('dlNoDriver'))}</span>`}${inst?`<span class="ct-sub">${inst}</span>`:''}</td>
       <td style="white-space:nowrap">${w?`<button class="btn ${k==='delivered'?'btn-ghost':'btn-primary'} btn-sm dl-mark" onclick="ctMark(${c.id},'delivered')">${esc(k==='delivered'?t('ctDelivered')+' ✓':t('ctMarkDel'))}</button>
-        ${c.install?`<button class="btn btn-ghost btn-sm dl-inst" onclick="ctMark(${c.id},'installed')">${esc(c.installedAt?t('ctInstalled')+' ✓':t('ctMarkInst'))}</button>`:''}`:''}
+        ${c.install?`<button class="btn btn-ghost btn-sm dl-inst" onclick="ctMark(${c.id},'installed')">${esc(c.installedAt?t('ctInstalled')+' ✓':t('ctMarkInst'))}</button>`:''}
+        <button class="btn btn-ghost btn-sm dl-asg" title="${esc(t('dlAssign'))}" aria-label="${esc(t('dlAssign'))}" onclick="openDlAssign(${c.id})">${ico('truck')}</button>`:''}
         <button class="btn btn-ghost btn-sm" title="${esc(t('print'))}" aria-label="${esc(t('print'))}" onclick="printContract(${c.id})"><svg class="ic"><use href="#i-print"/></svg></button></td></tr>`; }).join('');
-  host.innerHTML=`<table><thead><tr><th>${t('ctDelDate')}</th><th>${t('ctNo')}</th><th>${t('customer')}</th><th>${t('ctLocation')}</th><th>${t('dlItems')}</th><th>${t('ctRep')}</th><th>${t('ctInstall')}</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+  host.innerHTML=`<table><thead><tr><th>${t('ctDelDate')}</th><th>${t('ctNo')}</th><th>${t('customer')}</th><th>${t('ctLocation')}</th><th>${t('dlItems')}</th><th class="num">${t('dlRemain')}</th><th>${t('dlCrew')}</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
   const counts={all:L.length}; L.forEach(x=>{ counts[x.k]=(counts[x.k]||0)+1; });
   tblTools('ctDelTable', counts, ['all','late','today','upcoming','nodate','delivered']);
 }
+// إسناد سريع: الموعد والسائق والفني والمشال دون فتح العقد (لا يمسّ الفاتورة)
+function openDlAssign(id){ if(!requireWrite()) return; const c=contracts.find(x=>x.id===+id); if(!c||c.status==='cancelled') return;
+  ctFillLists(); $('dlaId').value=c.id; $('dlAsgTitle').textContent=t('dlAssign')+' — '+c.docNo;
+  $('dlaDate').value=c.deliveryDate||''; $('dlaDriver').value=c.driver||''; $('dlaTech').value=c.tech||''; $('dlaPorter').value=c.porter||''; $('dlaHanded').value=c.handed||'';
+  $('dlAsgModal').classList.add('open'); setTimeout(()=>$('dlaDriver').focus(),50); }
+function saveDlAssign(){ if(!requireWrite()) return; const c=contracts.find(x=>x.id===+$('dlaId').value); if(!c||c.status==='cancelled') return closeModal('dlAsgModal');
+  const d=$('dlaDate').value; if(d && badDate(d)) return toastErr(t('badDateMsg'));
+  c.deliveryDate=d||'';
+  [['driver','dlaDriver'],['tech','dlaTech'],['porter','dlaPorter'],['handed','dlaHanded']].forEach(([k,id])=>{ const v=cleanTextInput($(id).value).trim().slice(0,200); if(v) c[k]=v; else delete c[k]; });
+  logAudit('update','contract',c.docNo+' — '+t('dlAssign')+(c.driver?': '+c.driver:'')); persist(); closeModal('dlAsgModal'); renderAll(); toast(t('dlAssigned')); }
 function printDeliveries(){ if(!requireExport()) return;
   const L=dlList().filter(x=>x.k!=='delivered'); if(!L.length) return toast(t('dlNothing'));
-  const dir=settings.lang==='en'?'ltr':'rtl', E=k=>esc(t(k));
-  const rows=L.map(({c,k},i)=>{ const p=byCode(c.party)||{}; return `<tr><td>${i+1}</td><td><b>${c.deliveryDate?dateFmt(c.deliveryDate):'—'}</b>${k==='late'?` <span class="late">${E('stLate')}</span>`:''}</td><td>${esc(c.docNo)}</td>
-    <td><b>${esc(p.name||'')}</b><div dir="ltr" style="text-align:start">${esc(c.phone||'')}</div></td><td>${esc(ctLoc(c))}<div>${esc(c.deliveryAddr||'')}</div></td>
-    <td>${esc(dlItemsText(c))}${c.install?`<div class="muted">${E('ctInstallYes')}</div>`:''}</td><td>${esc(c.rep||'')}</td><td class="sig"></td></tr>`; }).join('');
+  const dir=settings.lang==='en'?'ltr':'rtl', E=k=>esc(t(k)); const cache={};
+  // ورقة لكل سائق (من دون سائق في الآخر)
+  const groups=new Map(); L.forEach(x=>{ const d=x.c.driver||''; if(!groups.has(d)) groups.set(d,[]); groups.get(d).push(x); });
+  const keys=[...groups.keys()].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b,'ar'));
+  const sheet=d=>{ const G=groups.get(d); let tot={};
+    const rows=G.map(({c,k},i)=>{ const p=byCode(c.party)||{}; const st=ctState(c,cache); const cn=ctCurName(c); if(st.remain>0.005) tot[cn]=Math.round(((tot[cn]||0)+st.remain)*100)/100;
+      return `<tr><td>${i+1}</td><td><b>${c.deliveryDate?dateFmt(c.deliveryDate):'—'}</b>${k==='late'?` <span class="late">${E('stLate')}</span>`:''}</td><td>${esc(c.docNo)}<div class="muted">${dateFmt(c.date)}</div></td>
+    <td><b>${esc(p.name||'')}</b> <span class="muted">/ ${esc(c.party||'')}</span>${dlPhones(c).map(x=>`<div dir="ltr" style="text-align:start">${esc(x)}</div>`).join('')}</td><td>${esc(ctLoc(c))}<div>${esc(c.deliveryAddr||'')}</div></td>
+    <td>${esc(dlItemsText(c))}${c.handed?`<div class="muted">${E('ctHandedS')}: ${esc(c.handed)}</div>`:''}${c.install?`<div class="muted">${E('ctInstallYes')}${c.tech?' — '+esc(c.tech):''}</div>`:''}</td>
+    <td class="num">${st.remain>0.005?`<b>${fmt(st.remain)}</b> ${esc(cn)}`:'0'}${st.next&&st.remain>0.005?`<div class="muted">${dateFmt(st.next.due)}</div>`:''}</td><td>${esc(c.porter||'')}</td><td class="sig"></td></tr>`; }).join('');
+    const tt=Object.keys(tot).map(k=>fmt(tot[k])+' '+esc(k)).join(' + ')||'0';
+    return `<section><h1>${E('dlListTitle')} — ${esc(settings.company||'')}</h1><div class="muted">${dateFmt(todayISO())} · ${E('ctDriver')}: <b>${esc(d||t('dlNoDriver'))}</b> · ${G.length} ${E('dlStops')}</div>
+<table><thead><tr><th>#</th><th>${E('ctDelDate')}</th><th>${E('ctNo')}</th><th>${E('customer')}</th><th>${E('ctLocation')}</th><th>${E('dlItems')}</th><th>${E('dlRemain')}</th><th>${E('ctPorter')}</th><th>${E('dlSign')}</th></tr></thead><tbody>${rows}</tbody>
+<tfoot><tr><td colspan="6">${E('dlTotCollect')}</td><td class="num" colspan="3"><b>${tt}</b></td></tr></tfoot></table></section>`; };
   const html=`<!doctype html><html dir="${dir}" lang="${settings.lang==='en'?'en':'ar'}"><head><meta charset="utf-8"><title>${E('dlListTitle')} ${todayISO()}</title><style>
 @page{size:A4 landscape;margin:10mm} body{font-family:Cairo,Tahoma,Arial,sans-serif;color:#1d2a33;font-size:11.5px;margin:0}
+section+section{page-break-before:always}
 h1{font-size:16px;color:#0d8193;margin:0 0 2px} .muted{color:#5b6b75;font-size:10.5px}
 table{width:100%;border-collapse:collapse;margin-top:8px} th{background:#0d8193;color:#fff;padding:5px;text-align:start;font-size:11px} td{border-bottom:1px solid #d5dde2;padding:5px;vertical-align:top}
-.sig{min-width:110px} .late{color:#b42318;font-weight:800}
-</style></head><body><h1>${E('dlListTitle')} — ${esc(settings.company||'')}</h1><div class="muted">${dateFmt(todayISO())}</div>
-<table><thead><tr><th>#</th><th>${E('ctDelDate')}</th><th>${E('ctNo')}</th><th>${E('customer')}</th><th>${E('ctLocation')}</th><th>${E('dlItems')}</th><th>${E('ctRep')}</th><th>${E('dlSign')}</th></tr></thead><tbody>${rows}</tbody></table>
+tfoot td{background:#eef5f6;font-weight:700} .num{white-space:nowrap}
+.sig{min-width:100px} .late{color:#b42318;font-weight:800}
+</style></head><body>${keys.map(sheet).join('')}
 <script>window.onload=()=>{setTimeout(()=>window.print(),300)}<\/script></body></html>`;
   printHtmlDoc(wmHTML(html)); }
 
@@ -9827,6 +9924,7 @@ function openChequeModal(id){
   // الجهة: كل حسابات المستوى التفصيلي (زبائن/موردون/باطن)
   const parties=accounts.filter(a=>levelOf(a)===3 && (a.det1===settings.map.customers||a.det1===settings.map.suppliers||a.det1===settings.map.subcontractors));
   $('chParty').innerHTML='<option value="">'+t('selectParty')+'</option>'+parties.map(p=>`<option value="${p.code}">${accLabel(p)}</option>`).join('');
+  projFieldShow('chProject', editing && (cheques.find(x=>x.id===id)||{}).project);
   $('chProject').innerHTML='<option value="">'+t('noProject')+'</option>'+projects.map(p=>`<option value="${p.id}">${p.code} - ${p.name}</option>`).join('');
   $('chCC').innerHTML='<option value="">'+t('noCC')+'</option>'+ccOptions();
   if(editing){ const c=cheques.find(x=>x.id===id); $('chKind').value=c.kind; $('chNo').value=c.no; $('chBank').value=c.bank||''; $('chParty').value=c.party||''; $('chAmount').value=c.amount; $('chIssue').value=c.issueDate; $('chDue').value=c.dueDate; $('chProject').value=c.project||''; $('chCC').value=c.cc||''; $('chDesc').value=c.desc||''; }
@@ -9920,6 +10018,7 @@ function renderCheques(){
 function renderChequeTable(kind, target){
   const list=cheques.filter(c=>c.kind===kind).sort((a,b)=> a.dueDate<b.dueDate?-1:1);
   if(!list.length){ $(target).innerHTML='<div class="empty">'+t('noCheques')+'</div>'; return; }
+  const pc=projOn()||list.some(c=>c.project);
   const rows=list.map(c=>{ const party=byCode(c.party)?accLink(c.party,byCode(c.party).name):'—'; const p=c.project?projById(c.project):null;
     const actions = c.status==='pending' ? `
       <button class="btn btn-gold btn-sm" onclick="settleCheque(${c.id},'cash')">${kind==='in'?t('collectCash'):t('payCash')}</button>
@@ -9928,11 +10027,11 @@ function renderChequeTable(kind, target){
       <button class="btn btn-ghost btn-sm" onclick="openChequeModal(${c.id})">${t('edit')}</button>` : `
       <button class="btn btn-ghost btn-sm" onclick="deleteCheque(${c.id})">${t('del')}</button>`;
     return `<tr><td><b>${c.no}</b></td><td>${c.bank||'—'}</td><td>${party}</td><td class="num">${fmt(c.amount)}</td>
-      <td>${dateFmt(c.dueDate)}</td><td>${p?p.code:'—'}</td><td>${chequeStatusChip(c)}</td>
+      <td>${dateFmt(c.dueDate)}</td>${pc?`<td>${p?p.code:'—'}</td>`:''}<td>${chequeStatusChip(c)}</td>
       <td style="white-space:nowrap">${actions}</td></tr>`;
   }).join('');
   const tot=list.reduce((s,c)=>s+c.amount,0);
-  $(target).innerHTML=`<table><thead><tr><th>${t('chequeNo')}</th><th>${t('chequeBank')}</th><th>${t('party')}</th><th class="num">${t('amountInv')}</th><th>${t('dueDate')}</th><th>${t('project')}</th><th>${t('status')}</th><th></th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="3">${t('total')} — ${list.length}</td><td class="num">${fmt(tot)}</td><td colspan="4"></td></tr></tfoot></table>`;
+  $(target).innerHTML=`<table><thead><tr><th>${t('chequeNo')}</th><th>${t('chequeBank')}</th><th>${t('party')}</th><th class="num">${t('amountInv')}</th><th>${t('dueDate')}</th>${pc?`<th>${t('project')}</th>`:''}<th>${t('status')}</th><th></th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="3">${t('total')} — ${list.length}</td><td class="num">${fmt(tot)}</td><td colspan="${pc?4:3}"></td></tr></tfoot></table>`;
 }
 
 /* ============================================================
@@ -11807,6 +11906,7 @@ function openVoucherModal(kind, id){
     : accounts.filter(a=>levelOf(a)===3 && (a.det1===settings.map.suppliers||a.det1===settings.map.subcontractors));
   $('vcParty').innerHTML='<option value="">'+t('selParty')+'</option>'+parties.map(p=>`<option value="${p.code}">${accLabel(p)}</option>`).join('');
   $('vcMethod').innerHTML=`<option value="cash">${t('cashPay')}</option><option value="bank">${t('mapBank')}</option>`;
+  projFieldShow('vcProject', editing && (vouchers.find(x=>x.id===id)||{}).project);
   $('vcProject').innerHTML='<option value="">'+t('noProject')+'</option>'+projects.map(p=>`<option value="${p.id}">${p.code} - ${p.name}</option>`).join('');
   const hasCur2=settings.cur2 && settings.cur2!==settings.cur1;
   $('vcCur').innerHTML=`<option value="1">${esc(settings.cur1)}</option>`+(hasCur2?`<option value="2">${esc(settings.cur2)}</option>`:'');
@@ -11827,7 +11927,7 @@ function vcCurChanged(){
   vcPartyChanged();
 }
 function vcPartyChanged(){
-  const party=$('vcParty').value; const box=$('vcAllocations');
+  ppSync('vcParty'); const party=$('vcParty').value; const box=$('vcAllocations');
   if(!party){ box.innerHTML='<div class="empty" style="padding:14px">'+t('selPartyFirst')+'</div>'; return; }
   const editId=+$('vcEditId').value;
   // عند التعديل: أضف مخصصات هذا السند للمتبقّي حتى تظهر (فقط إن بقيت الجهة نفسها)
@@ -12385,7 +12485,8 @@ function renderPartyTable(kind, target){
   });
   html+='</tbody></table>'; $(target).innerHTML=html;
 }
-function openPartyModal(kind, code){
+function openPartyModal(kind, code, after){
+  PT_AFTER=after||null; $('partyModal').classList.toggle('pt-top',!!after);
   $('ptKind').value=kind; $('ptEditCode').value=code||'';
   $('partyModalTitle').textContent = code?t('edit'):(kind==='customer'?t('addCustomer'):t('addSupplier'));
   if(code){ const a=byCode(code); $('ptCode').value=a.code; $('ptCode').readOnly=true; $('ptName').value=a.name; $('ptPhone').value=a.phone||''; $('ptOpening').value=''; $('ptOpeningField').style.display='none'; }
@@ -12421,7 +12522,82 @@ function saveParty(){
     }
   }
   persist(); closeModal('partyModal'); fillAllSelects(); renderParties(); renderAll(); toast(t('tPartySaved'));
+  if(!editCode) ppAfterSave(code); else { PT_AFTER=null; $('partyModal').classList.remove('pt-top'); }
 }
+/* ============================================================
+   ASAS PARTY PICKER — حقل الجهة في الفاتورة والعقد والسند:
+   بحث بالاسم أو الرمز أو الهاتف، وإضافة زبون/مورد جديد يُختار تلقائياً.
+   الـ select الأصلي يبقى مصدر القيمة (المنطق والاختبارات تعتمده).
+   ============================================================ */
+let PT_AFTER=null;
+const PP_KIND={ invParty:()=>baseInvType($('invType').value)==='sale'?'customer':'supplier', ctParty:()=>'customer', vcParty:()=>$('vcKind').value==='receipt'?'customer':'supplier' };
+function ppInit(id){
+  const sel=$(id); if(!sel || sel.dataset.pp) return; sel.dataset.pp='1'; sel.classList.add('pp-sel'); sel.tabIndex=-1;
+  const w=document.createElement('div'); w.className='pp'; w.id='pp-'+id;
+  w.innerHTML=`<div class="pp-row"><div class="pp-box">${ico('search')}<input class="pp-in" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list"></div><button type="button" class="btn btn-sm pp-add"></button></div><div class="pp-list" role="listbox"></div>`;
+  sel.after(w);
+  const inp=w.querySelector('.pp-in');
+  inp.addEventListener('focus',()=>{ inp.select(); ppOpen(id,''); });
+  inp.addEventListener('input',()=>ppOpen(id,inp.value));
+  inp.addEventListener('keydown',e=>ppKey(id,e));
+  inp.addEventListener('blur',()=>setTimeout(()=>ppClose(id),160));
+  w.querySelector('.pp-add').addEventListener('click',()=>ppAdd(id));
+  w.querySelector('.pp-list').addEventListener('mousedown',e=>{ const it=e.target.closest('.pp-it'); if(!it) return; e.preventDefault(); if(it.classList.contains('pp-new')) ppAdd(id, inp.value); else ppPick(id,it.dataset.v); });
+}
+function ppKindLbl(id){ return PP_KIND[id]()==='customer'?'customer':'supplier'; }
+function ppSync(id){
+  ppInit(id); const sel=$(id), w=$('pp-'+id); if(!sel||!w) return;
+  const kind=PP_KIND[id](), o=sel.options[sel.selectedIndex];
+  const inp=w.querySelector('.pp-in'), add=w.querySelector('.pp-add');
+  inp.value = sel.value && o ? o.textContent : '';
+  inp.placeholder = t(kind==='customer'?'ppFindCust':'ppFindSupp');
+  inp.setAttribute('aria-label', t(kind==='customer'?'customer':'supplier'));
+  add.innerHTML = ico('plus')+'<span>'+esc(t(kind==='customer'?'ppNewCust':'ppNewSupp'))+'</span>';
+  add.title = t(kind==='customer'?'addCustomer':'addSupplier');
+  add.style.display = can('write') ? '' : 'none';
+}
+function ppMatches(id,q){
+  const sel=$(id), nq=arNorm(String(q||'').trim()), qd=String(q||'').replace(/\D/g,'');
+  const all=[...sel.options].filter(o=>o.value);
+  if(!nq) return all;
+  return all.filter(o=>{ const a=byCode(o.value)||{}; return arNorm(o.textContent).includes(nq) || (qd.length>=3 && phoneClean(a.phone||'').replace(/\D/g,'').includes(qd)); });
+}
+function ppOpen(id,q){
+  const w=$('pp-'+id); if(!w) return; const list=w.querySelector('.pp-list'), kind=PP_KIND[id]();
+  const m=ppMatches(id,q), shown=m.slice(0,60), cur=$(id).value;
+  let h=shown.map((o,i)=>{ const a=byCode(o.value)||{}; return `<div class="pp-it${o.value===cur?' on':''}" role="option" data-v="${esc(o.value)}"><span>${esc(o.textContent)}</span>${a.phone?`<small>${esc(a.phone)}</small>`:''}</div>`; }).join('');
+  if(!m.length) h=`<div class="pp-empty">${esc(t('ppNone'))}</div>`;
+  if(can('write')){ const nm=String(q||'').trim(); h+=`<div class="pp-it pp-new" role="option">${ico('plus')}<span>${esc(t(kind==='customer'?'ppNewCust':'ppNewSupp'))}${nm?' — '+esc(nm):''}</span></div>`; }
+  list.innerHTML=h; w.classList.add('open'); w.querySelector('.pp-in').setAttribute('aria-expanded','true');
+}
+function ppClose(id){ const w=$('pp-'+id); if(!w||!w.classList.contains('open')) return; w.classList.remove('open'); w.querySelector('.pp-in').setAttribute('aria-expanded','false');
+  const inp=w.querySelector('.pp-in'); if(!inp.value.trim() && $(id).value){ ppPick(id,''); } else ppSync(id); }
+function ppPick(id,v){ const sel=$(id); const was=sel.value; sel.value=v; const w=$('pp-'+id); if(w){ w.classList.remove('open'); }
+  if(was!==sel.value) sel.dispatchEvent(new Event('change')); ppSync(id); }
+function ppKey(id,e){
+  const w=$('pp-'+id); if(!w) return; const its=[...w.querySelectorAll('.pp-it')]; let i=its.findIndex(x=>x.classList.contains('kb'));
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); if(!w.classList.contains('open')) ppOpen(id,w.querySelector('.pp-in').value);
+    const list=[...w.querySelectorAll('.pp-it')]; if(!list.length) return; list.forEach(x=>x.classList.remove('kb','on'));
+    i = e.key==='ArrowDown' ? (i+1)%list.length : (i<=0?list.length-1:i-1); list[i].classList.add('kb','on'); list[i].scrollIntoView({block:'nearest'}); }
+  else if(e.key==='Enter'){ const it=its[i>=0?i:0]; if(w.classList.contains('open') && it){ e.preventDefault(); e.stopPropagation(); if(it.classList.contains('pp-new')) ppAdd(id,w.querySelector('.pp-in').value); else ppPick(id,it.dataset.v); } }
+  else if(e.key==='Escape'){ if(w.classList.contains('open')){ e.stopPropagation(); w.classList.remove('open'); ppSync(id); } }
+}
+// إضافة جهة جديدة من داخل المستند: نافذة الجهة فوقه، وبعد الحفظ تُختار في الحقل
+function ppAdd(id,name){
+  if(!requireWrite()) return; const kind=PP_KIND[id](); const w=$('pp-'+id); if(w) w.classList.remove('open');
+  openPartyModal(kind,'',{sel:id});
+  const nm=String(name||'').trim(); if(nm && !byCode(nm)) $('ptName').value=nm;
+  setTimeout(()=>$('ptName').focus(),30);
+}
+function ppAfterSave(code){
+  const a=PT_AFTER; PT_AFTER=null; $('partyModal').classList.remove('pt-top'); if(!a) return;
+  const sel=$(a.sel), acc=byCode(code); if(!sel||!acc) return;
+  if(![...sel.options].some(o=>o.value===code)){ const o=document.createElement('option'); o.value=code; o.textContent=accLabel(acc); sel.appendChild(o); }
+  ppPick(a.sel,code);
+}
+// حقل «المشروع» للمقاولات فقط (يبقى ظاهراً لسجل قديم مرتبط بمشروع)
+function projOn(){ return settings.businessType!=='commercial'&&settings.businessType!=='service'; }
+function projFieldShow(id,has){ const f=$(id)&&$(id).closest('.field'); if(f) f.style.display=(projOn()||has)?'':'none'; }
 function findCapitalAcc(){ return (accounts.find(a=>a.code==='21101')||accounts.find(a=>a.main==='2'&&levelOf(a)===3)||accounts.find(a=>a.main==='2')||{code:'2'}).code; }
 
 /* ============================================================
@@ -13372,7 +13548,7 @@ async function aesDecrypt(key, obj){ const pt=await crypto.subtle.decrypt({name:
 async function sha256Hex(str){ const h=await crypto.subtle.digest('SHA-256', enc.encode(str)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
 /* ---------- إصدار المنتج (لتمييز أحدث نسخة عند التوزيع) ---------- */
-const APP_VERSION='2.4';
+const APP_VERSION='2.5';
 const APP_BUILD='2026-12-09';
 /* ---------- ترخيص الجهاز الإجباري (مستقل عن الأمان) ---------- */
 const LIC_KEY='contracting_license_v1';
@@ -16922,6 +17098,6 @@ document.addEventListener('click', e=>{ const tb=e.target.closest('#invTabs butt
 })();
 
 </script>
-<script id="asasInt">const APP_INTEGRITY={sha256:'a15383ebf020f3b33f5064df1bb25dd2cf82d7720b700f990458f43f29b31537',sig:'6FDAB23F27588CAFC73AF5C6E518A322411AF2A08D0A362A7D2C8E8649BE04CF461F1A8FDA6B011F2382AA08F375BCF4EC54E4BE37ECA3090003F5EA13016439'};</script>
+<script id="asasInt">const APP_INTEGRITY={sha256:'850e737bb2a78b424347c42826567e694922dd16de6709f6fece2b15e241ef99',sig:'19878345A75F15734644E3AD5C07509A7E46F324F0A9ED3A61A1F587938782242E42CE0B65CB94314C015D2AA1BE834DEB22C56C841551F2368F7C3CCFB7DC95'};</script>
 </body>
 </html>
