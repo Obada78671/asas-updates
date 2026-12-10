@@ -1,15 +1,31 @@
 {
-  "tag": "v2.3",
+  "tag": "v2.7",
   "repo": "Obada78671/asas-updates",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "files": [
+    {
+      "k": "web",
+      "name": "ASAS_Books_Online_Setup.exe",
+      "version": "2.7.0",
+      "size": 643772,
+      "sha256": "2e6ee685d2c4715651c2d71288c77113b7e801278f99eed0cdb7db37ddaec385",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v2.7/ASAS_Books_Online_Setup.exe"
+    },
+    {
+      "k": "pkg",
+      "name": "ASAS_Books_package_x64.nsis.7z",
+      "version": "2.7.0",
+      "size": 122186957,
+      "sha256": "ee09e04f3d46983f13f400269f7d3e675ebbca9e507b2cff3c140cbd2a551971",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v2.7/ASAS_Books_package_x64.nsis.7z"
+    },
     {
       "k": "win",
       "name": "ASAS_Books_Setup_2.2.0.exe",
       "version": "2.2.0",
       "size": 139153244,
       "sha256": "3ebfaa164954a752ea9f28e335927f61dfb1fb582b32254f77fc8dd158b3c245",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v2.3/ASAS_Books_Setup_2.2.0.exe"
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v2.7/ASAS_Books_Setup_2.2.0.exe"
     },
     {
       "k": "mac",
@@ -17,7 +33,7 @@
       "version": "2.2.0",
       "size": 243663218,
       "sha256": "fb69aa28dda8edbdb854fdc8ee25ab2f22a71d1e8087a6b2968e6dce05524854",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v2.3/ASAS_Books_2.2.0_mac.dmg"
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v2.7/ASAS_Books_2.2.0_mac.dmg"
     },
     {
       "k": "apk",
@@ -25,7 +41,7 @@
       "version": "2.0.0",
       "size": 31896639,
       "sha256": "ab6a6266f51bbff640751eae688d61ec3d3a93ac933e0489b98ef25b1f771e66",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v2.3/ASAS_Books_2.0.0.apk"
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v2.7/ASAS_Books_2.0.0.apk"
     }
   ]
 }
