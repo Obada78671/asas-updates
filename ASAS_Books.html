@@ -2531,6 +2531,7 @@ html[data-theme="dark"] .pf-mini.sup{background:#5250C4}
 @media (max-width:600px){.entry-lines{overflow-x:auto}}
 .page-head p{color:var(--muted)}
 
+details.sy-adv{margin:10px 0;border:1px solid var(--line);border-radius:10px;padding:6px 10px}details.sy-adv>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}details.sy-adv[open]>summary{margin-bottom:6px}
 /* ===== ASAS UI 17 — تلطيف وعمق: تنبيهات هادئة، أزرار حذف لا تصرخ، حركة ناعمة ===== */
 /* التنبيه: بطاقة فاتحة بلون نوعه في الأيقونة وشريط المدة، تتوقف عند المرور وتُغلق بالنقر */
 .toast{--tc:var(--green);background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-inline-start:1px solid var(--line)!important;border-radius:16px!important;padding:10px 10px 13px 12px!important;gap:12px;align-items:center;min-width:min(300px,92vw);max-width:min(440px,92vw);box-shadow:0 1px 2px rgba(16,24,40,.05),0 18px 44px -16px rgba(16,24,40,.28)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;cursor:pointer;overflow:hidden;font-weight:600;line-height:1.55}
@@ -4867,13 +4868,20 @@ ctCopies:'حُرّر هذا العقد من نسختين، بيد كل طرف ن
   dkAddHint:'لإضافة جهاز آخر: ثبّت البرنامج عليه واختر «الانضمام إلى جهاز رئيسي»، ثم أدخل الرمز الذي يظهر هنا. يتلقى ذلك الجهاز البيانات والتحديثات من هذا الجهاز.',
   dkAddDevice:'إضافة جهاز', dkPinFor:'رمز الانضمام (الدور: {r})', dkPinLeft:'ينتهي خلال {m}', dkPaired:'انضم الجهاز «{n}»', dkPairFail:'تعذّر إنشاء رمز الانضمام',
   dkDevices:'الأجهزة المتصلة', dkNoDevices:'لا أجهزة بعد.', dkApk:'تطبيق أندرويد', dkApkHint:'امسح الرمز بكاميرا الهاتف وهو على شبكة المحل نفسها، ثم ثبّت التطبيق. الهواتف المثبّت عليها تعرض «يتوفر تحديث» حين يكون هنا إصدار أحدث.', dkApkVer:'الإصدار', dkRevoke:'إلغاء', dkRevokeQ:'إلغاء صلاحية الجهاز «{n}»؟ لن يستطيع المزامنة بعدها.', dkRevoked:'أُلغيت صلاحية الجهاز',
+  rlJoinTitle:'العمل من مكان بعيد عبر الإنترنت', rlJoinHint:'اطلب من صاحب المنشأة رمز دعوة من الجهاز الرئيسي (الإعدادات ← سطح المكتب ← العمل من مكان بعيد)، والصقه هنا. الرمز صالح 15 دقيقة لمرة واحدة.', rlCode:'رمز الدعوة', rlName:'اسم هذا الجهاز', rlNamePh:'مثلاً: حاسوب البيت', rlDefName:'جهاز بعيد', rlJoin:'انضمّ', rlJoined:'تم الربط بالجهاز الرئيسي عبر الإنترنت',
+  rlBadCode:'رمز الدعوة غير صحيح. انسخه كاملاً كما يبدأ بـ ASAS-R1-', rlBadInvite:'رمز الدعوة منتهٍ أو استُعمل من قبل. اطلب رمزاً جديداً من الجهاز الرئيسي', rlNoCrypto:'هذا المتصفح لا يدعم التشفير المطلوب. افتح البرنامج من نسخة سطح المكتب أو من متصفح حديث', rlNameUsed:'يوجد جهاز بالاسم نفسه. اختر اسماً آخر', rlNoServer:'خادم الجهاز الرئيسي متوقف الآن. أعد تشغيل البرنامج عليه', rlPairFail:'تعذّر الربط بالجهاز الرئيسي',
+  rlHostOff:'الجهاز الرئيسي غير متصل بالإنترنت الآن. تعديلاتك محفوظة هنا وتُرسل عند عودته.', rlSince:'(منذ {t})', rlHostOn:'الجهاز الرئيسي متصل', rlErrDev:'الجهاز الرئيسي لم يعد يعرف هذا الجهاز (فُصل). اطلب رمز دعوة جديداً', rlErrRevoked:'الترخيص موقوف أو لم يعد يسمح بالعمل عن بُعد. تواصل مع البائع', rlErrRate:'طلبات كثيرة في وقت قصير. انتظر دقيقة ثم أعد المحاولة', rlTooLarge:'البيانات أكبر من الحد المسموح عبر الإنترنت',
+  rlVia:'عبر الإنترنت', rlThisName:'هذا الجهاز', rlE2E:'البيانات مشفّرة من هذا الجهاز حتى الجهاز الرئيسي؛ الوسيط لا يستطيع قراءتها.', rlLeave:'افصل هذا الجهاز', rlLeaveConfirm:'فصل هذا الجهاز عن الجهاز الرئيسي؟ يبقى ما عليه من بيانات، ويعمل وحده بعدها.',
+  rlHostTitle:'العمل من مكان بعيد', rlHostHint:'اسمح لجهاز في البيت أو فرع آخر بالعمل على بيانات هذا الجهاز عبر الإنترنت. البيانات مشفّرة من طرف لطرف، ويجب أن يبقى هذا الجهاز مشغّلاً ومتصلاً.', rlOffState:'متوقف', rlConnected:'متصل بالوسيط', rlConnecting:'يحاول الاتصال…', rlEnable:'فعّل العمل من مكان بعيد', rlDisable:'أوقف العمل من مكان بعيد', rlDisableConfirm:'إيقاف العمل من مكان بعيد؟ الأجهزة البعيدة لن تتصل حتى تعيد التفعيل.', rlEnableFail:'تعذّرت العملية', rlEnabled:'فُعّل العمل من مكان بعيد', rlDisabled:'أُوقف العمل من مكان بعيد',
+  rlInvite:'رمز دعوة لجهاز بعيد', rlInvFor:'رمز دعوة بدور {r}', rlInvHint:'أرسل الرمز لشخص تثق به فقط. يُلصق في الإعدادات ← الأجهزة والمزامنة على الجهاز البعيد.', rlTooMany:'عندك دعوات مفتوحة كثيرة. ألغِ واحدة أو انتظر انتهاءها', rlDevices:'الأجهزة البعيدة', rlNoDevices:'لا أجهزة بعيدة بعد', rlSeen:'آخر اتصال', rlForgetConfirm:'فصل هذا الجهاز البعيد؟ لن يستطيع الاتصال إلا برمز دعوة جديد.', rlForgot:'فُصل الجهاز البعيد', featRemoteOff:'العمل من مكان بعيد غير مشمول في ترخيصك', copied:'نُسخ',
   dkMain:'الجهاز الرئيسي', dkClientHint:'هذا الجهاز يأخذ البيانات والتحديثات من الجهاز الرئيسي. إن تغيّر عنوانه يبحث عنه البرنامج تلقائياً.', dkFind:'البحث عن الجهاز الرئيسي', dkSearching:'جارٍ البحث في الشبكة…',
   dkDataDir:'مجلد بيانات البرنامج', dkHostLinked:'هذا الجهاز صار الجهاز الرئيسي للمنشأة',
   updHowDesk:'قبل التثبيت تُحفظ نسخة احتياطية من بياناتك في مجلد النسخ، ثم يُتحقق من توقيع التحديث وبصمته، ويُعاد تشغيل البرنامج. بياناتك لا تُمسّ، ويمكن الرجوع إلى النسخة السابقة.',
   abTitle:'حول البرنامج', abTag:'نظام محاسبة عربي', abVersion:'الإصدار', abEdition:'النسخة', abDesktop:'سطح المكتب', abBrowser:'المتصفح', abRole:'دور الجهاز',
   abCompany:'المنشأة المرخَّصة', abLicense:'الترخيص', abLicNone:'غير مفعَّل (وضع المعاينة)', abLicForever:'مفعَّل بلا انتهاء', abLicUntil:'مفعَّل حتى {d}', abRef:'مرجع الترخيص',
   abIntegrity:'سلامة النسخة', abIntOk:'أصلية وموقّعة', abIntBad:'معدّلة — لا تعتمد عليها', abIntDev:'نسخة تطوير', abNote:'عند طلب الدعم أرسل مرجع الترخيص ورقم الإصدار.',
-  syCardTitle:'الأجهزة والمزامنة', syCardHint:'اختر دور هذا الجهاز. جهاز واحد يكتب والبقية للقراءة فقط، أو مزامنة عدة أجهزة عبر خادم المنشأة المحلي (tools/server.js).', dvSolo:'جهاز وحيد', dvSoloHint:'الوضع المعتاد: البيانات على هذا الجهاز وملف الحفظ.', dvViewer:'للقراءة فقط', dvViewerHint:'يعرض بيانات الجهاز الرئيسي من ملف الحفظ أو من الخادم، ولا يكتب شيئاً.', dvSync:'مزامنة', dvSyncHint:'عدة أجهزة تكتب معاً عبر خادم المنشأة. يعمل دون اتصال ويرسل التغييرات عند عودته.', dvModeSaved:'حُفظ وضع الجهاز', dvId:'معرّف الجهاز', syServer:'عنوان الخادم', syToken:'رمز الدخول', syConnect:'اتصال', syConnected:'تم الاتصال والمزامنة', syNow:'زامن الآن', syOk:'متزامن', syOff:'غير متصل', syBusy:'جارٍ…', syPending:'معلّقة', sySeq:'آخر رقم', syLast:'آخر مزامنة', syPendingN:'{n} معلّقة', syRejN:'{n} مرفوضة', syRejTitle:'تعديلات رفضها الخادم', syRejHint:'عدّل أحدٌ السجل نفسه على جهاز آخر قبل وصول تعديلك. البيانات المعروضة الآن هي نسخة الخادم. اختر لكل سجل:', syRejKeepMine:'أعد تطبيق تعديلي', syRejDrop:'تجاهل تعديلي', syWhy_stale:'عُدّل على جهاز آخر', syWhy_dupId:'الرقم مستخدم', syWhy_dupDocNo:'رقم المستند مستخدم', syWhy_rejected:'مرفوض', syWhy_bad:'بيانات غير صالحة', syWhy_role:'صلاحية رمز هذا الجهاز على الخادم لا تسمح', syWhy_stock:'الكمية غير متوفرة في المستودع (بيع جهاز آخر أولاً)', syRole:'صلاحية الجهاز على الخادم', syRole_admin:'مدير', syRole_manager:'مدير مالي', syRole_accountant:'محاسب', syRole_dataentry:'مُدخِل بيانات', syRole_viewer:'مشاهد', syEnt_accounts:'حساب', syEnt_entries:'قيد', syEnt_items:'صنف', syEnt_warehouses:'مستودع', syEnt_stockMoves:'حركة مخزون', syEnt_invoices:'فاتورة', syEnt_projects:'مشروع', syEnt_certificates:'مستخلص', syEnt_subcontracts:'عقد باطن', syEnt_projectCosts:'تكلفة مشروع', syEnt_costCenters:'مركز تكلفة', syEnt_cheques:'شيك', syEnt_vouchers:'سند', syEnt_advances:'سلفة', syEnt_auditLog:'سجل تدقيق', syEnt_trash:'سلة المحذوفات', syEnt_settings:'الإعدادات', syNeedServer:'أدخل عنوان الخادم (http://…) ورمز الدخول', syErrToken:'رمز الدخول غير صحيح', syErrLan:'الخادم يقبل أجهزة الشبكة المحلية للمنشأة فقط (الترخيص لمكان واحد). اتصل من شبكة المحل نفسها.', licMoved:'هذا الحاسوب غير الذي فُعِّل عليه الترخيص (نُقل البرنامج أو بياناته من حاسوب آخر). الترخيص لا ينتقل بالنسخ: اطلب مفتاحاً لهذا الحاسوب بمعرّفه الظاهر هنا.', syErrTimeout:'انتهت مهلة الاتصال بالخادم', syErrOtherServer:'هذا خادم آخر غير الذي انضم إليه الجهاز. أعد الاتصال من الإعدادات.', syErrEmpty:'الخادم فارغ: اربط الجهاز الرئيسي بوضع «مزامنة» أولاً', syJoinReplace:'الخادم فيه بيانات المنشأة. ستُستبدل بيانات هذا الجهاز بها (تُحفظ نسخة احتياطية أولاً). متابعة؟', syCancelled:'أُلغي الاتصال', syLeavePending:'على هذا الجهاز {n} تعديلات لم تصل إلى الخادم. ستبقى محلية فقط. متابعة؟', syNoImport:'الجهاز في وضع المزامنة: البيانات تأتي من الخادم. افصل المزامنة أولاً لفتح ملف.', vwRefresh:'تحديث من الملف', vwRefreshed:'تم تحديث البيانات', vwAutoRefreshed:'وصلت نسخة أحدث من الجهاز الرئيسي', vwConfirm:'سيصبح هذا الجهاز للقراءة فقط: لا إضافة ولا تعديل. البيانات تأتي من ملف حفظ الجهاز الرئيسي أو من الخادم. متابعة؟', vwNeedLogin:'الملف محمي: سجّل الدخول بمستخدم من المنشأة نفسها', vwOtherKey:'الملف محمي بمفتاح منشأة أخرى', vwFileNote:'اختر ملف الحفظ الذي يكتب فيه الجهاز الرئيسي (مجلد مشترك أو Drive). يُعاد فحصه كل دقيقة.', vwServerNote:'البيانات تصل من الخادم تلقائياً.', 
+  lkNet:'عبر الإنترنت', lkLan:'على الشبكة المحلية', lkOffline:'بلا اتصال، التعديلات محفوظة وتُرسل لاحقاً', lkLanReady:'طريق احتياطي على الشبكة المحلية جاهز إن انقطع الإنترنت', lkLanNone:'لا طريق احتياطي محلي بعد: يُضاف تلقائياً عند الاقتران من جهاز رئيسي محدَّث',
+  lkAdvLan:'متقدم: الاتصال بعنوان على الشبكة المحلية',syCardTitle:'الأجهزة والمزامنة', syCardHint:'اختر دور هذا الجهاز. جهاز واحد يكتب والبقية للقراءة فقط، أو مزامنة عدة أجهزة عبر خادم المنشأة المحلي (tools/server.js).', dvSolo:'جهاز وحيد', dvSoloHint:'الوضع المعتاد: البيانات على هذا الجهاز وملف الحفظ.', dvViewer:'للقراءة فقط', dvViewerHint:'يعرض بيانات الجهاز الرئيسي من ملف الحفظ أو من الخادم، ولا يكتب شيئاً.', dvSync:'مزامنة', dvSyncHint:'عدة أجهزة تكتب معاً عبر خادم المنشأة. يعمل دون اتصال ويرسل التغييرات عند عودته.', dvModeSaved:'حُفظ وضع الجهاز', dvId:'معرّف الجهاز', syServer:'عنوان الخادم', syToken:'رمز الدخول', syConnect:'اتصال', syConnected:'تم الاتصال والمزامنة', syNow:'زامن الآن', syOk:'متزامن', syOff:'غير متصل', syBusy:'جارٍ…', syPending:'معلّقة', sySeq:'آخر رقم', syLast:'آخر مزامنة', syPendingN:'{n} معلّقة', syRejN:'{n} مرفوضة', syRejTitle:'تعديلات رفضها الخادم', syRejHint:'عدّل أحدٌ السجل نفسه على جهاز آخر قبل وصول تعديلك. البيانات المعروضة الآن هي نسخة الخادم. اختر لكل سجل:', syRejKeepMine:'أعد تطبيق تعديلي', syRejDrop:'تجاهل تعديلي', syWhy_stale:'عُدّل على جهاز آخر', syWhy_dupId:'الرقم مستخدم', syWhy_dupDocNo:'رقم المستند مستخدم', syWhy_rejected:'مرفوض', syWhy_bad:'بيانات غير صالحة', syWhy_role:'صلاحية رمز هذا الجهاز على الخادم لا تسمح', syWhy_stock:'الكمية غير متوفرة في المستودع (بيع جهاز آخر أولاً)', syRole:'صلاحية الجهاز على الخادم', syRole_admin:'مدير', syRole_manager:'مدير مالي', syRole_accountant:'محاسب', syRole_dataentry:'مُدخِل بيانات', syRole_viewer:'مشاهد', syEnt_accounts:'حساب', syEnt_entries:'قيد', syEnt_items:'صنف', syEnt_warehouses:'مستودع', syEnt_stockMoves:'حركة مخزون', syEnt_invoices:'فاتورة', syEnt_projects:'مشروع', syEnt_certificates:'مستخلص', syEnt_subcontracts:'عقد باطن', syEnt_projectCosts:'تكلفة مشروع', syEnt_costCenters:'مركز تكلفة', syEnt_cheques:'شيك', syEnt_vouchers:'سند', syEnt_advances:'سلفة', syEnt_auditLog:'سجل تدقيق', syEnt_trash:'سلة المحذوفات', syEnt_settings:'الإعدادات', syNeedServer:'أدخل عنوان الخادم (http://…) ورمز الدخول', syErrToken:'رمز الدخول غير صحيح', syErrLan:'الخادم يقبل أجهزة الشبكة المحلية للمنشأة فقط (الترخيص لمكان واحد). اتصل من شبكة المحل نفسها.', licMoved:'هذا الحاسوب غير الذي فُعِّل عليه الترخيص (نُقل البرنامج أو بياناته من حاسوب آخر). الترخيص لا ينتقل بالنسخ: اطلب مفتاحاً لهذا الحاسوب بمعرّفه الظاهر هنا.', syErrTimeout:'انتهت مهلة الاتصال بالخادم', syErrOtherServer:'هذا خادم آخر غير الذي انضم إليه الجهاز. أعد الاتصال من الإعدادات.', syErrEmpty:'الخادم فارغ: اربط الجهاز الرئيسي بوضع «مزامنة» أولاً', syJoinReplace:'الخادم فيه بيانات المنشأة. ستُستبدل بيانات هذا الجهاز بها (تُحفظ نسخة احتياطية أولاً). متابعة؟', syCancelled:'أُلغي الاتصال', syLeavePending:'على هذا الجهاز {n} تعديلات لم تصل إلى الخادم. ستبقى محلية فقط. متابعة؟', syNoImport:'الجهاز في وضع المزامنة: البيانات تأتي من الخادم. افصل المزامنة أولاً لفتح ملف.', vwRefresh:'تحديث من الملف', vwRefreshed:'تم تحديث البيانات', vwAutoRefreshed:'وصلت نسخة أحدث من الجهاز الرئيسي', vwConfirm:'سيصبح هذا الجهاز للقراءة فقط: لا إضافة ولا تعديل. البيانات تأتي من ملف حفظ الجهاز الرئيسي أو من الخادم. متابعة؟', vwNeedLogin:'الملف محمي: سجّل الدخول بمستخدم من المنشأة نفسها', vwOtherKey:'الملف محمي بمفتاح منشأة أخرى', vwFileNote:'اختر ملف الحفظ الذي يكتب فيه الجهاز الرئيسي (مجلد مشترك أو Drive). يُعاد فحصه كل دقيقة.', vwServerNote:'البيانات تصل من الخادم تلقائياً.', 
   saveSettings:'حفظ', dataMgmt:'إدارة البيانات وملف الحفظ',
   dataMgmtHint:'احفظ أعمالك كملف JSON في التنزيلات وافتحه لاحقاً لاسترجاع كل شيء. أو اربط ملف حفظ تلقائي (Chrome/Edge) ليُحدَّث مع كل تعديل.',
   linkFile:'ربط ملف حفظ تلقائي', linked:'مرتبط بملف تلقائي — كل تعديل يُحفظ مباشرة',
@@ -5346,13 +5354,20 @@ ctCopies:'This contract is made in two copies, one for each party.', ctSignS:'Se
   dkAddHint:'To add another computer: install the app on it, choose “Join a main computer”, then enter the code shown here. That computer gets its data and updates from this one.',
   dkAddDevice:'Add a computer', dkPinFor:'Join code (role: {r})', dkPinLeft:'Expires in {m}', dkPaired:'“{n}” joined', dkPairFail:'Could not create a join code',
   dkDevices:'Connected computers', dkNoDevices:'No computers yet.', dkApk:'Android app', dkApkHint:'Scan the code with the phone camera while on the shop network, then install the app. Installed phones show “Update available” when a newer version is here.', dkApkVer:'Version', dkRevoke:'Revoke', dkRevokeQ:'Revoke “{n}”? It will no longer be able to sync.', dkRevoked:'Computer revoked',
+  rlJoinTitle:'Work remotely over the internet', rlJoinHint:'Ask the business owner for an invite code from the main computer (Settings → Desktop → Remote work) and paste it here. The code works once, for 15 minutes.', rlCode:'Invite code', rlName:'Name of this device', rlNamePh:'e.g. Home laptop', rlDefName:'Remote device', rlJoin:'Join', rlJoined:'Linked to the main computer over the internet',
+  rlBadCode:'The invite code is not valid. Copy all of it; it starts with ASAS-R1-', rlBadInvite:'The invite code has expired or was already used. Ask for a new one from the main computer', rlNoCrypto:'This browser does not support the required encryption. Use the desktop app or a modern browser', rlNameUsed:'A device with this name already exists. Choose another name', rlNoServer:'The main computer\'s server is stopped. Restart the app there', rlPairFail:'Could not link to the main computer',
+  rlHostOff:'The main computer is offline right now. Your changes are kept here and sent when it is back.', rlSince:'(since {t})', rlHostOn:'Main computer is online', rlErrDev:'The main computer no longer knows this device (it was removed). Ask for a new invite code', rlErrRevoked:'The license is suspended or no longer allows remote work. Contact the vendor', rlErrRate:'Too many requests in a short time. Wait a minute and try again', rlTooLarge:'The data is larger than the internet limit',
+  rlVia:'Over the internet', rlThisName:'This device', rlE2E:'Data is encrypted from this device to the main computer; the relay cannot read it.', rlLeave:'Disconnect this device', rlLeaveConfirm:'Disconnect this device from the main computer? Its data stays here and it works on its own afterwards.',
+  rlHostTitle:'Remote work', rlHostHint:'Let a device at home or in another branch work on this computer\'s data over the internet. Data is end-to-end encrypted, and this computer must stay on and online.', rlOffState:'Off', rlConnected:'Connected to the relay', rlConnecting:'Trying to connect…', rlEnable:'Turn on remote work', rlDisable:'Turn off remote work', rlDisableConfirm:'Turn off remote work? Remote devices will not connect until you turn it back on.', rlEnableFail:'The operation failed', rlEnabled:'Remote work is on', rlDisabled:'Remote work is off',
+  rlInvite:'Invite code for a remote device', rlInvFor:'Invite code with role {r}', rlInvHint:'Send the code only to someone you trust. It goes in Settings → Devices & sync on the remote device.', rlTooMany:'Too many open invites. Cancel one or wait for it to expire', rlDevices:'Remote devices', rlNoDevices:'No remote devices yet', rlSeen:'last seen', rlForgetConfirm:'Remove this remote device? It can only reconnect with a new invite code.', rlForgot:'Remote device removed', featRemoteOff:'Remote work is not included in your license', copied:'Copied',
   dkMain:'Main computer', dkClientHint:'This computer gets its data and updates from the main computer. If its address changes, the app finds it automatically.', dkFind:'Find the main computer', dkSearching:'Searching the network…',
   dkDataDir:'App data folder', dkHostLinked:'This computer is now the company’s main computer',
   updHowDesk:'Before installing, a backup of your data is saved to the backups folder, then the update’s signature and fingerprint are verified and the app restarts. Your data is untouched and you can go back to the previous version.',
   abTitle:'About', abTag:'Arabic accounting system', abVersion:'Version', abEdition:'Edition', abDesktop:'Desktop', abBrowser:'Browser', abRole:'Computer role',
   abCompany:'Licensed company', abLicense:'License', abLicNone:'Not activated (preview mode)', abLicForever:'Activated, no expiry', abLicUntil:'Activated until {d}', abRef:'License reference',
   abIntegrity:'Integrity', abIntOk:'Genuine and signed', abIntBad:'Modified — do not rely on it', abIntDev:'Development build', abNote:'When asking for support, send the license reference and version number.',
-  syCardTitle:'Devices & sync', syCardHint:'Choose this device’s role: one device writes and the others only read, or several devices sync through the business’s local server (tools/server.js).', dvSolo:'Single device', dvSoloHint:'The usual mode: data on this device and its save file.', dvViewer:'Read-only', dvViewerHint:'Shows the main device’s data from its save file or the server, and writes nothing.', dvSync:'Sync', dvSyncHint:'Several devices write together through the business server. Works offline and sends changes when back.', dvModeSaved:'Device mode saved', dvId:'Device ID', syServer:'Server address', syToken:'Access token', syConnect:'Connect', syConnected:'Connected and synced', syNow:'Sync now', syOk:'Synced', syOff:'Offline', syBusy:'Syncing…', syPending:'Pending', sySeq:'Last seq', syLast:'Last sync', syPendingN:'{n} pending', syRejN:'{n} rejected', syRejTitle:'Changes rejected by the server', syRejHint:'Someone changed the same record on another device before your change arrived. You now see the server copy. For each record:', syRejKeepMine:'Reapply my change', syRejDrop:'Discard my change', syWhy_stale:'changed on another device', syWhy_dupId:'number in use', syWhy_dupDocNo:'document number in use', syWhy_rejected:'rejected', syWhy_bad:'invalid data', syWhy_role:'this device’s server token does not allow it', syWhy_stock:'quantity not available in the warehouse (another device sold it first)', syRole:'Device permission on the server', syRole_admin:'Admin', syRole_manager:'Finance manager', syRole_accountant:'Accountant', syRole_dataentry:'Data entry', syRole_viewer:'Viewer', syEnt_accounts:'Account', syEnt_entries:'Entry', syEnt_items:'Item', syEnt_warehouses:'Warehouse', syEnt_stockMoves:'Stock move', syEnt_invoices:'Invoice', syEnt_projects:'Project', syEnt_certificates:'Certificate', syEnt_subcontracts:'Subcontract', syEnt_projectCosts:'Project cost', syEnt_costCenters:'Cost center', syEnt_cheques:'Cheque', syEnt_vouchers:'Voucher', syEnt_advances:'Advance', syEnt_auditLog:'Audit log', syEnt_trash:'Trash', syEnt_settings:'Settings', syNeedServer:'Enter the server address (http://…) and the access token', syErrToken:'Wrong access token', syErrLan:'The server only accepts devices on the business’s own local network (the license is for one site). Connect from the shop’s network.', licMoved:'This computer is not the one the license was activated on (the program or its data was copied from another computer). A license does not move by copying: request a key for this computer using the ID shown here.', syErrTimeout:'Server connection timed out', syErrOtherServer:'This is a different server from the one this device joined. Reconnect from Settings.', syErrEmpty:'The server is empty: connect the main device in Sync mode first', syJoinReplace:'The server holds the business data. This device’s data will be replaced with it (a backup is saved first). Continue?', syCancelled:'Connection cancelled', syLeavePending:'This device has {n} changes that have not reached the server. They will stay local only. Continue?', syNoImport:'This device is in sync mode: data comes from the server. Disconnect sync first to open a file.', vwRefresh:'Refresh from file', vwRefreshed:'Data refreshed', vwAutoRefreshed:'A newer copy arrived from the main device', vwConfirm:'This device will become read-only: no adding or editing. Data comes from the main device’s save file or the server. Continue?', vwNeedLogin:'The file is protected: sign in with a user of the same business', vwOtherKey:'The file is protected with another business’s key', vwFileNote:'Choose the save file the main device writes to (shared folder or Drive). It is re-checked every minute.', vwServerNote:'Data arrives from the server automatically.', 
+  lkNet:'over the internet', lkLan:'on the local network', lkOffline:'offline, changes are kept and sent later', lkLanReady:'A local-network fallback is ready if the internet drops', lkLanNone:'No local fallback yet: it is added automatically when pairing with an updated main device',
+  lkAdvLan:'Advanced: connect to a local network address',syCardTitle:'Devices & sync', syCardHint:'Choose this device’s role: one device writes and the others only read, or several devices sync through the business’s local server (tools/server.js).', dvSolo:'Single device', dvSoloHint:'The usual mode: data on this device and its save file.', dvViewer:'Read-only', dvViewerHint:'Shows the main device’s data from its save file or the server, and writes nothing.', dvSync:'Sync', dvSyncHint:'Several devices write together through the business server. Works offline and sends changes when back.', dvModeSaved:'Device mode saved', dvId:'Device ID', syServer:'Server address', syToken:'Access token', syConnect:'Connect', syConnected:'Connected and synced', syNow:'Sync now', syOk:'Synced', syOff:'Offline', syBusy:'Syncing…', syPending:'Pending', sySeq:'Last seq', syLast:'Last sync', syPendingN:'{n} pending', syRejN:'{n} rejected', syRejTitle:'Changes rejected by the server', syRejHint:'Someone changed the same record on another device before your change arrived. You now see the server copy. For each record:', syRejKeepMine:'Reapply my change', syRejDrop:'Discard my change', syWhy_stale:'changed on another device', syWhy_dupId:'number in use', syWhy_dupDocNo:'document number in use', syWhy_rejected:'rejected', syWhy_bad:'invalid data', syWhy_role:'this device’s server token does not allow it', syWhy_stock:'quantity not available in the warehouse (another device sold it first)', syRole:'Device permission on the server', syRole_admin:'Admin', syRole_manager:'Finance manager', syRole_accountant:'Accountant', syRole_dataentry:'Data entry', syRole_viewer:'Viewer', syEnt_accounts:'Account', syEnt_entries:'Entry', syEnt_items:'Item', syEnt_warehouses:'Warehouse', syEnt_stockMoves:'Stock move', syEnt_invoices:'Invoice', syEnt_projects:'Project', syEnt_certificates:'Certificate', syEnt_subcontracts:'Subcontract', syEnt_projectCosts:'Project cost', syEnt_costCenters:'Cost center', syEnt_cheques:'Cheque', syEnt_vouchers:'Voucher', syEnt_advances:'Advance', syEnt_auditLog:'Audit log', syEnt_trash:'Trash', syEnt_settings:'Settings', syNeedServer:'Enter the server address (http://…) and the access token', syErrToken:'Wrong access token', syErrLan:'The server only accepts devices on the business’s own local network (the license is for one site). Connect from the shop’s network.', licMoved:'This computer is not the one the license was activated on (the program or its data was copied from another computer). A license does not move by copying: request a key for this computer using the ID shown here.', syErrTimeout:'Server connection timed out', syErrOtherServer:'This is a different server from the one this device joined. Reconnect from Settings.', syErrEmpty:'The server is empty: connect the main device in Sync mode first', syJoinReplace:'The server holds the business data. This device’s data will be replaced with it (a backup is saved first). Continue?', syCancelled:'Connection cancelled', syLeavePending:'This device has {n} changes that have not reached the server. They will stay local only. Continue?', syNoImport:'This device is in sync mode: data comes from the server. Disconnect sync first to open a file.', vwRefresh:'Refresh from file', vwRefreshed:'Data refreshed', vwAutoRefreshed:'A newer copy arrived from the main device', vwConfirm:'This device will become read-only: no adding or editing. Data comes from the main device’s save file or the server. Continue?', vwNeedLogin:'The file is protected: sign in with a user of the same business', vwOtherKey:'The file is protected with another business’s key', vwFileNote:'Choose the save file the main device writes to (shared folder or Drive). It is re-checked every minute.', vwServerNote:'Data arrives from the server automatically.', 
   saveSettings:'Save', dataMgmt:'Data & save-file management',
   dataMgmtHint:'Save your work as JSON in Downloads and open later to restore everything. Or link an auto-save file (Chrome/Edge) updated on every change.',
   linkFile:'Link auto-save file', linked:'Linked to an auto-save file — every change is written instantly',
@@ -5950,7 +5965,55 @@ function sysBanner(html){ let b=document.getElementById('sysBanner'); if(!html){
   b.innerHTML=html; }
 function storageFullError(){ const now=Date.now(); if(now-_storeErrAt<30000) return; _storeErrAt=now;
   sysBanner('<span style="flex:1">'+t('storageFull')+'</span><button class="btn btn-gold btn-sm" onclick="saveToFile()">'+t('saveFileNow')+'</button><button class="btn btn-ghost btn-sm" style="color:#fff" onclick="sysBanner(\'\')">'+ico('x')+'</button>'); }
+/* ===== ASAS DATA — قاعدة بيانات على الجهاز (IndexedDB asas-data) =====
+   نسخة كاملة من البيانات (الصريحة أو الخزنة المشفّرة كما هي) في IndexedDB، بلا حد 5MB.
+   localStorage يبقى نسخة رجوع (تقرؤها الإصدارات الأقدم) ولا يُحذف؛ عند الإقلاع تُختار الأحدث بعلامة asas_store_v1.
+   إن امتلأ localStorage ونجحت قاعدة البيانات فالحفظ ناجح ولا يظهر خطأ المساحة. */
+const DATA_DB='asas-data', DATA_MARK='asas_store_v1';
+const IDBD={db:null, cache:{}, chain:Promise.resolve(), ok:false, fails:0};
+function dataKeys(){ return [STORE_KEY,SEC_KEY,BK_KEY]; }
+function dataKeyOn(k){ return k===STORE_KEY || k===SEC_KEY; }
+function strSig(s){ s=String(s); let h=0x811c9dc5; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,0x01000193); } return s.length+':'+(h>>>0).toString(36); }
+function dataMarkGet(){ try{ const o=JSON.parse(localStorage.getItem(DATA_MARK)||'null'); return o&&typeof o==='object'?o:{}; }catch(e){ return {}; } }
+function dataMarkSet(k,v){ try{ const m=dataMarkGet(); if(v==null) delete m[k]; else m[k]=v; localStorage.setItem(DATA_MARK, JSON.stringify(m)); return true; }catch(e){ return false; } }
+function idbdOpen(){ return new Promise(res=>{ try{ if(!window.indexedDB) return res(null); const rq=indexedDB.open(DATA_DB,1);
+  rq.onupgradeneeded=()=>{ try{ rq.result.createObjectStore('kv'); }catch(e){} };
+  rq.onsuccess=()=>{ const db=rq.result; try{ db.onversionchange=()=>{ try{ db.close(); }catch(e){} IDBD.db=null; IDBD.ok=false; }; }catch(e){} res(db); };
+  rq.onerror=()=>res(null); rq.onblocked=()=>res(null); }catch(e){ res(null); } }); }
+function idbdTx(mode,fn){ return new Promise((res,rej)=>{ try{ const tx=IDBD.db.transaction('kv',mode); const st=tx.objectStore('kv'); const out=fn(st); tx.oncomplete=()=>res(out&&typeof out==='object'&&'result' in out?out.result:true); tx.onerror=()=>rej(tx.error); tx.onabort=()=>rej(tx.error||new Error('abort')); }catch(e){ rej(e); } }); }
+// يُستدعى مرة قبل الإقلاع: يقرأ النسختين، ويرحّل نسخة localStorage إلى قاعدة البيانات أول مرة
+async function idbdPreload(){
+  const db=await Promise.race([idbdOpen(), new Promise(r=>setTimeout(()=>r(null),2500))]);
+  if(!db) return false; IDBD.db=db; IDBD.ok=true;
+  for(const k of dataKeys()){ try{ const rec=await idbdTx('readonly',st=>st.get(k)); if(rec&&typeof rec.raw==='string') IDBD.cache[k]=rec; }catch(e){} }
+  const m=dataMarkGet();
+  for(const k of dataKeys()){ let ls=null; try{ ls=localStorage.getItem(k); }catch(e){}
+    if(ls!=null && !IDBD.cache[k]){ const at=(m[k]&&m[k].at)||''; const sig=strSig(ls); IDBD.cache[k]={raw:ls,at,sig}; idbdPut(k, ls, at, sig); if(!m[k]) dataMarkSet(k,{at,sig}); } }
+  return true; }
+function idbdPut(k,raw,at,sig){ if(!IDBD.ok) return Promise.resolve(false);
+  const rec={raw, at:at==null?(_localSavedAt||new Date().toISOString()):at, sig:sig||strSig(raw)}; IDBD.cache[k]=rec;
+  const p=IDBD.chain.then(()=>idbdTx('readwrite',st=>st.put(rec,k))).then(()=>{ IDBD.fails=0; return true; }, e=>{ IDBD.fails++; console.warn('asas-data',e); return false; });
+  IDBD.chain=p; return p; }
+function idbdDel(k){ delete IDBD.cache[k]; if(!IDBD.ok) return Promise.resolve(false);
+  const p=IDBD.chain.then(()=>idbdTx('readwrite',st=>st.delete(k))).then(()=>true,()=>false); IDBD.chain=p; return p; }
+// القراءة: الأحدث بين localStorage وقاعدة البيانات. localStorage عدّله إصدار أقدم (التوقيع لا يطابق العلامة) = هو الأحدث
+function dataRaw(k){ let ls=null; try{ ls=localStorage.getItem(k); }catch(e){}
+  const rec=IDBD.cache[k]; if(!rec) return ls; if(ls==null) return rec.raw;
+  const m=dataMarkGet()[k]; if(!m) return ls; const lsSig=strSig(ls);
+  if(lsSig===rec.sig) return ls;
+  if(m.sig!==lsSig) return ls;
+  return String(rec.at||'')>=String(m.at||'')?rec.raw:ls; }
+function dataWhere(k){ const r=dataRaw(k); if(r==null) return ''; let ls=null; try{ ls=localStorage.getItem(k); }catch(e){} return r===ls?(IDBD.cache[k]&&IDBD.cache[k].raw===ls?'both':'ls'):'idb'; }
+function dataDel(k){ try{ localStorage.removeItem(k); }catch(e){} dataMarkSet(k,null); return idbdDel(k); }
+function dataFlush(){ return IDBD.chain.then(()=>true,()=>true); }
 function safeSet(key,val){
+  if(dataKeyOn(key) && IDBD.ok){ const at=_localSavedAt||new Date().toISOString(), sig=strSig(val);
+    idbdPut(key,val,at,sig).then(ok=>{ if(!ok && IDBD.fails>=1 && localStorage.getItem(key)!==val) storageFullError(); });
+    let lsOk=false; try{ localStorage.setItem(key,val); lsOk=true; }catch(e){}
+    // localStorage ممتلئ: النسخ الداخلية محفوظة في قاعدة البيانات، فتُحذف نسختها من localStorage لتبقى نسخة الرجوع للبيانات حديثة
+    if(!lsOk && IDBD.cache[BK_KEY] && localStorage.getItem(BK_KEY)!=null){ try{ localStorage.removeItem(BK_KEY); dataMarkSet(BK_KEY,null); localStorage.setItem(key,val); lsOk=true; }catch(e){} }
+    if(lsOk) dataMarkSet(key,{at,sig}); /* وإلا قاعدة البيانات تحمل الأحدث، ونسخة الرجوع تبقى كما هي */
+    return true; }
   try{ localStorage.setItem(key,val); return true; }catch(e){}
   // لا تُحذف النسخ الداخلية إلا إذا كان حذفها يتيح الحفظ فعلاً؛ وتبقى أحدث نسخة دائماً
   if(key!==BK_KEY){ const orig=localStorage.getItem(BK_KEY); const list=getBackups(); let saved=false;
@@ -5979,12 +6042,12 @@ function safeApply(s){
 function dataLoadFailed(key){
   DATA_LOAD_FAILED=true;
   // نسخة جانبية من البيانات التالفة: لا تُكرَّر عند كل إعادة تحميل، وتبقى آخر 3 نسخ مختلفة فقط
-  try{ const raw=localStorage.getItem(key); if(raw){ const ks=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.indexOf(key+'_bad_')===0) ks.push(k); }
+  try{ const raw=dataKeyOn(key)?dataRaw(key):localStorage.getItem(key); if(raw){ const ks=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.indexOf(key+'_bad_')===0) ks.push(k); }
     if(!ks.some(k=>localStorage.getItem(k)===raw)){ ks.sort(); while(ks.length>=3) localStorage.removeItem(ks.shift()); localStorage.setItem(key+'_bad_'+Date.now(), raw); } } }catch(e){}
   sysBanner('<span style="flex:1">'+t('dataLoadFailed')+'</span><button class="btn btn-gold btn-sm" onclick="openFromFilePicker()">'+t('dlfOpenFile')+'</button><button class="btn btn-ghost btn-sm" style="color:#fff;border-color:#fff" onclick="openBackups()">'+t('dlfBackups')+'</button><button class="btn btn-ghost btn-sm" style="color:#fff" onclick="startFreshAfterFail()">'+t('dlfFresh')+'</button>');
 }
 async function startFreshAfterFail(){ if(!await uiConfirm(t('dlfFreshConfirm'))) return;
-  if(typeof secMetaBroken==='function' && secMetaBroken()){ secKeepBroken(); try{ localStorage.removeItem(SEC_KEY); localStorage.removeItem(SEC_META); }catch(e){} } // الخزنة التالفة محفوظة جانباً (_bad_)
+  if(typeof secMetaBroken==='function' && secMetaBroken()){ secKeepBroken(); try{ dataDel(SEC_KEY); localStorage.removeItem(SEC_META); }catch(e){} } // الخزنة التالفة محفوظة جانباً (_bad_)
   DATA_LOAD_FAILED=false; sysBanner(''); seedAll(); persist(); applySettingsToUI(); fillAllSelects(); renderAll(); openWizard(true); }
 function persist(){ if(!storeWritable()){ persistBlockedNote(); return; } try{ syncTrack(); }catch(e){ console.warn('syncTrack',e); } _chgSeq++; _localSavedAt=new Date().toISOString(); safeSet(STORE_KEY, JSON.stringify(snapshot())); setDirty(true); autoWrite(); }
 // كتابة اللقطة محلياً مع احترام التشفير: لا تُكتب نصّاً صريحاً إذا كان الأمان مفعّلاً
@@ -5994,8 +6057,18 @@ function writeLocalSnapshot(){ if(DATA_LOAD_FAILED||READONLY_TAB||DATA_TOO_NEW) 
    النسخ الاحتياطية المحلية — مع تشفير عند تفعيل الأمان
 ============================================================ */
 const BK_KEY='acc_backups_v1';
-function getBackups(){ try{ return JSON.parse(localStorage.getItem(BK_KEY)||'[]'); }catch(e){ return []; } }
-function saveBackups(list){ list=list.slice(); for(;;){ try{ if(list.length) localStorage.setItem(BK_KEY, JSON.stringify(list)); else localStorage.removeItem(BK_KEY); return true; }catch(e){ if(!list.length) return false; list.pop(); } } }
+// النسخ الداخلية: القائمة الكاملة في قاعدة البيانات (حتى BK_MAX_N نسخة وBK_MAX_SZ)، وفي localStorage أحدثها ضمن الحدود القديمة للإصدارات الأقدم
+const BK_LS_N=6, BK_LS_SZ=1500000;
+function bkLimits(){ return IDBD.ok?{n:20,sz:30000000}:{n:BK_LS_N,sz:BK_LS_SZ}; }
+function getBackups(){ try{ const l=JSON.parse(dataRaw(BK_KEY)||'[]'); return Array.isArray(l)?l:[]; }catch(e){ return []; } }
+function saveBackups(list){ list=list.slice();
+  if(IDBD.ok){ const at=new Date().toISOString(); if(list.length) idbdPut(BK_KEY, JSON.stringify(list), at); else idbdDel(BK_KEY);
+    let ll=list.slice(0,BK_LS_N); while(ll.length && ll.reduce((a,b)=>a+(b.size||0),0)>BK_LS_SZ) ll.pop();
+    for(;;){ try{ if(ll.length){ const v=JSON.stringify(ll); localStorage.setItem(BK_KEY,v); dataMarkSet(BK_KEY,{at,sig:strSig(v)}); }
+        else { localStorage.removeItem(BK_KEY); dataMarkSet(BK_KEY,null); } break; }
+      catch(e){ ll.pop(); } } // لا يبقى في localStorage إلا ما كُتب الآن (فلا تبقى نسخ صريحة قديمة بعد تفعيل الأمان)
+    return true; }
+  for(;;){ try{ if(list.length) localStorage.setItem(BK_KEY, JSON.stringify(list)); else localStorage.removeItem(BK_KEY); return true; }catch(e){ if(!list.length) return false; list.pop(); } } }
 async function createBackup(label, silent){
   if(!silent && !requireExport())return false;
   if(!storeWritable()){ if(!silent){ _pbNoteAt=0; persistBlockedNote(); } return false; }
@@ -6006,8 +6079,8 @@ async function createBackup(label, silent){
   const list=getBackups(); list.unshift(rec);
   // الإخلاء: النسخ التلقائية الأقدم أولاً، فتبقى نسخ «قبل عملية خطرة» واليدوية أطول مدة؛ والجديدة لا تُخلى
   const auto=t('autoBackup'), evict=()=>{ let i=-1; for(let j=list.length-1;j>0;j--){ if(list[j].auto||list[j].label===auto){ i=j; break; } } if(i<0) i=list.length-1; list.splice(i,1); };
-  while(list.length>6) evict();
-  while(list.length>1 && list.reduce((a,b)=>a+(b.size||0),0)>1500000) evict(); // سقف الحجم: النسخ الداخلية لا تملأ مساحة المتصفح
+  const lim=bkLimits(); while(list.length>lim.n) evict();
+  while(list.length>1 && list.reduce((a,b)=>a+(b.size||0),0)>lim.sz) evict(); // سقف الحجم: النسخ الداخلية لا تملأ مساحة المتصفح
   saveBackups(list);
   const ok=(getBackups()[0]||{}).ts===rec.ts;
   if(!silent){ if(ok) toast(t('tBackupCreated')); else { toastErr(t('bkFailed')); storageFullError(); } }
@@ -6238,6 +6311,7 @@ async function deskHostLink(){
   _deskLinking=true;
   try{
     const h=await DESK.hostInfo(); if(!h || !h.running || !h.token) return;
+    if(dev().relay) return; // جهاز يعمل عبر الإنترنت: لا يُربط بخادم محلي
     const url='http://127.0.0.1:'+h.port, d=dev(), local=/^http:\/\/127\.0\.0\.1:\d+\/?$/.test(d.server||'');
     if(d.mode==='sync' && d.server===url && d.token===h.token){ if(!info.linked) DESK.markLinked(); return; }
     if(d.mode==='sync' && local && d.token===h.token){ d.server=url; devSave(); syncConnectEvents(); syncSoon(200); return; } // تغيّر المنفذ فقط
@@ -6256,14 +6330,21 @@ function deskImportText(p){ try{ const f=new File([p.text], p.name||'backup.json
 async function deskAfterLogin(needWizard){
   const info=await deskInfo(true);
   if(!info){ if(needWizard) firstRunStart(); return; }
+  // ASAS LINK: رمز دعوة أُدخل في معالج التثبيت (سطح المكتب) أو شاشة البداية (أندرويد) ← الانضمام عبر الإنترنت مباشرة (يُقرأ مرة واحدة)
+  let inv=null; try{ inv=JSON.parse(sessionStorage.getItem('asas_invite')||'null'); sessionStorage.removeItem('asas_invite'); }catch(e){}
+  if(inv && inv.code){ let ok=false; try{ ok=await syncRelayJoin({code:String(inv.code),name:String(inv.name||'')}); }catch(e){}
+    if(!ok){ go('settings'); setTimeout(()=>{ const f=$('syRelayCode'); if(f){ f.value=String(inv.code); f.focus(); } },300); }
+    else if(needWizard && !syncOn()) firstRunStart();
+    return; }
   if(info.role==='client'){
-    try{ const s=await DESK.resolveServer(); const d=dev(); if(s && d.mode==='sync' && s!==d.server){ d.server=s; devSave(); syncConnectEvents(); syncSoon(200); } }catch(e){}
+    try{ const s=await DESK.resolveServer(); const d=dev(); if(s && !d.relay && d.mode==='sync' && s!==d.server){ d.server=s; devSave(); syncConnectEvents(); syncSoon(200); } }catch(e){}
     if(needWizard && !syncOn()) firstRunStart(); // بلا خادم: يعمل كجهاز عادي
     return; }
   let p=null; try{ p=await DESK.takePendingImport(); }catch(e){}
   if(p && p.text){ deskImportText(p); return; }
   if(needWizard){ firstRunStart(); return; }
   deskHostLink();
+  setTimeout(()=>{ try{ if(can('settings')) deskRemoteHTML(true); }catch(e){} }, 4000); // الطريق عبر الإنترنت مفعَّل افتراضياً
   setTimeout(()=>{ if(_chgSeq!==_deskSeq) deskBackup('daily'); }, 8000); }
 
 // نسخة يومية كل 10 دقائق إن تغيّر شيء، وعند الإغلاق
@@ -6314,16 +6395,17 @@ async function deskRenderCard(){
       else h+=`<div class="actions dk-add"><select id="dkRole">${DK_ROLES.map(r=>`<option value="${r}">${esc(t('syRole_'+r))}</option>`).join('')}</select><button class="btn btn-primary btn-sm" onclick="deskPairStart()">${ico('plus')} ${t('dkAddDevice')}</button></div>`;
     }
     h+=`<div class="dk-devs"><b>${t('dkDevices')} (${fmt(devs.length)})</b>${devs.length?devs.map(d=>`<div class="dk-dev"><span>${ico('link')} <bdi>${esc(d.name||'')}</bdi> <small>${esc(t('syRole_'+d.role)||d.role)}${d.created?' · '+when(d.created):''}</small></span>${adm?`<button class="btn btn-ghost btn-sm" data-dev="${esc(d.name||'')}" onclick="deskRevoke(this.dataset.dev)">${ico('trash')} ${t('dkRevoke')}</button>`:''}</div>`).join(''):'<p class="sy-note">'+t('dkNoDevices')+'</p>'}</div></div>`;
+    h+=await deskRemoteHTML(adm, when);
     h+=await deskApkHTML();
   } else if(role==='client'){
-    h+=`<div class="dk-sec"><b>${ico('link')} ${t('dkMain')}</b><div class="dk-kv"><span>${t('syServer')}</span><code dir="ltr">${esc(dev().server||info.server||'—')}</code></div>
+    h+=`<div class="dk-sec"><b>${ico('link')} ${t('dkMain')}</b><div class="dk-kv"><span>${t('syServer')}</span><code dir="ltr">${esc(dev().relay?(t('rlVia')+' · '+dev().relay.room):(dev().server||info.server||'—'))}</code></div>
       <p class="sy-note">${t('dkClientHint')}</p><div class="actions"><button class="btn btn-ghost btn-sm" onclick="deskFindServer()">${ico('search')} ${t('dkFind')}</button></div></div>`;
   }
   h+=`<div class="actions"><button class="btn btn-ghost btn-sm" onclick="DESK.openDataDir()">${ico('folder')} ${t('dkDataDir')}</button><button class="btn btn-ghost btn-sm" onclick="openAbout()">${ico('help')} ${t('abTitle')}</button></div>`;
   el.innerHTML=h; deskPinTick(); }
 async function deskChooseExtra(){ if(!requireSettings()) return; const r=await DESK.chooseExtra(); if(r&&r.ok){ toast(t('dkExtraSet')); await deskBackup('daily'); } deskRenderCard(); }
 async function deskClearExtra(){ if(!requireSettings()) return; await DESK.clearExtra(); deskRenderCard(); }
-async function deskFindServer(){ toast(t('dkSearching')); const s=await DESK.resolveServer(); const d=dev(); if(s && d.mode==='sync' && s!==d.server){ d.server=s; devSave(); syncConnectEvents(); } await syncNow(); if(SYNC.status==='off') toastErr(SYNC.err||t('syOff')); else toast(t('syConnected')); deskRenderCard(); }
+async function deskFindServer(){ toast(t('dkSearching')); const s=await DESK.resolveServer(); const d=dev(); if(s && !d.relay && d.mode==='sync' && s!==d.server){ d.server=s; devSave(); syncConnectEvents(); } await syncNow(); if(SYNC.status==='off') toastErr(SYNC.err||t('syOff')); else toast(t('syConnected')); deskRenderCard(); }
 let _deskPinIv=null, _deskDevN=0;
 async function deskPairStart(){ if(!requireSettings()) return; const role=($('dkRole')||{}).value||'accountant';
   { const L=getDeviceLicense(); if(LICENSE_REQUIRED!==false){ // الخادم يرفض اقتران جهاز بلا ترخيص منشأة ساري
@@ -6335,6 +6417,52 @@ async function deskPairStart(){ if(!requireSettings()) return; const role=($('dk
   _deskPin={pin:r.pin, exp:r.exp, role}; deskRenderCard(); }
 async function deskPairCancel(){ _deskPin=null; clearInterval(_deskPinIv); _deskPinIv=null; try{ await DESK.pairCancel(); }catch(e){} deskRenderCard(); }
 // عدّ تنازلي للرمز، ومراقبة انضمام الجهاز الجديد
+/* ---------- ASAS RELAY: أدوات الجهاز الرئيسي ---------- */
+let _rlInv=null, _rlIv=null, _rlHooked=false;
+async function deskRemoteHTML(adm, when){ if(!DESK||!DESK.remoteStatus) return '';
+  if(typeof hasFeature==='function' && !hasFeature('remote')) return '';
+  let st=null; try{ st=await DESK.remoteStatus(); }catch(e){} if(!st||!st.relay) return '';
+  if(!_rlHooked && DESK.onRemoteStatus){ _rlHooked=true; DESK.onRemoteStatus(()=>{ clearTimeout(_rlIv); _rlIv=setTimeout(()=>{ if($('dkRemote')) deskRenderCard(); }, 400); }); }
+  const L=getDeviceLicense();
+  // الافتراضي: الإنترنت. أول مرة على جهاز رئيسي مرخَّص يُفعَّل الطريق عبر الإنترنت تلقائياً (يمكن إيقافه، ولا يُعاد بعد الإيقاف)
+  if(adm && st.host && !st.on && st.never && L.activated && L.key && !deskRemoteHTML.auto){ deskRemoteHTML.auto=1;
+    try{ const r=await DESK.remoteEnable({on:true,key:L.key,id:L.id}); if(r&&r.ok){ logAudit('settings','remote on (default)'); st=Object.assign(st,{on:true,room:r.room||st.room}); } }catch(e){} }
+  let h=`<div class="dk-sec" id="dkRemote"><b>${ico('globe')} ${t('rlHostTitle')}</b><p class="sy-note">${t('rlHostHint')}</p>`;
+  const stTxt=!st.on?`<b class="dk-bad">${t('rlOffState')}</b>`:st.connected?`<b class="dk-ok">${t('rlConnected')}</b>`:`<b class="dk-bad">${esc(t('rlConnecting')+(st.err?' ('+String(st.err).replace(/[^\w\-]/g,'').slice(0,20)+')':''))}</b>`;
+  h+=`<div class="dk-kv"><span>${t('dkSrvState')}</span>${stTxt}${st.room?' · <code dir="ltr">'+esc(st.room)+'</code>':''}</div>`;
+  if(adm){
+    if(!st.on) h+= L.activated&&L.key ? `<div class="actions"><button class="btn btn-primary btn-sm" onclick="deskRemoteToggle(true)">${ico('globe')} ${t('rlEnable')}</button></div>` : `<p class="sy-note">${t('licHostNeeded')}</p>`;
+    else {
+      if(_rlInv && _rlInv.exp>Date.now()) h+=`<div class="dk-pin dk-rinv"><span>${t('rlInvFor').replace('{r}', esc(t('syRole_'+_rlInv.role)))}</span><b dir="ltr" class="dk-pin-code" style="font-size:15px;word-break:break-all">${esc(_rlInv.code)}</b>
+        <div class="dk-qr">${(()=>{ try{ return qrSvg(_rlInv.code,4); }catch(e){ return ''; } })()}</div><small id="dkRlLeft"></small>
+        <div class="actions"><button class="btn btn-ghost btn-sm" onclick="deskRemoteCopy()">${ico('copy')} ${t('copy')}</button><button class="btn btn-ghost btn-sm" onclick="deskRemoteCancel()">${ico('x')} ${t('cancel')}</button></div><p class="sy-note">${t('rlInvHint')}</p></div>`;
+      else h+=`<div class="actions dk-add"><select id="dkRlRole">${DK_ROLES.map(r=>`<option value="${r}">${esc(t('syRole_'+r))}</option>`).join('')}</select><button class="btn btn-primary btn-sm" onclick="deskRemoteInvite()">${ico('plus')} ${t('rlInvite')}</button></div>`;
+    }
+  }
+  const devs=st.devs||[];
+  h+=`<div class="dk-devs"><b>${t('rlDevices')} (${fmt(devs.length)})</b>${devs.length?devs.map(d=>`<div class="dk-dev"><span>${ico('globe')} <bdi>${esc(d.name||'')}</bdi> <small>${esc(t('syRole_'+d.role)||d.role||'')}${d.seen?' · '+t('rlSeen')+' '+when(d.seen):''}</small></span>${adm?`<button class="btn btn-ghost btn-sm" data-rid="${esc(d.id||'')}" onclick="deskRemoteForget(this.dataset.rid)">${ico('trash')} ${t('dkRevoke')}</button>`:''}</div>`).join(''):'<p class="sy-note">'+t('rlNoDevices')+'</p>'}</div>`;
+  if(adm && st.on) h+=`<div class="actions"><button class="btn btn-ghost btn-sm" onclick="deskRemoteToggle(false)">${ico('x')} ${t('rlDisable')}</button></div>`;
+  h+=`</div>`; setTimeout(deskRemoteTick, 0); return h; }
+function deskRemoteTick(){ clearInterval(deskRemoteTick.iv); if(!_rlInv) return;
+  const upd=()=>{ const el=$('dkRlLeft'), left=Math.max(0,_rlInv?_rlInv.exp-Date.now():0);
+    if(!_rlInv||!left){ clearInterval(deskRemoteTick.iv); if(_rlInv){ _rlInv=null; deskRenderCard(); } return; }
+    if(!el){ clearInterval(deskRemoteTick.iv); return; }
+    el.textContent=t('dkPinLeft').replace('{m}', Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0')); };
+  upd(); deskRemoteTick.iv=setInterval(upd, 1000); }
+async function deskRemoteToggle(on){ if(!requireSettings()) return; const L=getDeviceLicense();
+  if(on && !(L.activated&&L.key)){ toastErr(t('licHostNeeded')); return; }
+  if(!on && !(await uiConfirm(t('rlDisableConfirm')))) return;
+  const r=await DESK.remoteEnable(on?{on:true,key:L.key,id:L.id}:{on:false});
+  if(!r||!r.ok) toastErr(t('rlEnableFail')+(r&&r.error?' ('+String(r.error).replace(/[^\w\-]/g,'')+')':''));
+  else { logAudit('settings','remote '+(on?'on':'off')); toast(t(on?'rlEnabled':'rlDisabled')); }
+  _rlInv=null; deskRenderCard(); }
+async function deskRemoteInvite(){ if(!requireSettings()) return; const role=($('dkRlRole')||{}).value||'accountant';
+  const r=await DESK.remoteInvite(role); if(!r||!r.ok){ if(!r||r.error!=='cancel') toastErr(t(r&&r.error==='toomany'?'rlTooMany':'rlEnableFail')); return; }
+  _rlInv={code:String(r.code), exp:+r.exp||Date.now()+15*60000, role}; logAudit('settings','remote invite '+role); deskRenderCard(); }
+async function deskRemoteCancel(){ _rlInv=null; try{ await DESK.remoteCancel(); }catch(e){} deskRenderCard(); }
+async function deskRemoteCopy(){ if(!_rlInv) return; try{ await navigator.clipboard.writeText(_rlInv.code); toast(t('copied')); }catch(e){ toastErr(t('tError')); } }
+async function deskRemoteForget(id){ if(!requireSettings()) return; if(!(await uiConfirm(t('rlForgetConfirm')))) return;
+  const r=await DESK.remoteForget(id); if(r&&r.ok){ logAudit('settings','remote forget'); toast(t('rlForgot')); } deskRenderCard(); }
 function deskPinTick(){ clearInterval(_deskPinIv); _deskPinIv=null; if(!_deskPin) return; let n=0;
   const upd=async()=>{ const left=Math.max(0, _deskPin?_deskPin.exp-Date.now():0), el=$('dkPinLeft');
     if(!_deskPin || !left || !el){ if(_deskPin && !left){ _deskPin=null; deskRenderCard(); } else if(!el){ clearInterval(_deskPinIv); _deskPinIv=null; } return; }
@@ -6439,7 +6567,7 @@ function renderTrash(){
   $('trashTable').innerHTML=`<table><thead><tr><th>${t('dateTime')}</th><th>${t('entity')}</th><th>${t('label')}</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 function setDirty(v){ dirty=v; const b=$('saveFileBtn'); if(b) b.classList.toggle('dirty', !!v); if(typeof renderStatusBar==='function') renderStatusBar(); }
-function loadLocal(){ const r=localStorage.getItem(STORE_KEY); if(!r) return false; try{ const sn=JSON.parse(r); if(!validSnapshot(sn)) throw 0; applySnapshot(sn); _localSavedAt=sn.savedAt||''; return true; }catch(e){ return 'error'; } }
+function loadLocal(){ const r=dataRaw(STORE_KEY); if(!r) return false; try{ const sn=JSON.parse(r); if(!validSnapshot(sn)) throw 0; applySnapshot(sn); _localSavedAt=sn.savedAt||''; return true; }catch(e){ return 'error'; } }
 async function resetData(){ if(!requireSettings())return;
   if(!await uiConfirm(t('resetConfirm'))) return;
   if(!(await createBackup(t('beforeRisky'), true)) && !(await uiConfirm(t('bkFailedContinue')))) return;
@@ -6532,12 +6660,12 @@ async function submitImportAuth(){
     if(securityEnabled()){
       if(!SESSION.dek || !can('settings')){ $('impErr').textContent=t('adminOnly'); return; }
       if(!await uiConfirm(t('impReplaceSec'))){ $('impErr').textContent=''; return; }
-      if(!keepPrev({meta:localStorage.getItem(SEC_META), vault:localStorage.getItem(SEC_KEY)})){ $('impErr').textContent=t('impNoRoomPrev'); storageFullError(); return; }
+      if(!keepPrev({meta:localStorage.getItem(SEC_META), vault:dataRaw(SEC_KEY)})){ $('impErr').textContent=t('impNoRoomPrev'); storageFullError(); return; }
     } else {
       // جهاز بلا أمان: تأكيد صريح (البيانات تُستبدل ومستخدمو الملف يصبحون مستخدمي هذا الجهاز) ونسخة قبل الاستبدال
       if(!await uiConfirm(t('impAdoptUsers'))){ $('impErr').textContent=''; return; }
       if((accounts.length && entries.length) || invoices.length){ const ok=await createBackup(t('beforeRisky'), true);
-        if(!keepPrev({plain:localStorage.getItem(STORE_KEY)}) && !ok){ $('impErr').textContent=t('impNoRoomPrev'); storageFullError(); return; } }
+        if(!keepPrev({plain:dataRaw(STORE_KEY)}) && !ok){ $('impErr').textContent=t('impNoRoomPrev'); storageFullError(); return; } }
     }
     // تجربة التطبيق أولاً في الذاكرة: عند الخطأ تعود البيانات كما كانت ولا تُمسّ إعدادات الأمان
     const prevSnap=snapshot();
@@ -6551,7 +6679,7 @@ async function submitImportAuth(){
     SESSION={ user:u, role:user.role, dek }; CURRENT_USER=u; saveSession(dekRaw);
     DATA_LOAD_FAILED=false; sysBanner('');
     if(!(await saveEncrypted())){ rollback(); $('impErr').textContent=t('impNoRoomPrev'); storageFullError(); return; }
-    try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+    try{ dataDel(STORE_KEY); }catch(e){}
     purgePlainLeftovers();
     _pendingImport=null; closeModal('importAuthModal'); closeModal('welcomeModal');
     if($('loginScreen')) $('loginScreen').style.display='none'; setAppLocked(false);
@@ -13562,8 +13690,8 @@ async function aesDecrypt(key, obj){ const pt=await crypto.subtle.decrypt({name:
 async function sha256Hex(str){ const h=await crypto.subtle.digest('SHA-256', enc.encode(str)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
 /* ---------- إصدار المنتج (لتمييز أحدث نسخة عند التوزيع) ---------- */
-const APP_VERSION='2.7';
-const APP_BUILD='2026-12-09';
+const APP_VERSION='2.9';
+const APP_BUILD='2026-12-10';
 /* ---------- ترخيص الجهاز الإجباري (مستقل عن الأمان) ---------- */
 const LIC_KEY='contracting_license_v1';
 const LICENSE_REQUIRED=true;  // اجعلها false لتعطيل الترخيص الإجباري
@@ -13680,8 +13808,8 @@ function getSecMeta(){ try{ return JSON.parse(localStorage.getItem(SEC_META)||'n
 function setSecMeta(m){ if(!safeSet(SEC_META, JSON.stringify(m))) throw new Error('storage'); }
 function securityEnabled(){ return !!getSecMeta(); }
 // الأمان غير مفعّل ظاهرياً لكن في التخزين خزنة أو بيانات وصفية تالفة: لا يُكتب فوقهما
-function secMetaBroken(){ if(getSecMeta()) return false; try{ return localStorage.getItem(SEC_KEY)!=null || localStorage.getItem(SEC_META)!=null; }catch(e){ return false; } }
-function secKeepBroken(){ try{ const ts=Date.now(); [SEC_KEY,SEC_META].forEach(k=>{ const v=localStorage.getItem(k); if(v!=null) localStorage.setItem(k+'_bad_'+ts, v); }); }catch(e){} }
+function secMetaBroken(){ if(getSecMeta()) return false; try{ return dataRaw(SEC_KEY)!=null || localStorage.getItem(SEC_META)!=null; }catch(e){ return false; } }
+function secKeepBroken(){ try{ const ts=Date.now(); [SEC_KEY,SEC_META].forEach(k=>{ const v=k===SEC_KEY?dataRaw(k):localStorage.getItem(k); if(v!=null) localStorage.setItem(k+'_bad_'+ts, v); }); }catch(e){} }
 
 // إنشاء مستخدم: يولّد نسخة من DEK مغلّفة بكلمة مروره
 const PBKDF2_ITERS=600000; // للمستخدمين الجدد (OWASP 2024+). القدامى يحتفظون بعدد تكراراتهم المخزّن.
@@ -13710,15 +13838,15 @@ async function setupSecurity(adminUser, adminPass, licDays){
   try{ const vb=await vendorWrapDEK(dekRaw); if(vb) meta.vendor=vb; }catch(e){}
   // شفّر البيانات الحالية أولاً؛ لا تُكتب بيانات الأمان إلا بعد نجاح المخزن المشفّر
   SESSION={ user:adminUser, role:'admin', dek:await crypto.subtle.importKey('raw', dekRaw, 'AES-GCM', false, ['encrypt','decrypt']) };
-  if(!(await saveEncrypted())){ SESSION={ user:null, role:null, dek:null }; try{ localStorage.removeItem(SEC_KEY); }catch(e){} throw new Error('storage'); }
-  try{ setSecMeta(meta); }catch(e){ SESSION={ user:null, role:null, dek:null }; try{ localStorage.removeItem(SEC_KEY); }catch(_){} throw e; }
+  if(!(await saveEncrypted())){ SESSION={ user:null, role:null, dek:null }; try{ dataDel(SEC_KEY); }catch(e){} throw new Error('storage'); }
+  try{ setSecMeta(meta); }catch(e){ SESSION={ user:null, role:null, dek:null }; try{ dataDel(SEC_KEY); }catch(_){} throw e; }
   saveSession(dekRaw);
   // احذف النسخة غير المشفّرة القديمة والنسخ الداخلية غير المشفّرة
-  localStorage.removeItem(STORE_KEY);
+  dataDel(STORE_KEY);
   // النسخ الداخلية الصريحة تُشفَّر بدل حذفها (الأحدث أولاً)؛ ما لا تتسع له المساحة يُحذف، فلا يبقى شيء صريح
   try{ const out=[]; for(const bk of getBackups()){ if(bk.enc){ out.push(bk); continue; } if(!bk.data) continue;
       const r=Object.assign({},bk,{enc:true, box:await aesEncrypt(SESSION.dek, bk.data)}); delete r.data; out.push(r); }
-    if(!saveBackups(out)) localStorage.removeItem(BK_KEY);
+    if(!saveBackups(out)) dataDel(BK_KEY);
   }catch(e){ saveBackups(getBackups().filter(b=>b.enc)); }
   _bkSeq=-1; purgePlainLeftovers();
   return recoveryCode;
@@ -13797,7 +13925,7 @@ let _saveChain=Promise.resolve(true);
 function saveEncrypted(){ const p=_saveChain.then(()=>saveEncryptedNow(), ()=>saveEncryptedNow()); _saveChain=p.catch(()=>false); return p; }
 async function saveEncryptedNow(){ if(!SESSION.dek || DATA_LOAD_FAILED || READONLY_TAB || DATA_TOO_NEW) return false; try{ const box=await aesEncrypt(SESSION.dek, JSON.stringify(snapshot())); return safeSet(SEC_KEY, JSON.stringify(box)); }catch(e){ console.error('save failed', e); storageFullError(); return false; } }
 // 'ok' | 'none' (لا مخزن بعد) | 'error' (مخزن موجود تعذّرت قراءته — لا يُستبدل)
-async function loadEncrypted(){ const raw=localStorage.getItem(SEC_KEY); if(!raw||!SESSION.dek) return 'none'; try{ const box=JSON.parse(raw); const pt=await aesDecrypt(SESSION.dek, box); const sn=JSON.parse(pt); if(!validSnapshot(sn)) throw 0; applySnapshot(sn); _localSavedAt=sn.savedAt||''; return 'ok'; }catch(e){ return 'error'; } }
+async function loadEncrypted(){ const raw=dataRaw(SEC_KEY); if(!raw||!SESSION.dek) return 'none'; try{ const box=JSON.parse(raw); const pt=await aesDecrypt(SESSION.dek, box); const sn=JSON.parse(pt); if(!validSnapshot(sn)) throw 0; applySnapshot(sn); _localSavedAt=sn.savedAt||''; return 'ok'; }catch(e){ return 'error'; } }
 
 // التحقق من الترخيص
 function licenseStatus(){ const m=getSecMeta(); if(!m||!m.licenseExp) return {ok:true, unlimited:true}; const now=Date.now(); const daysLeft=Math.ceil((m.licenseExp-now)/86400000); return {ok: now<m.licenseExp, daysLeft, exp:m.licenseExp, unlimited:false}; }
@@ -13994,6 +14122,7 @@ const LW_MODS={
   multiuser:{ic:'users', ar:['مستخدمون وأدوار','لكل موظف دخوله وصلاحياته: محاسب، مُدخل بيانات، مشاهد.'], en:['Users & roles','Each employee with their own login and rights: accountant, data entry, viewer.']},
   audit:{ic:'shield', ar:['سجل التدقيق وسلة المحذوفات','من عدّل ماذا ومتى، واسترجاع ما حُذف خطأً.'], en:['Audit log & recycle bin','Who changed what and when, and restore anything deleted by mistake.']},
   sync:{ic:'refresh', ar:['المزامنة بين الأجهزة','عدة أجهزة تعمل على بيانات واحدة عبر شبكة المحل.'], en:['Multi-device sync','Several devices working on the same data over your local network.']},
+  remote:{ic:'globe', ar:['العمل من مكان بعيد','جهاز في البيت أو فرع آخر يعمل على بيانات المحل عبر الإنترنت، بتشفير كامل.'], en:['Remote work','A device at home or in another branch works on the shop data over the internet, fully encrypted.']},
   importexport:{ic:'upload', ar:['الاستيراد والتصدير','أدخل أصنافك وعملاءك من Excel دفعة واحدة، وصدّر أي جدول.'], en:['Import & export','Bring items and customers in from Excel at once, and export any table.']},
   stocktake:{ic:'list', ar:['الجرد الدوري','ورقة جرد، إدخال المعدود، تقرير الفروقات وترحيلها.'], en:['Stock count','Count sheet, counted quantities, variance report and posting.']},
   feedback:{ic:'chat', ar:['أداة الإبلاغ والدعم','أرسل مشكلة أو اقتراحاً مع صورة موضَّحة بنقرتين.'], en:['Report & support tool','Send a problem or idea with an annotated screenshot in two clicks.']},
@@ -14501,12 +14630,12 @@ async function resetSecurityLockout(){
   const typed=prompt(t('resetSecType'));
   if(String(typed||'').trim()!==t('resetSecWord')){ toastErr(t('resetSecCancelled')); return; }
   // لا حذف: تُنقل البيانات المشفّرة وبيانات الدخول جانباً، ويمكن للبائع استرجاعها مع رمز الاسترداد
-  try{ const ts=Date.now(); const m=localStorage.getItem(SEC_META), v=localStorage.getItem(SEC_KEY);
+  try{ const ts=Date.now(); const m=localStorage.getItem(SEC_META), v=dataRaw(SEC_KEY);
     if(v) localStorage.setItem(SEC_KEY+'_orphan_'+ts, v); if(m) localStorage.setItem(SEC_META+'_orphan_'+ts, m);
   }catch(e){ toastErr(t('resetSecNoSpace')); return; }
-  try{ localStorage.removeItem(SEC_META); localStorage.removeItem(SEC_KEY); }catch(e){}
+  try{ localStorage.removeItem(SEC_META); dataDel(SEC_KEY); }catch(e){}
   SESSION={ user:null, role:null, dek:null };
-  location.reload();
+  dataFlush().then(()=>location.reload());
 }
 async function submitLogin(ev){
   if(ev && ev.preventDefault) ev.preventDefault();
@@ -14705,7 +14834,8 @@ const FEATURE_BITS={
   delivery:1<<17,      // التسليم والشحن
   advaccounting:1<<18, // محاسبة متقدمة (قفل فترات، إقفال سنة، موازنات)
   barcode:1<<19,       // الباركود
-  payroll:1<<20        // الرواتب
+  payroll:1<<20,       // الرواتب
+  remote:1<<21         // العمل من مكان بعيد عبر الإنترنت (وسيط مشفّر من طرف لطرف)
 };
 // هل الميزة مرخَّصة؟ features==null (مفتاح v3 أو بلا تفعيل) ⇒ كل شيء مفتوح. مفتاح غير معروف الاسم ⇒ مفتوح.
 function hasFeature(key){
@@ -15819,8 +15949,117 @@ async function syncLoad(){
     if(old.length>3000){ old.sort(); const drop=old.slice(0,old.length-3000); await idbReq('ops','readwrite',st=>{ drop.forEach(k=>st.delete(k)); }); } // سقف السجل المحلي
   }catch(e){ console.warn('sync load',e); } }
 
+/* ---------- ASAS RELAY: العمل من مكان بعيد عبر الإنترنت ----------
+   الجهاز البعيد يكلّم الجهاز الرئيسي عبر وسيط (Cloudflare) بتشفير من طرف لطرف: الوسيط يرى أرقاماً مشفّرة فقط.
+   الانضمام برمز دعوة ASAS-R1-<الغرفة>-<سرّ 20 حرفاً> صالح 15 دقيقة لمرة واحدة؛ بعده مفتاح خاص بهذا الجهاز (kdev). */
+const R1_RE=/^ASAS-R1-([0-9A-F]{8})-([A-HJ-NP-Z2-9]{20})$/;
+function relayBase(){ return String(window.__relayUrl||REPORT_URL).replace(/\/*$/,'/'); }
+function relayOn(){ const r=dev().relay; return !!(r&&r.room&&r.k&&r.dev); }
+async function relayKInv(secret,room){ const ikm=await crypto.subtle.importKey('raw',enc.encode(secret),'HKDF',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:enc.encode('ASAS-R1|'+room),info:enc.encode('inv')},ikm,{name:'AES-GCM',length:256},false,['encrypt','decrypt']); }
+function relayKey(k){ return crypto.subtle.importKey('raw',unb64(k),{name:'AES-GCM'},false,['encrypt','decrypt']); }
+async function relaySeal(key,obj,aad){ const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(aad)},key,enc.encode(JSON.stringify(obj))); return {iv:b64(iv),ct:b64(ct)}; }
+async function relayOpen(key,iv,ct,aad){ const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(iv),additionalData:enc.encode(aad)},key,unb64(ct)); return JSON.parse(dec.decode(p)); }
+async function relayPost(body,ms){ const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(), ms||25000);
+  try{ const r=await fetch(relayBase()+'rl/req',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal,cache:'no-store'});
+    const j=await r.json().catch(()=>null); return {status:r.status, ok:r.ok, j}; } finally{ clearTimeout(tm); } }
+function relayOffMsg(since){ const x=+since||0; return t('rlHostOff')+(x?' '+t('rlSince').replace('{t}', new Date(x).toLocaleString(dispLocale(),{dateStyle:'medium',timeStyle:'short'})):''); }
+function relayErr(st,j){ if(st===503&&j&&j.err==='hostoff'){ SYNC.relayHost={on:false,since:+j.since||0}; return relayOffMsg(j.since); }
+  if(st===504) return t('syErrTimeout'); if(st===403) return t(j&&j.err==='inv'?'rlBadInvite':'rlErrRevoked'); if(st===429) return t('rlErrRate'); if(st===413) return t('rlTooLarge');
+  return 'HTTP '+st; }
+async function relayFetch(path, body, again){ const d=dev(), R=d.relay; const k=await relayKey(R.k);
+  const n=Math.max(Date.now()*1000,(+R.n||0)+1); R.n=n; devSave(); const A='ASAS-R1|'+R.room+'|'+R.dev+'|';
+  const e=await relaySeal(k,{m:body?'POST':'GET',p:path,b:body?JSON.stringify(body):''},A+'q|'+n);
+  const r=await relayPost({v:1,room:R.room,dev:R.dev,n,iv:e.iv,ct:e.ct});
+  if(r.status===409&&!again) return relayFetch(path,body,true);
+  if(r.status===401){ const x=new Error(t('rlErrDev')); x.final=1; throw x; }
+  if(!r.ok||!r.j||r.j.n!==n||!r.j.iv) throw new Error(relayErr(r.status,r.j));
+  const o=await relayOpen(k,r.j.iv,r.j.ct,A+'r|'+n); SYNC.relayHost={on:true};
+  if(o.s===401){ const x=new Error(t('syErrToken')); x.final=1; throw x; }
+  if(o.s===503) throw new Error(t('rlNoServer'));
+  if(!(o.s>=200&&o.s<300)) throw new Error('HTTP '+o.s);
+  return JSON.parse(o.t); }
+// قناة الإشعارات: الوسيط يبلّغ بوصول تغييرات جديدة (seq) وبحالة الجهاز الرئيسي فقط، بلا بيانات
+function relayWs(){ const R=dev().relay; if(!R||typeof WebSocket==='undefined') return; let ws, ping=null;
+  try{ ws=new WebSocket(relayBase().replace(/^http/,'ws')+'rl/dev?room='+encodeURIComponent(R.room)); }catch(e){ return; }
+  SYNC.ws=ws;
+  ws.onopen=()=>{ ping=setInterval(()=>{ try{ ws.send('{"t":"ping"}'); }catch(e){} }, 20000); };
+  ws.onmessage=ev=>{ let m; try{ m=JSON.parse(ev.data); }catch(e){ return; } if(!m) return;
+    if(m.t==='seq') syncSoon(150);
+    else if(m.t==='host'){ const was=!!(SYNC.relayHost&&SYNC.relayHost.on); SYNC.relayHost={on:!!m.on,since:+m.since||0}; if(m.on&&!was) syncSoon(200); syncUI(); } };
+  ws.onclose=ev=>{ clearInterval(ping); if(SYNC.ws!==ws) return; SYNC.ws=null; if(ev.code===4001) return;
+    clearTimeout(SYNC.wsT); SYNC.wsT=setTimeout(()=>{ if(!SYNC.ws && relayOn() && syncOn()) relayWs(); }, 5000+Math.random()*5000); }; }
+function relayPairErr(e){ e=String(e||''); if(e==='devlimit') return t('licDevLimit').replace('({n})','').replace('{n}',''); if(e==='nolicense') return t('licHostNeeded');
+  if(e==='exists') return t('rlNameUsed'); if(e==='noserver') return t('rlNoServer'); return t('rlPairFail')+(e?' ('+e.replace(/[^\w\-]/g,'').slice(0,20)+')':''); }
+async function syncRelayJoin(arg){ if(!can('settings')){ toastErr(t('adminOnly')); return; }
+  // جهاز جديد بلا ترخيص يُسمح له بالانضمام: ترخيص الجهاز الرئيسي هو ما يفتح الغرفة (الوسيط يتحقق من بت remote عنده)
+  { const el=effLicense(); if(typeof hasFeature==='function' && (el.activated||el.key) && !hasFeature('remote')){ toastErr(t('featRemoteOff')); return; } }
+  const code=String((arg&&arg.code)||($('syRelayCode')||{}).value||'').toUpperCase().replace(/\s+/g,''), m=R1_RE.exec(code);
+  if(!m){ toastErr(t('rlBadCode')); return; }
+  if(!(window.crypto&&crypto.subtle)){ toastErr(t('rlNoCrypto')); return; }
+  const d=dev(); const name=sanitizeStrings(String((arg&&arg.name)||($('syRelayName')||{}).value||'').trim()).slice(0,40)||(t('rlDefName')+' '+d.id.slice(0,4));
+  if(d.mode==='sync' && SYNC.q.length && !(await uiConfirm(t('syLeavePending').replace('{n}',SYNC.q.length)))) return;
+  const prevLan=(d.mode==='sync'&&!d.relay&&d.server&&d.token&&!/^relay:/.test(d.server))?{urls:[String(d.server)],token:String(d.token)}:null, prevSid=SYNC.meta.sid||'';
+  const room=m[1], secret=m[2], did=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const btn=$('syRelayBtn'); if(btn) btn.disabled=true;
+  try{ const kinv=await relayKInv(secret,room), inv=(await sha256Hex('ASAS-R1-id|'+secret)).slice(0,16), n=Date.now()*1000, A='ASAS-R1|'+room+'|'+did+'|';
+    const e=await relaySeal(kinv,{name},A+'p|'+n);
+    const r=await relayPost({v:1,room,dev:did,n,iv:e.iv,ct:e.ct,pair:1,inv},30000);
+    if(!r.ok||!r.j||r.j.n!==n||!r.j.iv) throw new Error(relayErr(r.status,r.j));
+    const o=await relayOpen(kinv,r.j.iv,r.j.ct,A+'pr|'+n);
+    if(!o||!o.ok||!o.kdev) throw new Error(relayPairErr(o&&o.err));
+    const same=!!(prevLan&&prevSid&&o.sid&&String(o.sid)===prevSid);
+    syncDisconnect(); if(!same) syncDropQueue();
+    d.relay={room, dev:did, k:String(o.kdev), name, srv:sanitizeStrings(String(o.srvName||'')).slice(0,60), n};
+    d.lan=linkLanClean(o.lan, same?prevLan:null);
+    d.mode='sync'; d.server='relay:'+room; d.token='relay'; devSave();
+    if(!same){ SYNC.meta.sid=''; SYNC.meta.lastSeq=0; syncMetaSave(); } SYNC.joinHold=false; SYNC.role=/^[a-z]{3,12}$/.test(String(o.role||''))?String(o.role):'';
+    logAudit('settings', 'remote join '+room);
+    applyRoleUI(); syncBaseline(); syncUI(); syncConnectEvents(); await syncNow();
+    if(SYNC.status==='off') toastErr(SYNC.err); else toast(t('rlJoined'));
+    try{ renderAll(); }catch(_){} return true; }
+  catch(e){ toastErr(e&&e.name==='AbortError'?t('syErrTimeout'):String(e&&e.message||e)); }
+  finally{ const b=$('syRelayBtn'); if(b) b.disabled=false; } }
+async function syncRelayLeave(){ if(!(await uiConfirm(t('rlLeaveConfirm')))) return; await setDeviceMode('solo'); }
+function syncRelayHTML(d){ const R=d.relay, hs=SYNC.relayHost;
+  const st=!hs?'':hs.on?`<b class="dk-ok">${t('rlHostOn')}</b>`:`<b class="dk-bad">${esc(relayOffMsg(hs.since))}</b>`;
+  return `<div class="sy-srv sy-relay"><div class="dk-kv"><span>${ico('globe')} ${t('rlVia')}</span><b>${esc(R.srv||t('dkMain'))}</b> <code dir="ltr">${esc(R.room)}</code></div>
+    <div class="dk-kv"><span>${t('rlThisName')}</span><bdi>${esc(R.name||'')}</bdi>${st?' · '+st:''}</div>
+    <div class="dk-kv"><span>${ico(linkLan()?'check':'alert')}</span><span class="sy-note">${t(linkLan()?'lkLanReady':'lkLanNone')}${linkVia()==='lan'?' · <b>'+t('lkLan')+'</b>':''}</span></div>
+    <p class="sy-note">${t('rlE2E')}</p>
+    <button class="btn btn-ghost sy-keep" onclick="syncRelayLeave()">${ico('x')} <span>${t('rlLeave')}</span></button></div>`; }
+function syncRelayJoinHTML(){ const dn=typeof DESK_INFO!=='undefined'&&DESK_INFO&&DESK_INFO.role==='host'; if(dn) return '';
+  if(typeof hasFeature==='function' && !hasFeature('remote')) return '';
+  return `<details class="sy-rjoin"${dev().mode==='solo'?'':' open'}><summary>${ico('globe')} ${t('rlJoinTitle')}</summary><p class="sy-note">${t('rlJoinHint')}</p>
+    <div class="field"><label>${t('rlCode')}</label><input id="syRelayCode" dir="ltr" autocomplete="off" spellcheck="false" placeholder="ASAS-R1-XXXXXXXX-XXXXXXXXXXXXXXXXXXXX"></div>
+    <div class="field"><label>${t('rlName')}</label><input id="syRelayName" maxlength="40" placeholder="${esc(t('rlNamePh'))}"></div>
+    <button class="btn btn-primary sy-keep" id="syRelayBtn" onclick="syncRelayJoin()">${ico('link')} <span>${t('rlJoin')}</span></button></details>`; }
 /* ---------- الاتصال بالخادم ---------- */
-async function syncFetch(path, body){ const d=dev(); const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(), 15000);
+/* ASAS LINK — طريق الاتصال بالترتيب: الإنترنت (الوسيط) أولاً، ثم الجهاز الرئيسي مباشرة على الشبكة المحلية، ثم العمل بلا اتصال (الطابور).
+   كلا الطريقين ينتهيان إلى الخادم نفسه وسجل العمليات نفسه (seq)، فالتنقّل بينهما لا يغيّر شيئاً في البيانات. */
+const LINK_LAN_HOLD=180000;
+function linkLanClean(x, prev){ const L={token:'',urls:[]};
+  const ok=u=>typeof u==='string'&&/^https?:\/\/[\w.\-\[\]:]+\/?$/.test(u)&&u.length<80;
+  if(x&&typeof x==='object'&&typeof x.token==='string'&&/^[\w\-]{8,128}$/.test(x.token)){ L.token=x.token; if(Array.isArray(x.urls)) x.urls.filter(ok).slice(0,4).forEach(u=>L.urls.push(u.replace(/\/+$/,''))); }
+  if(prev&&prev.token&&(!L.token||!L.urls.length)){ if(!L.token) L.token=prev.token; (prev.urls||[]).filter(ok).forEach(u=>{ u=u.replace(/\/+$/,''); if(!L.urls.includes(u)) L.urls.push(u); }); }
+  return L.token&&L.urls.length?L:null; }
+function linkLan(){ const L=dev().lan; return L&&L.token&&Array.isArray(L.urls)&&L.urls.length?L:null; }
+async function lanFetch(L, path, body, ms){ let last=null; const urls=L.last&&L.urls.includes(L.last)?[L.last,...L.urls.filter(u=>u!==L.last)]:L.urls;
+  for(const u of urls){ const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(), ms||5000);
+    try{ const r=await fetch(u+path,{method:body?'POST':'GET',headers:Object.assign({'Authorization':'Bearer '+L.token},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined,signal:ctl.signal,cache:'no-store'});
+      if(r.status===401){ const e=new Error(t('syErrToken')); e.final=1; throw e; }
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      const j=await r.json(); if(L.last!==u){ L.last=u; devSave(); } return j; }
+    catch(e){ last=e; if(e&&e.final) throw e; } finally{ clearTimeout(tm); } }
+  throw last||new Error(t('syErrTimeout')); }
+function linkVia(){ return syncOn()?(relayOn()?(SYNC.via==='lan'?'lan':'net'):'lan'):''; }
+async function syncFetch(path, body){ if(relayOn()){ const L=linkLan();
+    if(L&&SYNC.via==='lan'&&Date.now()<(SYNC.viaUntil||0)){ try{ return await lanFetch(L,path,body,4000); }catch(e){ if(e&&e.final) throw e; SYNC.via=''; } }
+    try{ const j=await relayFetch(path, body); if(SYNC.via!=='net'){ SYNC.via='net'; } return j; }
+    catch(e){ if(!L||(e&&e.final)) throw e;
+      try{ const j=await lanFetch(L,path,body,5000); SYNC.via='lan'; SYNC.viaUntil=Date.now()+LINK_LAN_HOLD; return j; }catch(e2){ throw e; } } }
+  const d=dev(); const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(), 15000);
   try{ const r=await fetch(d.server.replace(/\/+$/,'')+path, {method:body?'POST':'GET', headers:Object.assign({'Authorization':'Bearer '+d.token}, body?{'Content-Type':'application/json'}:{}), body:body?JSON.stringify(body):undefined, signal:ctl.signal, cache:'no-store'});
     if(r.status===401) throw new Error(t('syErrToken'));
     if(r.status===403){ const j=await r.clone().json().catch(()=>null); if(j&&j.error==='lan') throw new Error(t('syErrLan')); }
@@ -15950,6 +16189,7 @@ async function syncNow(){ if(!syncOn() || SYNC.busy || !SYNC.base) return; if(DA
 function syncConnectEvents(){ syncDisconnect(); if(!syncOn()) return; const d=dev();
   syncFetch('/api/me').then(r=>{ if(r&&r.role){ SYNC.role=String(r.role); syncRenderCard(); } }).catch(()=>{});
   syncLicenseSync().catch(()=>{});
+  if(relayOn()){ relayWs(); SYNC.iv=setInterval(()=>syncNow(), 30000); return; }
   try{ if(typeof EventSource!=='undefined'){ const rx=window.asasAndroid?0:1, lbl=window.asasAndroid?'android':(window.asasDesktop?'desktop':'web'); // الماسح البعيد: الهاتف يرسل ولا يستقبل
     SYNC.es=new EventSource(d.server.replace(/\/+$/,'')+'/api/events?token='+encodeURIComponent(d.token)+'&dev='+encodeURIComponent(d.id)+'&rx='+rx+'&label='+lbl); SYNC.es.addEventListener('seq', ev=>{ if((+ev.data||0)>SYNC.meta.lastSeq) syncSoon(150); });
     SYNC.es.addEventListener('scan', ev=>{ try{ const m=JSON.parse(ev.data); if(typeof remoteScan==='function') remoteScan(m.code, m.from); }catch(e){} }); } }catch(e){}
@@ -15974,7 +16214,7 @@ async function syncLicensePull(){ if(typeof syncOn!=='function' || !syncOn()) re
 const syncLocalSeats=()=>securityEnabled()?(getSecMeta().users||[]).filter(u=>u.active).length:0;
 async function syncSeatsPush(){ if(typeof syncOn!=='function' || !syncOn()) return null; try{ const r=await syncFetch('/api/seats',{users:syncLocalSeats()}); if(r&&!r.error) SYLIC=Object.assign(SYLIC||{}, r); return r; }catch(e){ return null; } }
 async function syncLicenseSync(){ await syncLicensePush(); await syncLicensePull(); await syncSeatsPush(); if(document.querySelector('#page-users.active')) try{ renderUsers(); }catch(e){} }
-function syncDisconnect(){ try{ if(SYNC.es) SYNC.es.close(); }catch(e){} SYNC.es=null; clearInterval(SYNC.iv); SYNC.iv=null; }
+function syncDisconnect(){ try{ if(SYNC.es) SYNC.es.close(); }catch(e){} SYNC.es=null; clearTimeout(SYNC.wsT); try{ const w=SYNC.ws; SYNC.ws=null; if(w) w.close(); }catch(e){} clearInterval(SYNC.iv); SYNC.iv=null; }
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible'){ if(syncOn()) syncSoon(100); if(isViewerDevice() && SYNC.vHandle) viewerPoll(); } });
 window.addEventListener('online', ()=>{ if(syncOn()) syncSoon(100); });
 // بعد تحميل البيانات (وبعد الدخول عند تفعيل الأمان)
@@ -16014,10 +16254,11 @@ async function setDeviceMode(mode){ const d=dev(); if(mode===d.mode) { syncUI();
   if(d.mode==='viewer' && secOn && SESSION.role!=='admin'){ toastErr(t('adminOnly')); syncUI(); return; }
   if(d.mode!=='viewer' && !can('settings')){ toastErr(t('adminOnly')); syncUI(); return; }
   if(mode==='viewer' && !(await uiConfirm(t('vwConfirm')))){ syncUI(); return; }
-  if(mode==='sync'){ const srv=($('sySrv')||{}).value||d.server, tok=($('syTok')||{}).value||d.token;
+  if(mode==='sync' && !d.relay){ const srv=($('sySrv')||{}).value||d.server, tok=($('syTok')||{}).value||d.token;
     if(!/^https?:\/\/[^\s]+$/i.test(String(srv).trim()) || !String(tok).trim()){ toastErr(t('syNeedServer')); syncUI(); return; }
     d.server=String(srv).trim(); d.token=String(tok).trim(); }
   if(mode==='solo' && d.mode==='sync' && SYNC.q.length && !(await uiConfirm(t('syLeavePending').replace('{n}',SYNC.q.length)))){ syncUI(); return; }
+  if(mode==='solo' && d.relay){ delete d.relay; delete d.lan; d.server=''; d.token=''; SYNC.relayHost=null; SYNC.via=''; }
   d.mode=mode; devSave(); SYNC.meta.sid=''; SYNC.meta.lastSeq=0; syncMetaSave();
   SYNC.joinHold=false; if(mode==='solo'){ syncDisconnect(); syncDropQueue(); }
   applyRoleUI(); syncBaseline(); syncUI();
@@ -16028,6 +16269,7 @@ async function syncSaveServer(){ const d=dev(); const srv=String(($('sySrv')||{}
   if(d.mode==='viewer' && typeof securityEnabled==='function' && securityEnabled() && SESSION.role!=='admin'){ toastErr(t('adminOnly')); return; }
   if(d.mode!=='viewer' && !can('settings')){ toastErr(t('adminOnly')); return; }
   if(srv && !/^https?:\/\/[^\s]+$/i.test(srv)){ toastErr(t('syNeedServer')); return; }
+  if(d.relay){ delete d.relay; delete d.lan; SYNC.relayHost=null; SYNC.via=''; }
   const changed=srv!==d.server; d.server=srv; d.token=tok; devSave(); SYNC.joinHold=false; if(changed){ SYNC.meta.sid=''; SYNC.meta.lastSeq=0; syncMetaSave(); }
   if(syncOn()){ syncConnectEvents(); await syncNow(); if(SYNC.status==='off') toastErr(SYNC.err); else toast(t('syConnected')); } else { syncDisconnect(); syncUI(); } }
 // مرفوض: «أعد تطبيق تعديلي» يضعه فوق نسخة الخادم الحالية، و«تجاهل» يبقي نسخة الخادم
@@ -16049,8 +16291,8 @@ function syncPillHTML(){ const d=dev(); if(d.mode==='solo') return '';
     return `<div class="sb-item warn sy-pill" role="button" tabindex="0" title="${t('vwRefresh')}" onclick="viewerRefresh()"><span class="sb-ico">${ico('eye')}</span><span class="sb-lbl">${t('dvViewer')}</span><span class="sb-val">${when}</span></div>`; }
   const st=SYNC.busy?'busy':(SYNC.status||'off'); const n=SYNC.q.length, r=SYNC.rej.length;
   const val=st==='off'?t('syOff'):st==='busy'?t('syBusy'):r?t('syRejN').replace('{n}',r):n?t('syPendingN').replace('{n}',n):t('syOk');
-  const cls=st==='ok'&&!n?'ok':'warn';
-  return `<div class="sb-item ${cls} sy-pill" role="button" tabindex="0" title="${esc(SYNC.err||t('dvSync'))}" onclick="go('settings');setTimeout(()=>{const c=$('syncCard');if(c)c.scrollIntoView({block:'center'})},80)"><span class="sb-ico">${ico(st==='off'?'alert':'refresh')}</span><span class="sb-lbl">${t('dvSync')}</span><span class="sb-val">${val}</span></div>`; }
+  const cls=st==='ok'&&!n?'ok':'warn', via=st==='off'?t('lkOffline'):relayOn()?t(linkVia()==='lan'?'lkLan':'lkNet'):'';
+  return `<div class="sb-item ${cls} sy-pill" role="button" tabindex="0" data-via="${st==='off'?'off':linkVia()}" title="${esc((SYNC.err?SYNC.err+' · ':'')+(via||t('dvSync')))}" onclick="go('settings');setTimeout(()=>{const c=$('syncCard');if(c)c.scrollIntoView({block:'center'})},80)"><span class="sb-ico">${ico(st==='off'?'alert':'refresh')}</span><span class="sb-lbl">${t('dvSync')}</span><span class="sb-val">${val}</span></div>`; }
 function syncUI(){ try{ if(typeof renderStatusBar==='function') renderStatusBar(); }catch(e){} syncRenderCard(); }
 function syncRenderCard(){ if(DESK) deskRenderCard(); const el=$('syncCardBody'); if(!el) return;
   if(typeof hasFeature==='function' && !hasFeature('sync')){ el.innerHTML=`<p class="sy-note">${t('featSyncOff')}</p>`; const card=$('syncCard'); if(card) card.style.display='none'; return; }
@@ -16058,11 +16300,17 @@ function syncRenderCard(){ if(DESK) deskRenderCard(); const el=$('syncCardBody')
   const d=dev(), m=d.mode;
   const opt=(v,ic,lbl,hint)=>`<label class="sy-opt${m===v?' on':''}"><input type="radio" name="dvMode" value="${v}" ${m===v?'checked':''} onchange="setDeviceMode('${v}')"><span class="sy-ic">${ico(ic)}</span><span><b>${t(lbl)}</b><small>${t(hint)}</small></span></label>`;
   let h=`<div class="sy-opts">${opt('solo','briefcase','dvSolo','dvSoloHint')}${opt('viewer','eye','dvViewer','dvViewerHint')}${opt('sync','refresh','dvSync','dvSyncHint')}</div>`;
-  if(m!=='solo'){
-    h+=`<div class="sy-srv"><div class="field"><label>${t('syServer')}</label><input id="sySrv" dir="ltr" placeholder="http://192.168.1.10:8080" value="${esc(d.server||(PWA_SERVER?location.origin:''))}"></div>
+  if(m!=='solo' && relayOn()) h+=syncRelayHTML(d);
+  else if(m!=='solo'){
+    // ASAS LINK: الافتراضي الإنترنت (رمز الدعوة أولاً)، والعنوان اليدوي على الشبكة المحلية خيار متقدم
+    h+=syncRelayJoinHTML();
+    h+=`<details class="sy-adv"${d.server||PWA_SERVER?' open':''}><summary>${ico('link')} ${t('lkAdvLan')}</summary><div class="sy-srv"><div class="field"><label>${t('syServer')}</label><input id="sySrv" dir="ltr" placeholder="http://192.168.1.10:8080" value="${esc(d.server||(PWA_SERVER?location.origin:''))}"></div>
       <div class="field"><label>${t('syToken')}</label><input id="syTok" dir="ltr" type="password" autocomplete="off" value="${esc(d.token||'')}"></div>
-      <button class="btn btn-ghost sy-keep" onclick="syncSaveServer()">${ico('link')} <span>${t('syConnect')}</span></button></div>`;
-    if(m==='viewer') h+=`<p class="sy-note">${t(syncOn()?'vwServerNote':'vwFileNote')}</p><div class="actions"><button class="btn btn-ghost sy-keep" onclick="viewerRefresh()">${ico('refresh')} <span>${t('vwRefresh')}</span></button></div>`;
+      <button class="btn btn-ghost sy-keep" onclick="syncSaveServer()">${ico('link')} <span>${t('syConnect')}</span></button></div></details>`;
+  }
+  else if(!relayOn()) h+=syncRelayJoinHTML();
+  if(m==='viewer'){
+    h+=`<p class="sy-note">${t(syncOn()?'vwServerNote':'vwFileNote')}</p><div class="actions"><button class="btn btn-ghost sy-keep" onclick="viewerRefresh()">${ico('refresh')} <span>${t('vwRefresh')}</span></button></div>`;
   }
   if(syncOn()){ const st=SYNC.busy?'busy':(SYNC.status||'off');
     h+=`<div class="sy-stat sy-${st}">${ico(st==='off'?'alert':st==='ok'?'check':'refresh')} <span>${st==='off'?esc(SYNC.err||t('syOff')):st==='busy'?t('syBusy'):t('syOk')}</span>
@@ -16088,6 +16336,7 @@ function showOtherTabOpen(){ READONLY_TAB=true;
 (async function init(){
   if(!(await singleTabGuard())){ showOtherTabOpen(); return; }
   try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}
+  try{ await idbdPreload(); }catch(e){ console.warn('asas-data',e); }
   try{ await bootSecurity(); }
   catch(e){ console.error('boot error', e); bootFailed(e); }
 })();
@@ -17147,6 +17396,6 @@ document.addEventListener('click', e=>{ const tb=e.target.closest('#invTabs butt
 })();
 
 </script>
-<script id="asasInt">const APP_INTEGRITY={sha256:'0d1229d53359a472dcb66728caac0a8e04cc23064f1f0c39a642f649be02b75a',sig:'FB21A039CA0B3D730E790FAD48CC5088E9B90B61883E007A9E28F82D89384D38BC564E58B396FAF82B69FA74354F58D3409523457F7952EC61AB036C4FA790E1'};</script>
+<script id="asasInt">const APP_INTEGRITY={sha256:'0d3a9c119ce513e73c5958cf45ecafa0c6b2d403ee4a1c279925002fc8d95ba8',sig:'D44467C9EA32370A414EBCDF03D0070BC71214D6C69BD8A3398CB5E90D5930DB75A4CB557EC1B78965B351A6951E5F5DCA0E32FEE7E16317A43C495F420E8682'};</script>
 </body>
 </html>

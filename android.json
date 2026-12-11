@@ -1,13 +1,13 @@
 {
   "app": "com.asas.books",
-  "version": "2.0.0",
-  "versionCode": 7,
-  "size": 31896639,
-  "sha256": "ab6a6266f51bbff640751eae688d61ec3d3a93ac933e0489b98ef25b1f771e66",
+  "version": "2.1.0",
+  "versionCode": 9,
+  "size": 20045265,
+  "sha256": "ce3aa18c61a8a4d74d6fab529b7ff896a5268bdd50d085dfc6ab4cdd8723b7a3",
   "cert": "0f06a849c1556fe430d6340e467e9da04a69ed3a45672ca98909753aeb9339eb",
   "apk": "ASAS_Books.apk",
-  "notes_ar": "الإصدار 2.0: معاينة قبل التفعيل، ونافذة «نسختك»، وشجرة الحسابات حسب الدولة، وصور حقيقية لشاشة الدخول.",
-  "notes_en": "Version 2.0: preview before activation, «Your edition» window, country charts of accounts, and real login photos.",
-  "date": "2026-12-07",
-  "sig": "d39fe34004ff91ed4a13f0cb04224b957709699ae290c549b4e247956dd1e2145b045267ea25a7a274f547c51233256e572afd121f396d535f48481dfcad7a7d"
+  "notes_ar": "الانضمام برمز دعوة عبر الإنترنت، والرجوع التلقائي إلى الشبكة المحلية، وحجم أصغر.",
+  "notes_en": "Join with an invite code over the internet, automatic fallback to the local network, and a smaller download.",
+  "date": "2026-12-11",
+  "sig": "bed47e2628090265df5697e94b020c573d499352c50443403eeb67c57de30062552635d052fbfc3619bdcdb103b520def803d6086e94d695b13ba6dcf020338a"
 }

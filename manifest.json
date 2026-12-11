@@ -1,11 +1,11 @@
 {
-  "version": "2.7",
-  "build": "2026-12-09",
-  "date": "2026-12-09",
-  "sha256": "a6443da29e9560b8e4d5932f1669cab5f66c6b9f0d9e696ff94eae0a25c6260c",
-  "size": 2410547,
-  "sig": "267D3A52F1DB9999C911790B948606D0F6084F5448C698273109606D5CB9410842AFCD598C1253E30764E70ACB6E0791E715C2213E984F90283BBCA46B682E13",
-  "notes_ar": "الخطوط صارت مضمّنة في البرنامج: تعمل بلا إنترنت وبشكل أوضح وأسرع، وملفات PDF تخرج بالخط الأصلي.",
-  "notes_en": "Fonts are now built into the program: they work offline, look sharper and load faster, and PDF files use the original font.",
+  "version": "2.9",
+  "build": "2026-12-10",
+  "date": "2026-12-10",
+  "sha256": "b8b97352158c13c11db3972fc705d13a852198cb68403fcaa217c967a0272df6",
+  "size": 2444827,
+  "sig": "30096AE3AC800AB17864DD82563081EC700053D4121D92214867A1B0F9D9BD18C9E88F0327300D7CD5360F5897FF6C768899B518F76709F19B9E76C372621F55",
+  "notes_ar": "العمل من البيت أو فرع آخر عبر الإنترنت برمز دعوة من الجهاز الرئيسي (مشفّر من طرف لطرف). الاتصال صار بالترتيب: الإنترنت أولاً، ثم الشبكة المحلية تلقائياً إن انقطع، ثم العمل بلا اتصال. البيانات تُحفظ في قاعدة بيانات على الجهاز مع نسخ احتياطية داخلية أكثر. تطبيق أندرويد ينضم برمز الدعوة.",
+  "notes_en": "Work from home or another branch over the internet with an invite code from the main computer (end-to-end encrypted). Connection order is now internet first, then the local network automatically, then offline. Data is stored in an on-device database with more internal backups. The Android app joins with an invite code.",
   "file": "ASAS_Books.html"
 }
