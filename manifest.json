@@ -1,11 +1,11 @@
 {
-  "version": "2.9",
-  "build": "2026-12-10",
-  "date": "2026-12-10",
-  "sha256": "b8b97352158c13c11db3972fc705d13a852198cb68403fcaa217c967a0272df6",
-  "size": 2444827,
-  "sig": "30096AE3AC800AB17864DD82563081EC700053D4121D92214867A1B0F9D9BD18C9E88F0327300D7CD5360F5897FF6C768899B518F76709F19B9E76C372621F55",
-  "notes_ar": "العمل من البيت أو فرع آخر عبر الإنترنت برمز دعوة من الجهاز الرئيسي (مشفّر من طرف لطرف). الاتصال صار بالترتيب: الإنترنت أولاً، ثم الشبكة المحلية تلقائياً إن انقطع، ثم العمل بلا اتصال. البيانات تُحفظ في قاعدة بيانات على الجهاز مع نسخ احتياطية داخلية أكثر. تطبيق أندرويد ينضم برمز الدعوة.",
-  "notes_en": "Work from home or another branch over the internet with an invite code from the main computer (end-to-end encrypted). Connection order is now internet first, then the local network automatically, then offline. Data is stored in an on-device database with more internal backups. The Android app joins with an invite code.",
+  "version": "3.0",
+  "build": "2026-12-12",
+  "date": "2026-12-12",
+  "sha256": "f46408e4caf1594e81d426dd2b6b3d193316834901345d93b99e17557bc3c324",
+  "size": 13055813,
+  "sig": "3A1C50D542E79DC1B7B2A331CD13563913FBEB2C7D1688359BEFF3B000C0AA52490074CBBDBB36FD7DE663AA2530BF95A9A78029879049E178A7724498CA3DFE",
+  "notes_ar": "إصدار النضج: أوامر بيع وأذون تسليم قبل الفاتورة، تكلفة حقيقية للأطقم والإنتاج، مطابقة البنك، إهلاك يلحق الأشهر، رواتب من الحضور واعتماد الإجازات، إقفال سنة بقيد، شبكة مقاسات وألوان في الفاتورة، كشف حساب بالعملة الثانية، المساعد سند، والدليل المرئي بالصوت.",
+  "notes_en": "Maturity release: sales orders and delivery notes before invoicing, real cost for kits and production, bank reconciliation, depreciation catch-up, payroll from attendance and leave approval, year-end close with an entry, size/colour grid in the invoice, second-currency statement, the Sanad assistant and a narrated video guide.",
   "file": "ASAS_Books.html"
 }
