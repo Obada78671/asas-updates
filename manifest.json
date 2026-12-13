@@ -1,11 +1,11 @@
 {
-  "version": "3.3",
+  "version": "3.4",
   "build": "2026-12-13",
   "date": "2026-12-13",
-  "sha256": "1c91d58a2f93a799a7e04c1a2032b18c4d1e693fca6c4f287ca4fccc0548d13c",
-  "size": 13918956,
-  "sig": "69DB2F5C5546E501BE47679D2361AA7B1BCF4BB5BE54067B20ADDEFA4F0893B50B83D16FC9FBED7005852AB7059D2DE0F86442D29504529931E73842835F31CE",
-  "notes_ar": "معالج سلاسل العمل للبيع والمرتجعات والمشتريات؛ أمر شراء تلقائي للعقود؛ مواصفات البنود وإرفاق العقد الورقي؛ أجرة المشال والتوصيل بنوداً؛ مصمّم العقد؛ نوع الدفع في العقد؛ رقم الوثيقة الورقية وهاتف ثانٍ وعنوان مفصّل؛ تطبيقات على نمط أودو وواجهة أهدأ",
-  "notes_en": "Workflow wizard for sales, returns and purchases; automatic purchase orders from contracts; line specs and paper contract attachment; carrying and delivery fee lines; contract designer; contract payment type; paper document no., second phone, detailed address; Odoo-style apps and a calmer interface",
+  "sha256": "b27e306641324d20d66abd2bd222e19aff5b990d9cf20dd5bac2127f815c4bab",
+  "size": 14066233,
+  "sig": "86E3F8BD6D292DB485AC878008FA55E190E4D5F27B9633ED7CBA6A7A49AE67DE9289F64F93C94F590397BF7A69005806A2E02B2334124F0271CF8B5941CE8403",
+  "notes_ar": "سلاسل العمل لكل أجزاء النظام (العقود، الرواتب، الجرد، المصروفات، الأصول، الإقفال…) مع باني كامل وسيناريوهات جاهزة وكشف التعارضات وشرح كامل لكل خطوة؛ وإصلاح رسالة التحديث",
+  "notes_en": "Workflows for every part of the system (contracts, payroll, stock count, expenses, assets, closing…) with a full builder, ready scenarios, conflict checks and a full explanation of every step; update message fix",
   "file": "ASAS_Books.html"
 }
