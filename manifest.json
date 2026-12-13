@@ -1,11 +1,11 @@
 {
-  "version": "3.0",
-  "build": "2026-12-12",
-  "date": "2026-12-12",
-  "sha256": "f46408e4caf1594e81d426dd2b6b3d193316834901345d93b99e17557bc3c324",
-  "size": 13055813,
-  "sig": "3A1C50D542E79DC1B7B2A331CD13563913FBEB2C7D1688359BEFF3B000C0AA52490074CBBDBB36FD7DE663AA2530BF95A9A78029879049E178A7724498CA3DFE",
-  "notes_ar": "إصدار النضج: أوامر بيع وأذون تسليم قبل الفاتورة، تكلفة حقيقية للأطقم والإنتاج، مطابقة البنك، إهلاك يلحق الأشهر، رواتب من الحضور واعتماد الإجازات، إقفال سنة بقيد، شبكة مقاسات وألوان في الفاتورة، كشف حساب بالعملة الثانية، المساعد سند، والدليل المرئي بالصوت.",
-  "notes_en": "Maturity release: sales orders and delivery notes before invoicing, real cost for kits and production, bank reconciliation, depreciation catch-up, payroll from attendance and leave approval, year-end close with an entry, size/colour grid in the invoice, second-currency statement, the Sanad assistant and a narrated video guide.",
+  "version": "3.1",
+  "build": "2026-12-13",
+  "date": "2026-12-13",
+  "sha256": "ef53addcaf5cf6537493c0be5556b4a901e5bf88ada5a144b0ff6b7cda55b24a",
+  "size": 13185325,
+  "sig": "2F8487806BC1F3DCD57EEA016286E2CE6496E668339C6776A52EEC1FF77D9A147E6D9BA6B943242A94DA355619C9A9348DD4D45A1B399B966817D68E2215A1A3",
+  "notes_ar": "النظام صار تطبيقات: كل تطبيق فيه أقسام ووحدات، وشاشة لكل التطبيقات. الأدوات تُفتح داخل تطبيقها. تعدّد الشركات والفروع. إصلاحات في رسائل النماذج.",
+  "notes_en": "The system is now organised as apps, each with sections and units, plus an all-apps launcher. Tools open inside their app. Multiple companies and branches. Form message fixes.",
   "file": "ASAS_Books.html"
 }
