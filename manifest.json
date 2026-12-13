@@ -1,11 +1,11 @@
 {
-  "version": "3.1",
+  "version": "3.2",
   "build": "2026-12-13",
   "date": "2026-12-13",
-  "sha256": "ef53addcaf5cf6537493c0be5556b4a901e5bf88ada5a144b0ff6b7cda55b24a",
-  "size": 13185325,
-  "sig": "2F8487806BC1F3DCD57EEA016286E2CE6496E668339C6776A52EEC1FF77D9A147E6D9BA6B943242A94DA355619C9A9348DD4D45A1B399B966817D68E2215A1A3",
-  "notes_ar": "النظام صار تطبيقات: كل تطبيق فيه أقسام ووحدات، وشاشة لكل التطبيقات. الأدوات تُفتح داخل تطبيقها. تعدّد الشركات والفروع. إصلاحات في رسائل النماذج.",
-  "notes_en": "The system is now organised as apps, each with sections and units, plus an all-apps launcher. Tools open inside their app. Multiple companies and branches. Form message fixes.",
+  "sha256": "4ea10b94a38c8978ea12caf520f79bc0cc1ba35f4ddd53571fe5f19a42502799",
+  "size": 13575890,
+  "sig": "E40597147CB1F70FAA9DF574AA7C7A49271786F841779521C50B4A2D80EB61D02EB739FEB65720B86A3661283A3BFEF10143D9964F328061F624E237FDBF18E2",
+  "notes_ar": "كل التطبيقات صارت أنضج: قواعد أتمتة عامة وواجهة برمجية وWebhook، حلول للقطاعات (صيدلية، مطعم، صيانة، إيجار، مدارس، محروقات)، CRM ومواعيد وخدمات وتصنيع وموارد بشرية أعمق، مقاولات بجدول زمني ومسار حرج، أسطول، مواقع المخزون وتتبّع التشغيلات وطريقة FIFO اختيارية، دفعات مقدّمة وعمولات بشرائح، اعتماد أوامر الشراء، مراكز تكلفة وموازنات وتدفقات نقدية وضرائب مقتطعة وقوائم موحّدة، تقرير محوري، أدوار مخصّصة لكل تطبيق، مساعدة وجولة لكل تطبيق، وكفيل العقد ورسوم التأخير.",
+  "notes_en": "Every app is more mature: general automation rules, local API and webhooks, sector solutions (pharmacy, restaurant, repairs, rentals, schools, fuel), deeper CRM, services, manufacturing and HR, contracting with schedule and critical path, fleet, bin locations, lot tracing and optional FIFO, advance invoices and tiered commissions, PO approvals, cost centres, budgets, cash flow, withholding tax and consolidation, pivot reports, custom roles per app, in-app help and tours, contract guarantor and late fees.",
   "file": "ASAS_Books.html"
 }
