@@ -1,11 +1,11 @@
 {
-  "version": "3.6",
+  "version": "3.6.1",
   "build": "2026-12-14",
   "date": "2026-12-14",
-  "sha256": "bd5626037ee437a85319edf1899a20f6e5713be59dcc99dd52ccc541f6bce11c",
-  "size": 14198970,
-  "sig": "8D04624C0F35F38439326F993BD4272C0F0E74CC2C711D771656345CB44BB1500AA53FABDDABFF8A78C99D1B4835909D6A659D7B00EC74847A069417A62A75AF",
-  "notes_ar": "تخصيص حقول كل استمارة (البيع والشراء والمرتجعات والعقد والسندات والجهات والأصناف والموظفين) مع مراجعة أثر كل حقل؛ إعدادات المستندات (المستودع والدفع والصندوق والعملة) بفحص التعارض؛ العملة الأساسية في الإعدادات؛ صقل شامل: حالات فارغة واضحة، أسماء الحسابات بدل الرموز، مطبوعات موحّدة الهوامش وأرقام الصفحات، استجابة الأزرار",
-  "notes_en": "Customise the fields of every form (sales, purchases, returns, contract, vouchers, parties, items, employees) with an impact review per field; document settings (warehouse, payment, cash box, currency) with conflict checks; base currency in Settings; wide polish: clear empty states, account names instead of codes, consistent printout margins and page numbers, responsive buttons",
+  "sha256": "d8d1623f00af2934fd595fac8d6ab5578fd8df8f7020e26820d9c3dfac55c89b",
+  "size": 14201437,
+  "sig": "1A5B8FDB576FBE9D6EE42222F8E231C46E3BEED29E72F03A1249B00DE451CEAF2BCB182C11DF9432D89C91AF0F0EDCAAEB35FA5F3CE59F5591D1A89DD976341B",
+  "notes_ar": "تقرير تلقائي عن التثبيت ومشاكل التشغيل على سطح المكتب لتصل المساعدة أسرع",
+  "notes_en": "Automatic install and startup problem report on desktop so help arrives faster",
   "file": "ASAS_Books.html"
 }

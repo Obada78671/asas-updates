@@ -16927,7 +16927,7 @@ async function aesDecrypt(key, obj){ const pt=await crypto.subtle.decrypt({name:
 async function sha256Hex(str){ const h=await crypto.subtle.digest('SHA-256', enc.encode(str)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
 /* ---------- إصدار المنتج (لتمييز أحدث نسخة عند التوزيع) ---------- */
-const APP_VERSION='3.6';
+const APP_VERSION='3.6.1';
 const APP_BUILD='2026-12-14';
 /* ---------- ترخيص الجهاز الإجباري (مستقل عن الأمان) ---------- */
 const LIC_KEY='contracting_license_v1';
@@ -32641,7 +32641,27 @@ p1Wrap('dcRender',f=>function(){ const r=f.apply(this,arguments); try{ const m=$
 /* تعارض للمراجعة العامة: حقل مطفأ تحتاجه إعدادات أخرى */
 p1Wrap('dcIssues',f=>function(){ const I=f.apply(this,arguments); try{ Object.keys(FZ_DOCS).forEach(doc=>fzDocF(doc).forEach(x=>{ const s=fzState(doc,x.k); if(s.off&&s.need) I.push({lv:'w',doc,f:'fz:'+x.k,t:fzL(FZ_DOCS[doc].l)+' · '+fzL(x.l)+': '+fzL(['مطفأ لكنه يبقى ظاهراً: ','off but stays visible: '])+fzL(s.need),fixes:[]}); })); }catch(e){} return I; });
 
+/* ===== ASAS INSTALL REPORT — تقرير التثبيت إلى البائع (2026-12-14) =====
+   على سطح المكتب: بعد كل تثبيت جديد، أو عند مشكلة جديدة في البرنامج نفسه (تعطل رسوم، نافذة لم تُرسم، استثناء في العملية الرئيسية)،
+   يُرسل نص قصير عبر قناة سجل الأخطاء (type:'log') إلى بوت البائع: نسخة ويندوز والمعمارية وسجل المثبّت ونتيجة الفحص الذاتي.
+   بلا بيانات محاسبية. يتبع إيقاف «الدعم الفني» وإيقاف البائع عن بُعد (elog)، ويعمل في النسخة الموقّعة فقط (elogLive).
+   مرة واحدة لكل تثبيت، ومرة في اليوم على الأكثر للمشاكل (العلامة تُحفظ في سطح المكتب بعد نجاح الإرسال فقط). */
+let IRP_BUSY=false;
+async function irpSend(){ if(IRP_BUSY||!DESK||typeof DESK.installReport!=='function') return 'none';
+  try{ if(!elogLive()) return 'off'; const o=elogGet(); if(o.off||remoteOff('elog')) return 'off'; if(typeof navigator!=='undefined'&&navigator.onLine===false) return 'skip'; }catch(e){ return 'off'; }
+  IRP_BUSY=true;
+  try{ const r=await DESK.installReport(); if(!r||!r.text) return 'none';
+    const subj={install:['تثبيت جديد','New installation'],problem:['مشكلة على جهاز عميل','Problem on a customer PC'],first:['أول تشغيل','First start']}[r.kind]||['تقرير التثبيت','Install report'];
+    const rep={ id:'R-I'+Date.now().toString(36)+Math.random().toString(36).slice(2,8), type:'log', prio:'', subject:subj[0]+' / '+subj[1],
+      details:String(r.text).slice(0,3500), contact:'', company:(typeof settings!=='undefined'&&settings.company)||'', lang:(typeof settings!=='undefined'&&settings.lang)||'ar',
+      tech:(()=>{ try{ return 'ASAS Books v'+APP_VERSION+' ('+APP_BUILD+') · desktop\n'+navigator.userAgent; }catch(e){ return ''; } })() };
+    const res=await fbPost(rep); if(res==='retry'||res==='bad') return res;
+    await DESK.installReportDone(r.mark); return 'sent';
+  }catch(e){ return 'err'; } finally{ IRP_BUSY=false; } }
+/* بعد الإقلاع بدقيقة (بعد أن يستقر البرنامج)، ثم كل 6 ساعات */
+if(typeof window!=='undefined'&&DESK){ setTimeout(()=>{ irpSend(); setInterval(irpSend,6*3600e3); },60e3); }
+
 </script>
-<script id="asasInt">const APP_INTEGRITY={sha256:'f889319b56dd09af0e170083af93f8ff7dd74f1d69d2eba8b237b303dd554784',sig:'B8F422DEFD306DF93834268ACCCA0FAA208E52597B693629254A8B626B0A5FBAA2FD9BB5949A1871B5ADB3CFBCC450C4ABF0C801097E817F0FC4C2826D6977A6'};</script>
+<script id="asasInt">const APP_INTEGRITY={sha256:'dd379a3413cced5945478e9e74e2930f97f42b28384acbf35572980dbb288423',sig:'1984FB6EC9EFB72764366441E3412A01754B123E3472603E6329AA7BB0F5C003ABB8D57AE439AD9515B0287C34CF51C127557F3C9FCB73CBFC605D0AB3548EE9'};</script>
 </body>
 </html>
