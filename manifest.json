@@ -1,11 +1,11 @@
 {
-  "version": "3.4",
-  "build": "2026-12-13",
-  "date": "2026-12-13",
-  "sha256": "b27e306641324d20d66abd2bd222e19aff5b990d9cf20dd5bac2127f815c4bab",
-  "size": 14066233,
-  "sig": "86E3F8BD6D292DB485AC878008FA55E190E4D5F27B9633ED7CBA6A7A49AE67DE9289F64F93C94F590397BF7A69005806A2E02B2334124F0271CF8B5941CE8403",
-  "notes_ar": "سلاسل العمل لكل أجزاء النظام (العقود، الرواتب، الجرد، المصروفات، الأصول، الإقفال…) مع باني كامل وسيناريوهات جاهزة وكشف التعارضات وشرح كامل لكل خطوة؛ وإصلاح رسالة التحديث",
-  "notes_en": "Workflows for every part of the system (contracts, payroll, stock count, expenses, assets, closing…) with a full builder, ready scenarios, conflict checks and a full explanation of every step; update message fix",
+  "version": "3.5",
+  "build": "2026-12-14",
+  "date": "2026-12-14",
+  "sha256": "2f42f283200d0a9742b4ec44561d1e626353557d41e2486c2ca88c4c5c83bcb4",
+  "size": 14074962,
+  "sig": "50F63B2E0DD553B07C3B5871540D516169F49C4D46F580A7FA540052A281F6313312A7B04E9E52A88F6BCA50F42DA2753D17EB1EF7BD783EEB90127121905D5D",
+  "notes_ar": "شريط جانبي منظّم: التطبيقات المثبّتة فقط مجمّعة بالعائلة بدل كل الأيقونات، مع تثبيت وإزالة وبحث في صفحة التطبيقات",
+  "notes_en": "Organised sidebar: only pinned apps grouped by family instead of every icon, with pin, unpin and search on the apps page",
   "file": "ASAS_Books.html"
 }

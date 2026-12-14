@@ -4779,6 +4779,26 @@ html[dir=ltr] .fw-bar{transform:translate(-50%,140%)} html[dir=ltr] .fw-bar.show
 .fwb-row .fwb-mv{width:var(--ctl-sm);height:var(--ctl-sm);flex:0 0 auto}
 .fwb-row.on{padding-block:var(--sp-2)}
 
+/* ===== الشريط الجانبي المنظّم ===== */
+#secRail .rpin-fsep{display:block;width:18px;height:1px;background:var(--line);margin:var(--sp-1) auto;opacity:.8}
+#secRail .srail-btn.rpin-temp{opacity:.85;outline:1px dashed var(--line);outline-offset:-4px}
+#secRail .srail-btn.rpin-edit{color:var(--muted)}
+#secRail .srail-btn.rpin-edit .ic{width:var(--ic-md);height:var(--ic-md)}
+.rpin-bar{display:flex;flex-direction:column;gap:var(--sp-3);margin-bottom:var(--sp-4)}
+.rpin-search{display:flex;align-items:center;gap:var(--sp-2);border:1px solid var(--line);border-radius:var(--rad-md);padding:0 var(--sp-3);background:var(--card);max-width:420px}
+.rpin-search .ic{width:var(--ic-sm);height:var(--ic-sm);color:var(--muted)}
+.rpin-search input{border:0;background:transparent;flex:1;height:var(--ctl-md);min-height:var(--ctl-md);padding:0;box-shadow:none}
+.rpin-pins{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.rpin-lab{font-size:var(--fs-12);color:var(--muted)}
+.rpin-chip{display:inline-flex;align-items:center;gap:var(--sp-1);padding:2px 4px 2px var(--sp-2);border-radius:var(--rad-full);background:var(--fam-soft,var(--primary-soft));color:var(--fam-text,var(--ink));font-size:var(--fs-12);font-weight:var(--fw-semibold)}
+.rpin-chip>.ic{width:var(--ic-sm);height:var(--ic-sm)}
+.rpin-x{border:0;background:transparent;color:inherit;width:24px;height:24px;border-radius:var(--rad-full);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.rpin-x:hover,.rpin-x:focus-visible{background:var(--n-100)}
+.rpin-x .ic{width:var(--ic-xs);height:var(--ic-xs)}
+.rpin-pins select{width:auto;height:var(--ctl-sm);min-height:var(--ctl-sm);padding-block:0;font-size:var(--fs-12)}
+#appsGrid .app-tile[hidden],#appsGrid .fam-head[hidden]{display:none}
+@media (max-width:900px){ .rpin-x{width:40px;height:40px} .rpin-pins select{height:var(--ctl-md);min-height:var(--ctl-md)} .rpin-pins .btn-text{min-height:40px} }
+
 </style>
 </head>
 <body>
@@ -16734,8 +16754,8 @@ async function aesDecrypt(key, obj){ const pt=await crypto.subtle.decrypt({name:
 async function sha256Hex(str){ const h=await crypto.subtle.digest('SHA-256', enc.encode(str)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
 /* ---------- إصدار المنتج (لتمييز أحدث نسخة عند التوزيع) ---------- */
-const APP_VERSION='3.4';
-const APP_BUILD='2026-12-13';
+const APP_VERSION='3.5';
+const APP_BUILD='2026-12-14';
 /* ---------- ترخيص الجهاز الإجباري (مستقل عن الأمان) ---------- */
 const LIC_KEY='contracting_license_v1';
 const LICENSE_REQUIRED=true;  // اجعلها false لتعطيل الترخيص الإجباري
@@ -31778,7 +31798,46 @@ p1Wrap('fwBuilderHTML',f=>function(){ const h=f.apply(this,arguments); const L=F
 (function(){ const add=()=>{ const sym=document.querySelector('svg symbol[id^="i-"]'); if(!sym) return; const sp=sym.parentNode; const mk=(id,d)=>{ if(document.getElementById(id)) return; const s=document.createElementNS('http://www.w3.org/2000/svg','symbol'); s.id=id; s.setAttribute('viewBox','0 0 24 24'); s.innerHTML=`<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>`; sp.appendChild(s); };
   mk('i-chevron-up','M6 15l6-6 6 6'); mk('i-chevron-down','M6 9l6 6 6-6'); }; if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',add); else add(); })();
 
+/* ===== الشريط الجانبي المنظّم (2026-12-14) =====
+   بدل 20 أيقونة: «التطبيقات» + اللوحة + التطبيقات المثبّتة فقط (حتى RPIN_MAX)، مجمّعة بعائلاتها مع فاصل رفيع بين العائلات،
+   والتطبيق المفتوح يظهر مؤقتاً إن لم يكن مثبّتاً. التثبيت آلي حسب الاستعمال (shAppHits) أو يدوي لكل جهاز (uiPref railPins).
+   الإدارة من صفحة «التطبيقات» (شريط #rpinBar: المثبّت، ثبّت تطبيقاً، تلقائي) مع بحث في التطبيقات. لا شيء يُحذف من النظام. */
+const RPIN_MAX=7, RPIN_AUTO=6;
+const RPIN_DEF=['sales','pos','purchase','inventory','accounting','contracts','crm','hr','services','projects','reports'];
+const RPIN_FAM=['sell','supply','money','people','work','ind','insight','sys'];
+function rpinAvail(){ return appList().filter(a=>!(typeof nrCur==='function'&&nrCur()&&typeof nrMode==='function'&&nrMode(a.k)==='n')); }
+function rpinManual(){ return Array.isArray(uiPrefs().railPins); }
+function rpinAuto(){ const av=rpinAvail().map(a=>a.k), h=typeof shAppHits==='function'?shAppHits():{};
+  const used=av.filter(k=>(h[k]||0)>0).sort((x,y)=>(h[y]||0)-(h[x]||0)); const L=used.slice(0,RPIN_AUTO);
+  RPIN_DEF.concat(av).forEach(k=>{ if(L.length<RPIN_AUTO&&av.includes(k)&&!L.includes(k)) L.push(k); }); return L; }
+function rpinList(){ const av=new Set(rpinAvail().map(a=>a.k)); const p=uiPrefs().railPins; return Array.isArray(p)?p.filter(k=>av.has(k)):rpinAuto(); }
+function rpinFamIx(k){ const f=typeof famOf==='function'?famOf(k):''; const i=RPIN_FAM.indexOf(f); return i<0?99:i; }
+function rpinRefresh(){ try{ renderRail(); }catch(e){} try{ if(activePage()==='apps') appsRender(); }catch(e){} }
+function rpinToggle(k){ let L=rpinList().slice(); if(L.includes(k)) L=L.filter(x=>x!==k); else { if(L.length>=RPIN_MAX) return toast(coL('الحد {n} تطبيقات في الشريط؛ ألغِ تثبيت واحد أولاً.','Up to {n} apps in the sidebar; unpin one first.').replace('{n}',RPIN_MAX),'info'); L.push(k); }
+  setUiPref('railPins',L); rpinRefresh(); }
+function rpinAutoSet(){ setUiPref('railPins',undefined); rpinRefresh(); toast(coL('الشريط يتبع استعمالك الآن.','The sidebar now follows your usage.'),'success'); }
+p1Wrap('renderRail',f=>function(){ const r=f.apply(this,arguments); try{ const el=$('secRail'); if(!el) return r; const sep=el.querySelector('.srail-sep'); if(!sep) return r;
+  el.querySelectorAll('.srail-btn[data-sec]').forEach(b=>{ if(b.dataset.sec!=='apps'&&b.dataset.sec!=='home') b.remove(); }); el.querySelectorAll('.rpin-fsep,.rpin-edit').forEach(x=>x.remove());
+  const cur=appOfPage(activePage()), av=rpinAvail(), byK={}; av.forEach(a=>byK[a.k]=a); const pins=rpinList(); const list=pins.filter(k=>byK[k]); const temp=cur&&byK[cur]&&!list.includes(cur)?cur:'';
+  if(temp) list.push(temp); list.sort((x,y)=>rpinFamIx(x)-rpinFamIx(y)||pins.indexOf(x)-pins.indexOf(y));
+  let h='', last=''; list.forEach(k=>{ const a=byK[k], fm=typeof famOf==='function'?famOf(k):''; if(last&&fm!==last) h+='<span class="rpin-fsep" aria-hidden="true"></span>'; last=fm; const lab=apL(a.l)+(k===temp?coL(' (مفتوح الآن)',' (open now)'):'');
+    h+=`<button class="srail-btn${k===cur?' on':''}${k===temp?' rpin-temp':''}" data-sec="${esc(k)}"${fm?` data-fam="${fm}"`:''} data-tip="${esc(lab)}" aria-label="${esc(lab)}" onclick="appGo('${k}')"><svg class="ic"><use href="#i-${a.ic}"/></svg></button>`; });
+  h+=`<button class="srail-btn rpin-edit" data-tip="${esc(coL('تخصيص الشريط','Customise the sidebar'))}" aria-label="${esc(coL('تخصيص الشريط','Customise the sidebar'))}" onclick="go('apps');setTimeout(()=>{const s=$('rpinAdd');if(s)s.focus();},150)"><svg class="ic"><use href="#i-plus"/></svg></button>`;
+  sep.insertAdjacentHTML('afterend',h); const ab=el.querySelector('.srail-btn[data-sec="apps"]'); if(ab){ const t=coL('التطبيقات','Apps')+' ('+av.length+')'; ab.dataset.tip=t; ab.setAttribute('aria-label',t); }
+  try{ if(typeof p5RailBadges==='function') p5RailBadges(); }catch(e){} }catch(e){ console.warn('rpin',e); } return r; });
+/* صفحة التطبيقات: إدارة الشريط + بحث */
+p1Wrap('appsRender',f=>function(){ const r=f.apply(this,arguments); try{ const g=$('appsGrid'); if(!g) return r; let bar=$('rpinBar'); if(!bar){ bar=document.createElement('div'); bar.id='rpinBar'; bar.className='rpin-bar'; g.parentNode.insertBefore(bar,g); }
+  const av=rpinAvail(), byK={}; av.forEach(a=>byK[a.k]=a); const pins=rpinList(), man=rpinManual(); const q=(($('rpinQ')||{}).value)||'';
+  bar.innerHTML=`<div class="rpin-search"><svg class="ic"><use href="#i-search"/></svg><input type="search" id="rpinQ" value="${esc(q)}" placeholder="${esc(coL('ابحث عن تطبيق…','Search apps…'))}" aria-label="${esc(coL('ابحث عن تطبيق','Search apps'))}" oninput="rpinFilter(this.value)"></div>
+   <div class="rpin-pins"><span class="rpin-lab">${esc(man?coL('في الشريط الجانبي (اخترتها):','In the sidebar (your choice):'):coL('في الشريط الجانبي (حسب استعمالك):','In the sidebar (by your usage):'))}</span>
+    ${pins.map(k=>`<span class="rpin-chip" data-fam="${typeof famOf==='function'?famOf(k):''}"><svg class="ic"><use href="#i-${byK[k].ic}"/></svg>${esc(apL(byK[k].l))}<button type="button" class="rpin-x" data-k="${k}" aria-label="${esc(coL('أزل من الشريط: ','Unpin: ')+apL(byK[k].l))}" onclick="rpinToggle('${k}')"><svg class="ic"><use href="#i-x"/></svg></button></span>`).join('')}
+    ${pins.length<RPIN_MAX?`<select id="rpinAdd" aria-label="${esc(coL('ثبّت تطبيقاً في الشريط','Pin an app'))}" onchange="if(this.value)rpinToggle(this.value)"><option value="">${esc(coL('+ ثبّت تطبيقاً','+ Pin an app'))}</option>${av.filter(a=>!pins.includes(a.k)).map(a=>`<option value="${a.k}">${esc(apL(a.l))}</option>`).join('')}</select>`:''}
+    ${man?`<button type="button" class="btn-text" onclick="rpinAutoSet()">${esc(coL('اجعله تلقائياً','Make it automatic'))}</button>`:''}</div>`;
+  if(q) rpinFilter(q); }catch(e){ console.warn('rpin',e); } return r; });
+function rpinFilter(q){ const n=arNorm(String(q||'')).trim(); const g=$('appsGrid'); if(!g) return; g.querySelectorAll('.app-tile[data-app]').forEach(t=>{ t.hidden=!!n&&!arNorm(t.textContent).includes(n); });
+  g.querySelectorAll('.fam-head').forEach(h=>{ let x=h.nextElementSibling, any=false; while(x&&!x.classList.contains('fam-head')){ if(x.classList.contains('app-tile')&&!x.hidden) any=true; x=x.nextElementSibling; } h.hidden=!any; }); }
+
 </script>
-<script id="asasInt">const APP_INTEGRITY={sha256:'e37dd2c54d6f53ee6adf663bd4df7d29b7a6a4ff4e674be026a143f6c95ae20b',sig:'84564BA23F29BF850E547DC2EEF7B94BF38AEB3AD55E4DD7B994F2701FD8AD1709FCEF75088EDFFF13B24EDDF7E843BCFAF295C6F40E6FDBFCE841EDB3E0BEB9'};</script>
+<script id="asasInt">const APP_INTEGRITY={sha256:'7edfbabfd9b809a07cb2362d1962296ee8c9c1a2b2117401841f2b3ee4c44535',sig:'DFA3C3212288A388206E865492E3618DF34B54C3F8BD5A094F5D43EB0897D0C610C619C31B911A3ECCFF27B9C92B990CB1CFBBB18DD874EFBF50B5C2D98EDB36'};</script>
 </body>
 </html>
