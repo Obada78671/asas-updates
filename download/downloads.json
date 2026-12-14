@@ -7,24 +7,24 @@
       "k": "web",
       "name": "ASAS_Books_Online_Setup.exe",
       "version": "3.6.1",
-      "size": 657332,
-      "sha256": "56bb2f0fabd0612f101c65ae5dd7a5231259a27cf669dd087f7a69d3212b115f",
+      "size": 657324,
+      "sha256": "4e894a593019d7cec022501cbf21b2132efb2133f9916aa8826f4395a1e82a6b",
       "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.6.1/ASAS_Books_Online_Setup.exe"
     },
     {
       "k": "pkg",
       "name": "ASAS_Books_package_x64.nsis.7z",
       "version": "3.6.1",
-      "size": 129617663,
-      "sha256": "891aeaa9e8d98ee0a01d3e06038e0ec7777fe8d1a9c79a8bd4c66f0b7c012798",
+      "size": 129620629,
+      "sha256": "55f2ee380ee1e0055957dccbe7847f678968233486a469442c340eaeef107463",
       "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.6.1/ASAS_Books_package_x64.nsis.7z"
     },
     {
       "k": "win",
       "name": "ASAS_Books_Setup_3.6.1.exe",
       "version": "3.6.1",
-      "size": 130034303,
-      "sha256": "c9007ec922a46d8296841b83151858dd84c391c084d1c25cf3e95c58ace5a61a",
+      "size": 130037790,
+      "sha256": "b7dc65c87844cb956a2188e2adfc76956d7843ab9f481c173d6b5e722a0d8893",
       "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.6.1/ASAS_Books_Setup_3.6.1.exe"
     },
     {
