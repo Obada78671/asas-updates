@@ -1,11 +1,11 @@
 {
-  "version": "3.6.1",
+  "version": "3.7",
   "build": "2026-12-14",
   "date": "2026-12-14",
-  "sha256": "d8d1623f00af2934fd595fac8d6ab5578fd8df8f7020e26820d9c3dfac55c89b",
-  "size": 14201437,
-  "sig": "1A5B8FDB576FBE9D6EE42222F8E231C46E3BEED29E72F03A1249B00DE451CEAF2BCB182C11DF9432D89C91AF0F0EDCAAEB35FA5F3CE59F5591D1A89DD976341B",
-  "notes_ar": "تقرير تلقائي عن التثبيت ومشاكل التشغيل على سطح المكتب لتصل المساعدة أسرع",
-  "notes_en": "Automatic install and startup problem report on desktop so help arrives faster",
+  "sha256": "d9699a7a5a63b2962b228a944597d2495468b9a17c15aa487a083a925d383b06",
+  "size": 14970911,
+  "sig": "222F33F72A648EEE77142CA9217D3AACAF2BC29DE0EA4E7AA2A0B08197053864D395D18B204BD6A76A2C147BF9212E6B9E2B209789156BD37969EC57FEFE95E8",
+  "notes_ar": "دفعات العقد كل عدد من الأيام، وقائمة الأصناف تظهر عند النقر على حقل الصنف، وإضافة صنف جديد من سطر العقد أو الفاتورة، وشجرة المواد في نافذة الصنف، وتصميم خاص لكل نوع من المستندات، وتبويبات داخل البرنامج، وسند يفهم الكلمة الواحدة، وسؤال «كيف تعرّف علينا؟» في بطاقة الزبون، وفاتورة من أكثر من مستودع، وأسماء الحقول تتبع لغة الواجهة، وكلمة «دفعات» بدل «أقساط».",
+  "notes_en": "Contract payments every N days, item list on focus, add a new item from a contract or invoice line, items tree in the item window, a distinct design for each document type, in-app tabs, Sanad understands a single word, a how-did-you-hear question on the customer card, multi-warehouse invoices, field labels follow the interface language.",
   "file": "ASAS_Books.html"
 }
