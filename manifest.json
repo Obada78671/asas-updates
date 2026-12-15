@@ -1,11 +1,11 @@
 {
-  "version": "3.8",
+  "version": "3.9",
   "build": "2026-12-15",
   "date": "2026-12-15",
-  "sha256": "f6f3b57ae310dc9295ead02dd0f8636333524f4375dfb866d56843f24430c70d",
-  "size": 14992994,
-  "sig": "EE504D5746829F080E7F8B7D98349CFBD4478A1972A500D0F08F7F46803A741C0A68BDA07DAEAB3E7125B036515E6BA6EA3BBB5EBA1D019AE9B4EFB09154DE0A",
-  "notes_ar": "جولة تفتيش بصرية على كل النظام: تصحيح مبالغ فواتير الدولار في التقارير (كانت تُحسب مرتين)، اسم المنشأة في المطبوعات والرسائل، تحسين العرض على الهاتف والتابلت والوضع الداكن، أسماء عربية في سجل التدقيق، وشاشات لوحدات الاستيراد والتصدير.",
-  "notes_en": "Visual inspection of the whole system: dollar invoices no longer double-counted in reports, company name restored on printouts and messages, phone/tablet/dark-mode layout fixes, readable audit log labels, and screens for the import/export units.",
+  "sha256": "5983d32a39787efa86d531198eb9665c77dffaf7cb0ee16720031e24502d4041",
+  "size": 15005117,
+  "sig": "55DF5341CC62FC8186ED3865D1FA41331B07274FD156A5B117F720CA01C7B9F08139859AE60FE502D41EC900DD2F5658B2814F853FE775F5C86BC8FB742CBDD9",
+  "notes_ar": "التحديث لا يتوقف بعد الآن: يُنزَّل في الخلفية ويكمل من حيث توقف بعد أي انقطاع، مع شريط تقدّم حقيقي. وبرنامج سطح المكتب صار يحدّث نفسه.",
+  "notes_en": "Updates no longer stall: they download in the background and resume after any interruption, with a real progress bar. The desktop app now updates itself too.",
   "file": "ASAS_Books.html"
 }

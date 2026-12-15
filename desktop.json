@@ -1,0 +1,35 @@
+{
+  "app": "asas-desktop",
+  "version": "3.9.0",
+  "tag": "v3.9",
+  "files": [
+    {
+      "os": "mac",
+      "arch": "arm64",
+      "name": "ASAS_Books_3.9.0_mac_arm64.dmg",
+      "size": 128432256,
+      "sha256": "4dfddcf8bdb5ad0d4b1ce7aa768c1289c726a3d8990b70150901b03ccb1e426a",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.9/ASAS_Books_3.9.0_mac_arm64.dmg"
+    },
+    {
+      "os": "mac",
+      "arch": "x64",
+      "name": "ASAS_Books_3.9.0_mac_x64.dmg",
+      "size": 135902664,
+      "sha256": "0f29608b1dea881a8a7db25e7f821e998d5760d2bf6e7b38f597462747274c60",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.9/ASAS_Books_3.9.0_mac_x64.dmg"
+    },
+    {
+      "os": "win",
+      "arch": "x64",
+      "name": "ASAS_Books_Setup_3.9.0.exe",
+      "size": 130240531,
+      "sha256": "6a0a3218bd767d38efce1af193f8fd29503420f9336ef0ef05c7f97a3d5c0c49",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.9/ASAS_Books_Setup_3.9.0.exe"
+    }
+  ],
+  "notes_ar": "تحديث لا يتوقف: يُنزَّل في الخلفية ويكمل بعد أي انقطاع، والبرنامج يحدّث نفسه.",
+  "notes_en": "Updates that never stall: background download that resumes after any interruption; the app updates itself.",
+  "date": "2026-12-15",
+  "sig": "8d2b92049211b060054aea34c6a45fa53387b5b47c8c0b6a3a00fb8f3d958f2eb44b27324e5bc5cc929bd71f7b6dc92f4e86041c667adab943ee3f24240bfeeb"
+}

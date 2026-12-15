@@ -5422,6 +5422,15 @@ td.num bdi,td bdi[dir=ltr]{white-space:nowrap}
 .xps-k b{font-size:var(--fs-20)} .xps-k span{color:var(--muted);font-size:var(--fs-12)}
 .xps-n{margin:0;font-size:var(--fs-12)}
 
+/* ASAS UPX — تقدّم تنزيل التحديث، وشريط تحديث برنامج سطح المكتب */
+.upx-on{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-3)}
+.upx-bar{height:8px;border-radius:var(--rad-full);background:var(--n-100,var(--line));overflow:hidden}
+.upx-bar i{display:block;height:100%;background:var(--primary,var(--navy));border-radius:inherit;transition:width var(--dur-2) var(--ease)}
+.upx-t{font-weight:600;color:var(--ink)} .upx-n{font-size:var(--fs-12);color:var(--muted)}
+.upx-shell{position:fixed;inset-inline:max(16px,var(--sal,0px));bottom:calc(16px + var(--sab,0px));margin-inline:auto;max-width:720px;z-index:var(--z-menu);display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;padding:var(--sp-3) var(--sp-4);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--rad-lg);box-shadow:var(--sh-3)}
+.upx-shell .upx-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--rad-md);background:var(--pill-soft);color:var(--ink);flex:0 0 auto}
+.upx-shell .upx-sx{flex:1 1 16rem;display:flex;flex-direction:column;gap:2px;min-width:0} .upx-shell .upx-sx span{font-size:var(--fs-12);color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -17424,7 +17433,7 @@ async function aesDecrypt(key, obj){ const pt=await crypto.subtle.decrypt({name:
 async function sha256Hex(str){ const h=await crypto.subtle.digest('SHA-256', enc.encode(str)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
 /* ---------- إصدار المنتج (لتمييز أحدث نسخة عند التوزيع) ---------- */
-const APP_VERSION='3.8';
+const APP_VERSION='3.9';
 const APP_BUILD='2026-12-15';
 /* ---------- ترخيص الجهاز الإجباري (مستقل عن الأمان) ---------- */
 const LIC_KEY='contracting_license_v1';
@@ -37367,7 +37376,84 @@ function xpsIcsOpen(){ let n=0; try{ n=(q25Ics().match(/BEGIN:VEVENT/g)||[]).len
     xpsL('مواعيد دفعات العقود والتسليمات القادمة في ملف تقويم، يُضاف إلى تقويم Google أو Outlook أو الهاتف فتصلك تذكيراتها.','Upcoming contract payments and deliveries in a calendar file you add to Google Calendar, Outlook or your phone to get reminders.'),
     [[xpsL('موعد في الملف','Events in the file'),n]],xpsL('نزّل الملف','Download the file'),'q25IcsDownload()'); }
 
+/* ===== ASAS UPX — واجهة التحديث الذي لا يتوقف، وتحديث برنامج سطح المكتب نفسه =====
+   (1) الصفحة: برنامج سطح المكتب ينزّل التحديث قطعاً في الخلفية ويكمل من حيث توقف (desktop/rdl.js). هنا نعرض التقدّم
+       الحقيقي (ما نُزّل، السرعة، الوقت الباقي، أو «الاتصال متقطع، نعيد المحاولة… ما نُزّل محفوظ») بدل دوّامة بلا نهاية،
+       والمستخدم يغلق النافذة ويتابع عمله. حين يكتمل: إن كانت النافذة مفتوحة يُعاد التحميل، وإلا إشعار بزر «طبّق الآن».
+       وإن نُزّل مسبقاً في الخلفية: «التحديث جاهز، يُطبَّق في ثوانٍ».
+   (2) برنامج سطح المكتب: حين يجهز مثبّت جديد (desktop/shell_update.js) يظهر شريط «أعد التشغيل لتثبيت التحديث».
+   برنامج سطح مكتب قديم بلا هذه القنوات (DESK.onUpd غير موجود) = السلوك القديم كما هو. */
+const UPX={p:null,shown:{},shell:null,later:false};
+function upxL(a,b){ return settings.lang==='en'?b:a; }
+function upxMB(n){ return (Math.max(0,+n||0)/1048576).toFixed(1); }
+function upxRate(b){ b=+b||0; return b>=1048576?(b/1048576).toFixed(1)+' MB/s':Math.max(1,Math.round(b/1024))+' KB/s'; }
+function upxEta(p){ const left=(+p.size||0)-(+p.got||0); if(!(p.bps>0)||left<=0) return ''; const s=Math.round(left/p.bps); return s<60?upxL('أقل من دقيقة','under a minute'):s<3600?upxL(Math.ceil(s/60)+' دقيقة تقريباً','about '+Math.ceil(s/60)+' min'):upxL('نحو '+(s/3600).toFixed(1)+' ساعة','about '+(s/3600).toFixed(1)+' h'); }
+function upxText(p){
+  const of=upxL(upxMB(p.got)+' من '+upxMB(p.size)+' ميغابايت',upxMB(p.got)+' of '+upxMB(p.size)+' MB');
+  if(p.phase==='ready'||p.phase==='done') return upxL('اكتمل التنزيل وتُحقِّق منه.','Download complete and verified.');
+  if(p.phase==='verify') return upxL('اكتمل التنزيل، نتحقق من التوقيع والبصمة…','Downloaded, verifying signature and fingerprint…');
+  if(p.phase==='wait'){ const s=Math.max(0,Math.round(((+p.retryAt||0)-Date.now())/1000)); return upxL('الاتصال متقطع. نعيد المحاولة'+(s?' خلال '+s+' ثانية':'')+'، وما نُزّل محفوظ ('+of+').','Connection interrupted. Retrying'+(s?' in '+s+' s':'')+'; what was downloaded is kept ('+of+').'); }
+  const eta=upxEta(p); return upxL('يُنزَّل التحديث: ','Downloading the update: ')+of+(p.bps?' · '+upxRate(p.bps):'')+(eta?' · '+upxL('الباقي ','left ')+eta:'');
+}
+function upxBarHTML(p){ const pc=p.size?Math.min(100,Math.floor((+p.got||0)/p.size*100)):0;
+  return `<div class="upx-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i style="width:${pc}%"></i></div><div class="upx-t">${esc(upxText(p))}</div><div class="upx-n">${esc(upxL('يمكنك إغلاق هذه النافذة ومتابعة العمل؛ التنزيل يكمل في الخلفية، حتى بعد إغلاق البرنامج.','You can close this window and keep working; the download continues in the background, even after the app is closed.'))}</div>`; }
+function upxShow(p){ UPX.p=p; const st=$('updStatus'); if(!st||!$('updateModal')||!$('updateModal').classList.contains('open')) return; if(!st.querySelector('.upx-bar')) st.innerHTML=''; st.classList.add('upx-on'); st.innerHTML=upxBarHTML(p); }
+/* نسخة التثبيت على سطح المكتب: كما كانت (نسخة احتياطية أولاً)، مع التقدّم الحقيقي وبلا إعادة تحميل مفاجئة إن أُغلقت النافذة */
+p1Wrap('deskInstallUpdate',f=>async function(m,say){
+  if(!DESK||typeof DESK.onUpd!=='function') return f.apply(this,arguments); // برنامج سطح مكتب قديم
+  try{
+    say(t('updBackingUp')); const bk=await deskBackup('before_v'+m.version, 'ASAS_'+(orgName()||'ASAS')+'_before_v'+m.version+'_'+todayISO());
+    if(deskCanBackup() && !bk){ say(''); toastErr(t('updNoBackup')); return; }
+    if(storeWritable() && SESSION && SESSION.dek) { try{ await saveEncrypted(); }catch(e){} }
+    let pre=null; try{ pre=await DESK.updState(); }catch(e){}
+    if(pre&&pre.state==='ready') say(upxL('التحديث نُزّل مسبقاً، نطبّقه الآن…','The update was already downloaded; applying it now…'));
+    else upxShow(Object.assign({phase:'connect',got:0,size:m.size||0},pre||{}));
+    const r=await DESK.installUpdate();
+    if(!r||!r.ok){ say(''); const e=r&&r.error; toastErr(t(e==='badfile'||e==='verify'?'updMismatch':e==='download'?'updDlFail':e==='notnewer'?'updLatest':'updFailed')); return; }
+    logAudit('post','settings', t('updInstalled')+': v'+APP_VERSION+' → v'+(r.version||m.version)); persist();
+    const open=$('updateModal')&&$('updateModal').classList.contains('open');
+    if(open){ say(t('updDone')); setTimeout(()=>location.reload(), 1500); }
+    else toast(upxL('التحديث '+(r.version||m.version)+' جاهز. احفظ ما تعمل عليه ثم طبّقه.','Update '+(r.version||m.version)+' is ready. Save your work, then apply it.'),'ok',60000,{acts:[{l:upxL('طبّق الآن','Apply now'),fn:()=>location.reload()}]});
+  }catch(e){ say(''); toastErr(t('updFailed')); }
+});
+/* نافذة التحديث: إن كان نُزّل في الخلفية قل ذلك، وإن كان ينزَّل الآن اعرض تقدّمه */
+p1Wrap('openUpdateModal',f=>function(){ const r=f.apply(this,arguments);
+  if(DESK&&typeof DESK.updState==='function') DESK.updState().then(s=>{ if(!s) return; const st=$('updStatus'); if(!st) return;
+    if(s.state==='ready') st.textContent=upxL('التحديث نُزّل مسبقاً في الخلفية، وتطبيقه يستغرق ثوانٍ.','The update was downloaded in the background; applying it takes seconds.');
+    else if(s.state==='downloading'||s.state==='paused') upxShow(s); }).catch(()=>{});
+  return r; });
+function upxOnUpd(p){ UPX.p=p; upxShow(p);
+  if(p.phase==='ready'&&!UPX.shown[p.version]&&!(($('updateModal')||{}).classList||{contains:()=>0}).contains('open')){ UPX.shown[p.version]=1;
+    toast(upxL('التحديث '+p.version+' نُزّل وجاهز للتثبيت، ويستغرق ثوانٍ.','Update '+p.version+' is downloaded and ready; installing takes seconds.'),'info',20000,{acts:[{l:upxL('اعرضه','Show'),fn:()=>{ try{ if(typeof UPDATE_INFO!=='undefined'&&UPDATE_INFO) openUpdateModal(); else deskCheckUpdate(true); }catch(e){} }}]}); } }
+/* --- برنامج سطح المكتب نفسه --- */
+function upxShellBar(s){
+  let b=$('upxShell'); if(!s||s.state!=='ready'||s.skipped||UPX.later){ if(b) b.remove(); return; }
+  if(!b){ b=document.createElement('div'); b.id='upxShell'; b.className='upx-shell'; b.setAttribute('role','status'); document.body.appendChild(b); }
+  b.innerHTML=`<span class="upx-ic">${ico('download')}</span><div class="upx-sx"><b>${esc(upxL('تحديث برنامج سطح المكتب '+s.version+' جاهز','Desktop app update '+s.version+' is ready'))}</b><span>${esc(upxL('يُثبَّت في أقل من دقيقة ويعيد فتح البرنامج. بياناتك لا تُمسّ، وتُحفظ نسخة منها قبل التثبيت.','Installs in under a minute and reopens the app. Your data is untouched, and a copy is saved first.'))}</span></div><button type="button" class="btn btn-ghost btn-sm" onclick="upxShellLater()">${esc(upxL('لاحقاً','Later'))}</button><button type="button" class="btn btn-primary btn-sm" onclick="upxShellApply()">${esc(upxL('أعد التشغيل وثبّت','Restart and install'))}</button>`; }
+function upxShellLater(){ UPX.later=true; upxShellBar(null); }
+async function upxShellApply(){
+  if(securityEnabled() && !(SESSION && (SESSION.role==='admin'||SESSION.role==='owner'))){ toastErr(t('updAdminOnly')); return; }
+  if(!(await uiConfirm(upxL('سيُغلق البرنامج ويُثبَّت التحديث ثم يُفتح من جديد. احفظ ما تعمل عليه أولاً. متابعة؟','The app will close, install the update and reopen. Save your work first. Continue?')))) return;
+  try{ if(storeWritable()&&SESSION&&SESSION.dek) await saveEncrypted(); }catch(e){}
+  try{ if(typeof deskBackup==='function') await deskBackup('before_shell','ASAS_'+(orgName()||'ASAS')+'_before_desktop_update_'+todayISO()); }catch(e){}
+  let r=null; try{ r=await DESK.shellApply(); }catch(e){}
+  if(r&&r.ok) { toast(upxL('يُثبَّت التحديث… سيُفتح البرنامج بعد قليل.','Installing the update… the app will reopen shortly.'),'info',20000); return; }
+  const e=r&&r.error;
+  toastErr(e==='manual'?upxL('لا يُسمح للبرنامج بالكتابة في مجلد التطبيقات. فتحنا ملف التحديث: اسحب ASAS Books إلى «التطبيقات».','The app cannot write to the Applications folder. We opened the update file: drag ASAS Books to Applications.')
+    :e==='snapshot'?upxL('تعذّر حفظ نسخة من البيانات قبل التثبيت، فلم يُثبَّت شيء. تحقق من مساحة القرص.','Could not save a copy of the data before installing, so nothing was installed. Check disk space.')
+    :upxL('تعذّر تثبيت التحديث الآن. سنعيد المحاولة لاحقاً.','Could not install the update now. We will try again later.')); }
+function upxOnShell(s){ if(s&&s.phase==='ready') DESK.shellInfo().then(upxShellBar).catch(()=>{}); }
+async function upxBoot(){
+  if(typeof DESK==='undefined'||!DESK||typeof DESK.onUpd!=='function') return;
+  if(!UPX.booted){ UPX.booted=true; try{ DESK.onUpd(upxOnUpd); DESK.onShell(upxOnShell); }catch(e){} }
+  try{ const s=await DESK.shellInfo(); if(s&&s.applied){ toast(upxL('حُدِّث برنامج سطح المكتب إلى '+s.applied.to+'.','The desktop app was updated to '+s.applied.to+'.'),'ok',9000); DESK.shellAck(); } upxShellBar(s); }catch(e){}
+  try{ const u=await DESK.updState(); if(u&&u.state==='ready') upxOnUpd({phase:'ready',version:u.version,size:u.size,got:u.size}); }catch(e){}
+}
+p1Wrap('deskAfterLogin',f=>async function(){ const r=await f.apply(this,arguments); setTimeout(()=>{ upxBoot().catch(()=>{}); },3000); return r; });
+/* الاستماع للتقدّم من لحظة الإقلاع (التنزيل المستأنَف يبدأ بعد 15 ثانية من فتح البرنامج، حتى قبل الدخول) */
+setTimeout(()=>{ try{ if(typeof DESK!=='undefined'&&DESK&&typeof DESK.onUpd==='function'&&!UPX.booted){ UPX.booted=true; DESK.onUpd(upxOnUpd); DESK.onShell(upxOnShell); } }catch(e){} },1500);
+
 </script>
-<script id="asasInt">const APP_INTEGRITY={sha256:'d4f53d353ca3b7683104019813df97bd01bf8523c5ec8eec8edb5aa68aee4268',sig:'221C8FCC854B564033171EFFDFC144F43CDA10A690BA076DE62A7D8CAD24B86308A0A76FEE01DB3087B66CAB561C558FA4F7B0153E493C4E92D6A218D6E14E44'};</script>
+<script id="asasInt">const APP_INTEGRITY={sha256:'163f1931a8c44615ce3a0521fd802443a62b5de32421aeddccd6a4c9ea9bcea4',sig:'1B3E8EABDCC5F363CB1A8F933D0D71EFA01D65B863C049BC10B032AAB79A1D81BCD61B9B15A7BB8692D8CE442F9024E457A03A4F084574222E5692188B4FA0E0'};</script>
 </body>
 </html>
