@@ -1,11 +1,11 @@
 {
-  "version": "3.7",
-  "build": "2026-12-14",
-  "date": "2026-12-14",
-  "sha256": "d9699a7a5a63b2962b228a944597d2495468b9a17c15aa487a083a925d383b06",
-  "size": 14970911,
-  "sig": "222F33F72A648EEE77142CA9217D3AACAF2BC29DE0EA4E7AA2A0B08197053864D395D18B204BD6A76A2C147BF9212E6B9E2B209789156BD37969EC57FEFE95E8",
-  "notes_ar": "دفعات العقد كل عدد من الأيام، وقائمة الأصناف تظهر عند النقر على حقل الصنف، وإضافة صنف جديد من سطر العقد أو الفاتورة، وشجرة المواد في نافذة الصنف، وتصميم خاص لكل نوع من المستندات، وتبويبات داخل البرنامج، وسند يفهم الكلمة الواحدة، وسؤال «كيف تعرّف علينا؟» في بطاقة الزبون، وفاتورة من أكثر من مستودع، وأسماء الحقول تتبع لغة الواجهة، وكلمة «دفعات» بدل «أقساط».",
-  "notes_en": "Contract payments every N days, item list on focus, add a new item from a contract or invoice line, items tree in the item window, a distinct design for each document type, in-app tabs, Sanad understands a single word, a how-did-you-hear question on the customer card, multi-warehouse invoices, field labels follow the interface language.",
+  "version": "3.8",
+  "build": "2026-12-15",
+  "date": "2026-12-15",
+  "sha256": "f6f3b57ae310dc9295ead02dd0f8636333524f4375dfb866d56843f24430c70d",
+  "size": 14992994,
+  "sig": "EE504D5746829F080E7F8B7D98349CFBD4478A1972A500D0F08F7F46803A741C0A68BDA07DAEAB3E7125B036515E6BA6EA3BBB5EBA1D019AE9B4EFB09154DE0A",
+  "notes_ar": "جولة تفتيش بصرية على كل النظام: تصحيح مبالغ فواتير الدولار في التقارير (كانت تُحسب مرتين)، اسم المنشأة في المطبوعات والرسائل، تحسين العرض على الهاتف والتابلت والوضع الداكن، أسماء عربية في سجل التدقيق، وشاشات لوحدات الاستيراد والتصدير.",
+  "notes_en": "Visual inspection of the whole system: dollar invoices no longer double-counted in reports, company name restored on printouts and messages, phone/tablet/dark-mode layout fixes, readable audit log labels, and screens for the import/export units.",
   "file": "ASAS_Books.html"
 }
