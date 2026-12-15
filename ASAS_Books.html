@@ -5439,6 +5439,10 @@ td.num bdi,td bdi[dir=ltr]{white-space:nowrap}
 .fxp-hint{margin-top:var(--sp-1)}
 .fxp-tag{display:block;color:var(--muted);font-size:var(--fs-12);font-weight:var(--fw-regular,400)}
 
+/* تبديل العملة في وضع المزامنة (ce_bsy.js): شريط «الإدخال متوقف لحظات» على الأجهزة الأخرى */
+.bsy-bar{position:fixed;inset-inline:0;top:0;z-index:70;padding:var(--sp-2) var(--sp-4);background:var(--warning,#b54708);color:var(--white,#fff);text-align:center;font-weight:var(--fw-semibold,600);font-size:var(--fs-14);box-shadow:var(--sh-2)}
+.bsy-bar[hidden]{display:none}
+
 </style>
 </head>
 <body>
@@ -17441,7 +17445,7 @@ async function aesDecrypt(key, obj){ const pt=await crypto.subtle.decrypt({name:
 async function sha256Hex(str){ const h=await crypto.subtle.digest('SHA-256', enc.encode(str)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
 /* ---------- إصدار المنتج (لتمييز أحدث نسخة عند التوزيع) ---------- */
-const APP_VERSION='3.10';
+const APP_VERSION='3.11';
 const APP_BUILD='2026-12-15';
 /* ---------- ترخيص الجهاز الإجباري (مستقل عن الأمان) ---------- */
 const LIC_KEY='contracting_license_v1';
@@ -19908,7 +19912,7 @@ function syncTrashEnt(ent){ return {invoices:'invoice',vouchers:'voucher',stockM
 async function syncPush(){ const done=[];
   for(let guard=0; guard<30 && SYNC.q.length; guard++){
     const batch=SYNC.q.slice(0,300);
-    const res=await syncFetch('/api/ops',{dev:dev().id, ops:batch.map(o=>{ const c=Object.assign({},o); delete c.st; delete c.seq; delete c.why; delete c.rn; return c; })});
+    const res=await syncFetch('/api/ops',{dev:dev().id, ops:batch.map(o=>{ const c=Object.assign({},o); delete c.st; delete c.seq; delete c.why; delete c.rn; c.ep=+settings.curEp||0; return c; })});
     if(res.sid && SYNC.meta.sid && res.sid!==SYNC.meta.sid) throw new Error(t('syErrOtherServer'));
     const byId={}; (res.results||[]).forEach(x=>{ byId[x.opId]=x; }); const dups=[], revert=[]; let progress=false;
     for(const op of batch){ const x=byId[op.opId]; if(!x) continue;
@@ -30452,7 +30456,8 @@ function bswDoc(d,R){ const k=1/R; if(d.cur==='2'){ d.cur='1'; delete d.rate; } 
 function bswState(){ const bad=[];
   if(typeof can==='function'&&!can('settings')) bad.push(bswL('يحتاج صلاحية الإعدادات (مدير).','Needs settings permission (admin).'));
   if(typeof storeWritable==='function'&&!storeWritable()) bad.push(bswL('البيانات للقراءة فقط على هذا الجهاز.','Data is read-only on this device.'));
-  try{ const m=(dev()||{}).mode||'solo'; if(m!=='solo') bad.push(bswL('تبديل العملة الأساسية لا يتم على جهاز متزامن: اجعل هذا الجهاز «مستقلاً» مؤقتاً، بدّل العملة على الجهاز الرئيسي، ثم أعد ربط الأجهزة.','Switching the base currency is not done on a synced device: make this device standalone for a moment, switch on the main device, then re-link the other devices.')); }catch(e){}
+  try{ const m=(dev()||{}).mode||'solo'; if(m==='viewer') bad.push(bswL('هذا الجهاز للقراءة فقط: بدّل العملة من الجهاز الرئيسي.','This device is read-only: switch the currency from the main device.'));
+    else if(m==='sync'&&typeof bsyBlock==='function') bsyBlock().forEach(x=>bad.push(x)); }catch(e){}
   if(!settings.cur1||!settings.cur2||settings.cur1===settings.cur2) bad.push(bswL('اكتب اسمي العملتين أولاً في صفحة العملات.','Set both currency names first on the currencies page.'));
   return bad; }
 function bswCounts(){ return {inv:invoices.length,ct:(contracts||[]).length,vc:vouchers.length,en:entries.filter(e=>!e.invId&&!e.mvGen).length,it:items.length}; }
@@ -30496,7 +30501,8 @@ async function bswApply(R,o){ o=o||{}; R=+R; const bad=bswState(); if(bad.length
   persist(); try{ fillAllSelects(); }catch(e){} try{ renderAll(); }catch(e){}
   if(!o.quiet) toast(bswL('صارت العملة الأساسية '+to+' والثانية '+from+'.','Base currency is now '+to+', second is '+from+'.'),'ok');
   return {from,to,rate:R,newRate:settings.fxRate,changed:n,tb0,tb1,bk:bkTs}; }
-async function bswUndo(ts){ const b=getBackups().find(x=>x.ts===ts); if(!b){ toastErr(bswL('لم تعد النسخة موجودة.','That backup is no longer available.')); return; }
+async function bswUndo(ts){ if(typeof syncOn==='function'&&syncOn()){ toastErr(bswL('على جهاز متزامن لا يُسترجع من نسخة: بدّل العملة مرة ثانية بالسعر نفسه فتعود كما كانت.','On a synced device restore is not used: switch the currency again at the same rate to go back.')); return; }
+  const b=getBackups().find(x=>x.ts===ts); if(!b){ toastErr(bswL('لم تعد النسخة موجودة.','That backup is no longer available.')); return; }
   if(typeof restoreBackup==='function') return restoreBackup(ts); }
 function bswRateHint(){ const r=+(($('bswRate')||{}).value)||0; const h=$('bswHint'); if(!h) return; if(!(r>0)){ h.textContent=''; return; }
   const k=1/r, I=x=>'\u2066'+x+'\u2069', F=x=>'\u2068'+x+'\u2069'; /* اسم العملة العربي معزول وحده كي لا يقلب الرقم بعده */ h.textContent=bswL(`بعد التبديل: ${I('1 '+F(settings.cur1)+' = '+(+k.toPrecision(6))+' '+F(settings.cur2))}، وكل المبالغ بـ${I(settings.cur1)} تُقسم على ${I(r)}.`,`After switching: ${I('1 '+F(settings.cur1)+' = '+(+k.toPrecision(6))+' '+F(settings.cur2))}; every ${I(settings.cur1)} amount is divided by ${I(r)}.`); }
@@ -37546,7 +37552,91 @@ function fxpMarkTable(){ if(!fxpOn()) return; ['balTable','itemsTable'].forEach(
     const s=document.createElement('small'); s.className='fxp-tag'; s.textContent=fxpTag(it); s.title=fxpL('مسعَّر بـ '+(settings.cur2||'')+'، والسعر بـ '+(settings.cur1||'')+' يتبع سعر الصرف','Priced in '+(settings.cur2||'')+'; the '+(settings.cur1||'')+' price follows the exchange rate');
     cell.appendChild(s); }); }); }
 
+/* ===== تبديل العملة الأساسية في وضع المزامنة (bsy*، 2026-12-16، بلاغ «ميني كاش»: «لا يمكنني تغيير العملة في وضع المزامنة») =====
+   التبديل يعيد كتابة كل السجلات، فعلى أجهزة متزامنة يجب ألا يدخل الخادم أي مبلغ بالعملة القديمة بعده. الطريقة:
+   1) مدير، متصل، وكل ما على جهازه مرفوع ومسحوب؛
+   2) قفل قصير settings.bswLock={at,dev} يصل كل الأجهزة المتصلة فتصير للقراءة فقط (شريط يشرح السبب) ثم ننتظر لحظات؛
+   3) settings.curEp يزيد بواحد، ثم التبديل نفسه (bswApply) ثم الرفع كله ثم فكّ القفل؛
+   4) الخادم يرفض أي عملية بـ ep أقدم ('epoch'، server.js epochCheck): مبالغها بالعملة القديمة؛
+   5) جهاز كان بلا اتصال وفي طابوره عمل: قبل الرفع يسأل الخادم عن curEp (يكفي هذا مع خادم قديم بلا epochCheck)؛
+      إن كان أحدث: نسخة احتياطية، ثم ينقل عمله غير المرفوع إلى صندوق المرفوض (لا يُحذف، يُعاد إدخاله بالعملة الجديدة)، ثم يأخذ لقطة الخادم.
+   حقول اختيارية في الإعدادات (curEp، bswLock)، بلا ترحيل. */
+const BSY={lockMs:10*60*1000, wait:8000, seenEp:null, lockToast:0};
+function bsyL(a,e){ return (settings.lang||'ar')==='en'?e:a; }
+function bsySync(){ try{ return typeof syncOn==='function'&&syncOn(); }catch(e){ return false; } }
+function bsyLock(){ const l=settings.bswLock; return l&&+l.at&&Date.now()-(+l.at)<BSY.lockMs?l:null; }
+function bsyLockedHere(){ const l=bsyLock(); try{ return !!(l&&l.dev!==dev().id); }catch(e){ return false; } }
+const bsySleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function bsyNow(){ for(let i=0;i<150&&SYNC.busy;i++) await bsySleep(200); await syncNow(); }
+/* أسباب المنع على جهاز متزامن (يقرؤها bswState) */
+function bsyBlock(){ const out=[];
+  if(SYNC.role&&SYNC.role!=='admin') out.push(bsyL('التبديل على أجهزة متزامنة يحتاج جهازاً بدور «مدير» على الخادم (الجهاز الرئيسي).','On synced devices the switch needs a device with the «admin» role on the server (the main device).'));
+  if(typeof navigator!=='undefined'&&navigator.onLine===false) out.push(bsyL('هذا الجهاز غير متصل بالخادم الآن.','This device is not connected to the server now.'));
+  if(bsyLockedHere()) out.push(bsyL('جهاز آخر يبدّل العملة الآن. انتظر حتى ينتهي.','Another device is switching the currency now. Wait until it finishes.'));
+  return out; }
+
+window.addEventListener('load',()=>{ try{
+  Object.assign(DICT.ar,{syWhy_epoch:'أُدخل قبل تبديل العملة الأساسية: أعد إدخاله بالعملة الجديدة'});
+  Object.assign(DICT.en,{syWhy_epoch:'entered before the base currency switch: enter it again in the new currency'});
+
+  /* الجهاز الذي يبدّل */
+  p1Wrap('bswApply',f=>async function(R,o){ if(!bsySync()) return f.apply(this,arguments); o=o||{};
+    const bad=bswState(); if(bad.length){ if(!o.quiet) toastErr(bad[0]); return null; }
+    if(!o.quiet&&!(await uiConfirm(bsyL('الأجهزة متزامنة. سيبدّل هذا الجهاز العملة للمنشأة كلها:\n• الأجهزة المتصلة تتوقف عن الإدخال دقيقة واحدة تقريباً.\n• جهاز غير متصل الآن وفيه عمل لم يُرفع: عند اتصاله يُحفظ له نسخة احتياطية ويُنقل هذا العمل إلى «المرفوض» ليُعاد إدخاله بالعملة الجديدة.\n• يجب أن تكون كل الأجهزة على الإصدار 3.11 أو أحدث.\nهل تتابع؟',
+      'Devices are synced. This device will switch the currency for the whole business:\n• Connected devices stop entering data for about a minute.\n• A device that is offline now with unsent work: when it connects it backs up and moves that work to «rejected», to be entered again in the new currency.\n• All devices must run version 3.11 or newer.\nContinue?')))) return null;
+    const fail=m=>{ if(!o.quiet) toastErr(m); return null; };
+    await bsyNow(); if(SYNC.q.length||SYNC.status==='off') return fail(bsyL('تعذّر رفع ما على هذا الجهاز إلى الخادم أولاً، فلم يتغيّر شيء. تأكد من الاتصال ثم أعد المحاولة.','Could not send this device’s work to the server first, nothing changed. Check the connection and try again.'));
+    const me=dev().id; settings.bswLock={at:Date.now(),dev:me}; persist(); await bsyNow();
+    const unlock=async()=>{ if(settings.bswLock&&settings.bswLock.dev===me){ delete settings.bswLock; persist(); await bsyNow(); } };
+    if(SYNC.q.length){ await unlock(); return fail(bsyL('تعذّر إبلاغ الأجهزة الأخرى، فلم يتغيّر شيء.','Could not notify the other devices, nothing changed.')); }
+    await bsySleep(o.wait!=null?+o.wait:BSY.wait); await bsyNow(); // آخر ما أرسلته الأجهزة قبل أن تتوقف
+    const ep0=+settings.curEp||0; settings.curEp=ep0+1;
+    let r=null; try{ r=await f.call(this,R,Object.assign({},o,{quiet:true})); }catch(e){ console.warn('bsy',e); }
+    if(!r){ settings.curEp=ep0; if(!ep0) delete settings.curEp; await unlock(); return fail(bsyL('لم يتم التبديل، ولم يتغيّر شيء.','The switch did not happen, nothing changed.')); }
+    delete settings.bswLock; persist();
+    for(let i=0;i<40&&SYNC.q.length;i++) await bsyNow();
+    const stale=SYNC.rej.filter(x=>x.why==='stale').length;
+    r.sync={left:SYNC.q.length,stale,ep:settings.curEp};
+    if(!o.quiet){ if(SYNC.q.length) toast(bsyL('بُدّلت العملة على هذا الجهاز، وما زال '+SYNC.q.length+' تغييراً ينتظر الرفع إلى الخادم. لا تغلق البرنامج حتى يكتمل.','Switched on this device; '+SYNC.q.length+' changes are still waiting to reach the server. Keep the app open until done.'),'warn');
+      else toast(bsyL('صارت العملة الأساسية '+r.to+' على كل الأجهزة.','Base currency is now '+r.to+' on all devices.'),'ok'); }
+    return r; });
+
+  /* الأجهزة الأخرى: للقراءة فقط أثناء القفل */
+  p1Wrap('storeWritable',f=>function(){ if(bsyLockedHere()) return false; return f.apply(this,arguments); });
+
+  /* قبل الرفع: هل بدّل جهاز آخر العملة منذ آخر سحب؟ */
+  p1Wrap('syncNow',f=>async function(){
+    try{ if(bsySync()&&!SYNC.busy&&SYNC.meta&&SYNC.meta.sid&&SYNC.q&&SYNC.q.some(o=>o.st==='p')){
+      const sv=await syncFetch('/api/rec?ent=settings&uid=settings'); const E=+(sv&&sv.data&&sv.data.curEp)||0;
+      if(E>(+settings.curEp||0)) await bsyRebase(E); } }catch(e){ console.warn('bsy probe',e); }
+    const r=await f.apply(this,arguments);
+    try{ bsyAfterPull(); }catch(e){} return r; });
+}catch(e){ console.warn('bsy',e); } });
+
+/* عمل غير مرفوع بعملة قديمة: نسخة احتياطية، ثم إلى صندوق المرفوض، ثم لقطة الخادم */
+async function bsyRebase(E){ SYNC.busy=true;
+  try{ try{ await createBackup(bsyL('قبل استلام تبديل العملة الأساسية','Before receiving the base currency switch'),true); }catch(e){}
+    // سجل التدقيق لا مبالغ فيه ويقبله الخادم: يُرفع أولاً كي لا يضيع
+    const aud=SYNC.q.filter(o=>o.st==='p'&&o.ent==='auditLog'); if(aud.length){ const rest=SYNC.q.filter(o=>!aud.includes(o)); SYNC.q=aud; try{ await syncPush(); }catch(e){} SYNC.q=SYNC.q.filter(o=>o.st==='p').concat(rest); }
+    const pend=SYNC.q.filter(o=>o.st==='p'); pend.forEach(o=>{ o.st='r'; o.why='epoch'; SYNC.rej.push(o); });
+    if(pend.length) await syncStore(pend); SYNC.q=SYNC.q.filter(o=>o.st==='p');
+    await syncJoin();
+    try{ recomputeInvoices(); }catch(e){} try{ fillAllSelects(); renderAll(); }catch(e){}
+    toast(bsyL('بُدّلت العملة الأساسية من جهاز آخر. '+(pend.length?pend.length+' تغييراً أُدخل هنا قبل التبديل نُقل إلى «المرفوض» في بطاقة المزامنة لتعيد إدخاله.':''),'The base currency was switched from another device. '+(pend.length?pend.length+' changes made here before the switch were moved to «rejected» on the sync card for you to enter again.':'')),pend.length?'warn':'ok',9000);
+  } finally { SYNC.busy=false; } }
+/* بعد كل سحب: شريط القفل، وإشعار مرة واحدة حين يصل التبديل */
+function bsyAfterPull(){ const ep=+settings.curEp||0;
+  if(BSY.seenEp==null) BSY.seenEp=ep; else if(ep>BSY.seenEp){ BSY.seenEp=ep; try{ fillAllSelects(); renderAll(); }catch(e){} const lg=(settings.bswLog||[])[0]; if(lg) toast(bsyL('صارت العملة الأساسية '+lg.to+' (بُدّلت من جهاز آخر).','Base currency is now '+lg.to+' (switched from another device).'),'ok',7000); }
+  let bar=document.getElementById('bsyBar'); const on=bsyLockedHere();
+  if(on&&!bar){ bar=document.createElement('div'); bar.id='bsyBar'; bar.className='bsy-bar'; bar.setAttribute('role','status'); document.body.appendChild(bar); }
+  if(bar){ bar.hidden=!on; if(on) bar.textContent=bsyL('جهاز آخر يبدّل العملة الأساسية الآن. الإدخال متوقف لحظات وسيعود وحده.','Another device is switching the base currency. Entry is paused for a moment and resumes on its own.'); }
+  if(on&&Date.now()-BSY.lockToast>60000){ BSY.lockToast=Date.now(); setTimeout(()=>{ try{ syncNow(); }catch(e){} },15000); } }
+/* «احتفظ بنسختي» لعمل بالعملة القديمة يعيد مبالغ خاطئة: ممنوع */
+window.addEventListener('load',()=>{ try{ p1Wrap('syncRejApply',f=>function(opId,keep){ const op=(SYNC.rej||[]).find(o=>o.opId===opId);
+  if(keep&&op&&op.why==='epoch'){ toastErr(bsyL('هذا أُدخل بالعملة القديمة قبل التبديل، فلا يُعاد كما هو. أدخله من جديد ثم احذفه من هنا.','This was entered in the old currency before the switch, so it cannot be restored as is. Enter it again, then remove it here.')); return; }
+  return f.apply(this,arguments); }); }catch(e){} });
+
 </script>
-<script id="asasInt">const APP_INTEGRITY={sha256:'2ece1762ced6c20c60a8073a4bc6e1dffdc5ed07f9a481b82f95ac66bbc92b9b',sig:'F98EAB9D54D03B27D1D4BD49CAAC6A39111BAAB86EED8B8E5626D21D35BE152A4E8213F8EB3743527E63D5BB9A466BD9A226E9C3DDB8DDA65EC7515F9BE7A0E9'};</script>
+<script id="asasInt">const APP_INTEGRITY={sha256:'3f2bb8d3bf0ba9e76ced29250a9a3c1c126920a49bbc6d6b4da1b81bac5c4b76',sig:'805A44EA77200A2AF7698371D830594EEFEACA2E07EB713E3E678501968E04AACA20008B2E0884024E4BE2E76E30BCDF69781371E62B5B485BAB5CDE7BA66057'};</script>
 </body>
 </html>
