@@ -1,11 +1,11 @@
 {
-  "version": "3.9",
+  "version": "3.10",
   "build": "2026-12-15",
   "date": "2026-12-15",
-  "sha256": "5983d32a39787efa86d531198eb9665c77dffaf7cb0ee16720031e24502d4041",
-  "size": 15005117,
-  "sig": "55DF5341CC62FC8186ED3865D1FA41331B07274FD156A5B117F720CA01C7B9F08139859AE60FE502D41EC900DD2F5658B2814F853FE775F5C86BC8FB742CBDD9",
-  "notes_ar": "التحديث لا يتوقف بعد الآن: يُنزَّل في الخلفية ويكمل من حيث توقف بعد أي انقطاع، مع شريط تقدّم حقيقي. وبرنامج سطح المكتب صار يحدّث نفسه.",
-  "notes_en": "Updates no longer stall: they download in the background and resume after any interruption, with a real progress bar. The desktop app now updates itself too.",
+  "sha256": "267b6bbeec9d7504885cc45c3093611cb031c3c951275be783ff1fc092236443",
+  "size": 15015106,
+  "sig": "7532ACE9B8FC0CE0E343ACDC4B9AF5C2881D02636CA8AB7926CB8F43A95D024CAA2B777F6693E629574D8AD83FF0504FF1DA97D6EE68B84D89464FC0E68813F1",
+  "notes_ar": "تسعير الصنف بالدولار: اختر العملة بجانب سعر البيع، وسعر الليرة يتبع سعر الصرف تلقائياً، والفاتورة بالدولار تأخذ السعر بالدولار تماماً.",
+  "notes_en": "Price items in the second currency (e.g. USD): the base price follows the exchange rate automatically, and USD invoices take the exact USD price.",
   "file": "ASAS_Books.html"
 }

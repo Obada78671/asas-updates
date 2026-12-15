@@ -5431,6 +5431,14 @@ td.num bdi,td bdi[dir=ltr]{white-space:nowrap}
 .upx-shell .upx-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--rad-md);background:var(--pill-soft);color:var(--ink);flex:0 0 auto}
 .upx-shell .upx-sx{flex:1 1 16rem;display:flex;flex-direction:column;gap:2px;min-width:0} .upx-shell .upx-sx span{font-size:var(--fs-12);color:var(--muted)}
 
+/* سعر الصنف بالعملة الثانية (cd_fxp.js) */
+.fxp-in{display:flex;gap:var(--sp-2);align-items:stretch}
+.fxp-in>input{flex:1;min-width:0}
+.fxp-in .fxp-cur{flex:0 0 auto;width:auto;min-width:72px}
+.fxp-in.fxp-off .fxp-cur{display:none}
+.fxp-hint{margin-top:var(--sp-1)}
+.fxp-tag{display:block;color:var(--muted);font-size:var(--fs-12);font-weight:var(--fw-regular,400)}
+
 </style>
 </head>
 <body>
@@ -17433,7 +17441,7 @@ async function aesDecrypt(key, obj){ const pt=await crypto.subtle.decrypt({name:
 async function sha256Hex(str){ const h=await crypto.subtle.digest('SHA-256', enc.encode(str)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
 /* ---------- إصدار المنتج (لتمييز أحدث نسخة عند التوزيع) ---------- */
-const APP_VERSION='3.9';
+const APP_VERSION='3.10';
 const APP_BUILD='2026-12-15';
 /* ---------- ترخيص الجهاز الإجباري (مستقل عن الأمان) ---------- */
 const LIC_KEY='contracting_license_v1';
@@ -37453,7 +37461,92 @@ p1Wrap('deskAfterLogin',f=>async function(){ const r=await f.apply(this,argument
 /* الاستماع للتقدّم من لحظة الإقلاع (التنزيل المستأنَف يبدأ بعد 15 ثانية من فتح البرنامج، حتى قبل الدخول) */
 setTimeout(()=>{ try{ if(typeof DESK!=='undefined'&&DESK&&typeof DESK.onUpd==='function'&&!UPX.booted){ UPX.booted=true; DESK.onUpd(upxOnUpd); DESK.onShell(upxOnShell); } }catch(e){} },1500);
 
+/* ===== سعر الصنف بالعملة الثانية (fxp*، 2026-12-16، بلاغ «ميني كاش»: «جعل التسعير بـ $») =====
+   الصنف يمكن أن يُسعَّر بالعملة الثانية (الدولار مثلاً): it.sellCur='2' وit.sellFx = السعر بها (حقلان اختياريان بلا ترحيل).
+   it.sell يبقى بالعملة الأساسية كما يقرؤه كل النظام (التقارير، قوائم الأسعار، الكتالوج، الخادم…) = sellFx × سعر الصرف الحالي،
+   ويُعاد حسابه كلما تغيّر سعر الصرف (يدوياً، أو التلقائي من «الليرة اليوم»، أو المعالج) قبل الحفظ نفسه.
+   الفاتورة والعقد بالعملة الثانية يأخذان sellFx حرفياً (بلا تقريب ذهاب وإياب)، وبالأساسية sell (= sellFx × السعر).
+   ما كتبه الموظف بيده، وقائمة أسعار الزبون، ومستوى الجملة، لا تُمسّ. المستندات السابقة لا تتغيّر.
+   تبديل العملة الأساسية: الصنف المسعَّر بالثانية يصير سعره الأساسي = sellFx ويزول الحقلان (صار بالأساسية). */
+const FXP={rate:null};
+function fxpL(a,e){ return (settings.lang||'ar')==='en'?e:a; }
+function fxpOn(){ return !!(settings.cur2&&settings.cur1&&settings.cur2!==settings.cur1&&+settings.fxRate>0); }
+function fxpIs(it){ return !!(it&&it.kind!=='cat'&&it.sellCur==='2'&&+it.sellFx>0); }
+/* سعر الصنف بعملة مستند: cur '2' أو غيرها، rate سعر المستند (للأساسية لا يلزم) */
+function fxpPrice(it,cur){ if(!fxpIs(it)) return null; return cur==='2'?round2(+it.sellFx):round2(+it.sellFx*(+settings.fxRate||0)); }
+/* إعادة حساب السعر الأساسي لكل صنف مسعَّر بالثانية. يعيد عدد ما تغيّر. لا يكتب شيئاً إن لم يتغيّر شيء (المزامنة) */
+function fxpSync(){ const r=+settings.fxRate||0; let n=0; if(!(r>0)) return 0;
+  (items||[]).forEach(it=>{ if(!fxpIs(it)) return; const v=round2(+it.sellFx*r); if(+it.sell!==v){ it.sell=v; n++; } });
+  FXP.rate=r; return n; }
+function fxpCount(){ return (items||[]).filter(fxpIs).length; }
+
+/* ---- نافذة الصنف: اختيار عملة سعر البيع ---- */
+function fxpCurOpts(){ return `<option value="1">${esc(settings.cur1||'')}</option><option value="2">${esc(settings.cur2||'')}</option>`; }
+function fxpEnsureUI(){ const s=$('itSell'); if(!s) return null; let w=$('fxpCur');
+  if(!w){ const box=document.createElement('div'); box.className='fxp-in'; s.parentNode.insertBefore(box,s); box.appendChild(s);
+    w=document.createElement('select'); w.id='fxpCur'; w.className='fxp-cur'; w.setAttribute('aria-label',fxpL('عملة سعر البيع','Sale price currency')); box.appendChild(w);
+    const h=document.createElement('div'); h.id='fxpHint'; h.className='ds-help fxp-hint'; box.parentNode.appendChild(h);
+    w.addEventListener('change',fxpCurChanged); s.addEventListener('input',fxpHint); }
+  w.innerHTML=fxpCurOpts(); return w; }
+function fxpHint(){ const h=$('fxpHint'), w=$('fxpCur'); if(!h||!w) return; const v=+$('itSell').value||0;
+  if(w.value!=='2'||!fxpOn()){ h.textContent=''; h.style.display='none'; return; }
+  h.style.display=''; h.textContent=v>0?fxpL('= ','= ')+fmt(round2(v*settings.fxRate))+' '+(settings.cur1||'')+fxpL(' بسعر اليوم ('+fmt(settings.fxRate)+'). يتغيّر مع سعر الصرف.',' at today\'s rate ('+fmt(settings.fxRate)+'). Follows the exchange rate.')
+    :fxpL('السعر يُكتب بـ '+(settings.cur2||'')+'، والسعر بـ '+(settings.cur1||'')+' يتبع سعر الصرف تلقائياً.','The price is in '+(settings.cur2||'')+'; the '+(settings.cur1||'')+' price follows the exchange rate.'); }
+/* تبديل العملة في النافذة يحوّل الرقم المكتوب بسعر اليوم كي لا يتغيّر معناه */
+function fxpCurChanged(){ const w=$('fxpCur'), s=$('itSell'); const v=+s.value||0, r=+settings.fxRate||0;
+  if(v>0&&r>0) s.value=w.value==='2'?round2(v/r):round2(v*r); fxpHint(); }
+function fxpFill(id){ const w=fxpEnsureUI(); if(!w) return; const box=w.parentNode; const on=fxpOn(); box.classList.toggle('fxp-off',!on);
+  const it=id?itemById(+id):null; if(on&&fxpIs(it)){ w.value='2'; $('itSell').value=round2(+it.sellFx); }
+  else { w.value=it?'1':(on&&settings.fxpDef==='2'?'2':'1'); }
+  fxpHint(); }
+
+/* ---- القوائم: «12 USD» تحت سعر البيع ---- */
+function fxpTag(it){ return fxpIs(it)?fmt(round2(+it.sellFx))+' '+(settings.cur2||''):''; }
+
+window.addEventListener('load',()=>{ try{
+  /* كل حفظ: إن تغيّر سعر الصرف منذ آخر مرة، يتبعه السعر الأساسي للأصناف المسعَّرة بالثانية في الحفظ نفسه */
+  p1Wrap('persist',f=>function(){ try{ if(+settings.fxRate>0&&+settings.fxRate!==FXP.rate&&typeof items!=='undefined') fxpSync(); }catch(e){} return f.apply(this,arguments); });
+  FXP.rate=+settings.fxRate||0; // ما حُمّل محفوظ أصلاً؛ أول تغيير للسعر بعده يعيد الحساب
+  try{ if(items.some(fxpIs)&&items.some(it=>fxpIs(it)&&+it.sell!==round2(+it.sellFx*FXP.rate))){ FXP.rate=null; } }catch(e){}
+
+  p1Wrap('openItemModal',f=>function(id){ const r=f.apply(this,arguments); try{ fxpFill(id); }catch(e){ console.warn('fxp',e); } return r; });
+  p1Wrap('saveItem',f=>function(){
+    const w=$('fxpCur'), useFx=!!(w&&w.value==='2'&&fxpOn()); const id=+$('itEditId').value||0, code=($('itCode').value||'').trim();
+    const v=+$('itSell').value||0;
+    if(useFx){ if(!(v>=0)||badNum(v)) return toastErr(t('badValue')+t('price')); $('itSell').value=v>0?round2(v*settings.fxRate):''; }
+    let r; try{ r=f.apply(this,arguments); } finally { if(useFx) $('itSell').value=v||''; }
+    try{ const it=id?itemById(id):(items||[]).find(i=>i.code===code&&i.kind!=='cat'); if(!it||it.kind==='cat') return r;
+      const was=fxpIs(it)?String(it.sellFx):''; const now=useFx&&v>0?String(round2(v)):'';
+      if(was===now&&(now?it.sellCur==='2':!it.sellCur)) return r;
+      if(now){ it.sellCur='2'; it.sellFx=round2(v); it.sell=round2(v*settings.fxRate); } else { delete it.sellCur; delete it.sellFx; }
+      if(!id) settings.fxpDef=now?'2':'1'; // الصنف الجديد التالي يبدأ بالعملة نفسها
+      persist(); }catch(e){ console.warn('fxp save',e); }
+    return r; });
+
+  /* الفاتورة: بعد كل ما يملأ السعر (قائمة الأسعار، الجملة، السعر الافتراضي)، الصنف المسعَّر بالثانية في فاتورة بالثانية = sellFx حرفياً */
+  const fixRow=(tr,itFind,priceSel,curId)=>{ if(!tr||tr.dataset.pu||tr.dataset.pl==='1') return; const it=itFind(); if(!fxpIs(it)) return; const pi=tr.querySelector(priceSel); if(!pi) return;
+    const cur=$(curId)&&$(curId).value==='2'?'2':'1'; const p=fxpPrice(it,cur); if(p==null) return;
+    if(priceSel==='.iv-price'){ if(baseInvType($('invType').value)!=='sale') return; try{ const a=byCode($('invParty').value); if(a&&(+a.priceList||(a.priceLevel==='w'&&+it.sell2>0))) return; }catch(e){} }
+    if(+pi.value!==p){ pi.value=p; tr.dataset.fxp='1'; } };
+  p1Wrap('invItemPicked',f=>function(input){ const r=f.apply(this,arguments); try{ const tr=input&&input.closest('tr'); fixRow(tr,()=>itemFromLabel(input.value.trim()),'.iv-price','invCur'); updateInvTotals(); }catch(e){} return r; });
+  p1Wrap('ctItemPicked',f=>function(inp){ const r=f.apply(this,arguments); try{ const tr=inp&&inp.closest('tr'); fixRow(tr,()=>ctItemByLabel(inp.value),'.ct-price','ctCur'); ctRecalc(); }catch(e){} return r; });
+
+  /* تبديل العملة الأساسية: الثانية تصير الأساسية، فالسعر المكتوب بها صار السعر الأساسي نفسه */
+  p1Wrap('bswApply',f=>async function(){ const keep=(items||[]).filter(fxpIs).map(it=>[it.id,round2(+it.sellFx)]); const r=await f.apply(this,arguments);
+    try{ if(r&&keep.length){ keep.forEach(([id,v])=>{ const it=itemById(id); if(!it) return; it.sell=v; delete it.sellCur; delete it.sellFx; }); FXP.rate=+settings.fxRate||0; persist(); } }catch(e){ console.warn('fxp bsw',e); }
+    return r; });
+
+  /* جدول الأرصدة وقائمة الأصناف: «12 USD» بجانب سعر البيع */
+  p1Wrap('renderBalances',f=>function(){ const r=f.apply(this,arguments); try{ fxpMarkTable(); }catch(e){} return r; });
+  p1Wrap('renderInventory',f=>function(){ const r=f.apply(this,arguments); try{ fxpMarkTable(); }catch(e){} return r; });
+}catch(e){ console.warn('fxp',e); } });
+function fxpMarkTable(){ if(!fxpOn()) return; ['balTable','itemsTable'].forEach(tid=>{ const tb=$(tid); if(!tb) return;
+  tb.querySelectorAll('a[data-item]').forEach(a=>{ const it=itemById(+a.dataset.item); const tr=a.closest('tr'); if(!tr||!fxpIs(it)||tr.querySelector('.fxp-tag')) return;
+    const want=fmt(+it.sell); const cell=[...tr.querySelectorAll('td.num')].find(c=>c.textContent.trim()===want); if(!cell) return;
+    const s=document.createElement('small'); s.className='fxp-tag'; s.textContent=fxpTag(it); s.title=fxpL('مسعَّر بـ '+(settings.cur2||'')+'، والسعر بـ '+(settings.cur1||'')+' يتبع سعر الصرف','Priced in '+(settings.cur2||'')+'; the '+(settings.cur1||'')+' price follows the exchange rate');
+    cell.appendChild(s); }); }); }
+
 </script>
-<script id="asasInt">const APP_INTEGRITY={sha256:'163f1931a8c44615ce3a0521fd802443a62b5de32421aeddccd6a4c9ea9bcea4',sig:'1B3E8EABDCC5F363CB1A8F933D0D71EFA01D65B863C049BC10B032AAB79A1D81BCD61B9B15A7BB8692D8CE442F9024E457A03A4F084574222E5692188B4FA0E0'};</script>
+<script id="asasInt">const APP_INTEGRITY={sha256:'2ece1762ced6c20c60a8073a4bc6e1dffdc5ed07f9a481b82f95ac66bbc92b9b',sig:'F98EAB9D54D03B27D1D4BD49CAAC6A39111BAAB86EED8B8E5626D21D35BE152A4E8213F8EB3743527E63D5BB9A466BD9A226E9C3DDB8DDA65EC7515F9BE7A0E9'};</script>
 </body>
 </html>
