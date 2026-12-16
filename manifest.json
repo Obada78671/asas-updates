@@ -1,11 +1,11 @@
 {
-  "version": "3.11",
-  "build": "2026-12-15",
-  "date": "2026-12-15",
-  "sha256": "daab1c3f4b18c491255e2ca74708f43a88aed604b7058dedbcb86458bf193e26",
-  "size": 15026405,
-  "sig": "27F81FA6A0F4D4552C3A33D01800085FEF9226ED26EF3CD12236E125687BEEDE906D71877D83BCFEBD4697885F9F0AE0C865FC40CF2EB90681FDCA030CAB43A9",
-  "notes_ar": "تبديل العملة الأساسية صار ممكناً على الأجهزة المتزامنة، بأمان: الأجهزة تتوقف لحظات، ولا يدخل أي مبلغ بالعملة القديمة.",
-  "notes_en": "Switching the base currency now works on synced devices, safely: devices pause for a moment and no old-currency amount gets in.",
+  "version": "3.12",
+  "build": "2026-12-16",
+  "date": "2026-12-16",
+  "sha256": "76ba6e0637abfc82c6f9af89fba7ba1d0b1b397957443820f6bd8037c133f78a",
+  "size": 15439667,
+  "sig": "8CAA4E05B903EFC616585F16D51CCC5F11372900796DE41E48A3ED89608A42B7E7AFC271059C5F519E07C9624B52547D3D2D4333FD09A80F1D3DADDABBE8B870",
+  "notes_ar": "أنواع المستندات القابلة للتخصيص لكل المستندات (المبيعات والمشتريات والمرتجعات والسندات والإشعارات وأوامر البيع وحركات المخزون والعقود والإجازات وبنود الراتب والزبائن والموردين) مع فحص التعارض والمحاكاة قبل الحفظ؛ فاتورة بين الشركات الشقيقة؛ الفاتورة والإعدادات بشكل صفحة؛ جداول موحّدة للفواتير والسندات والجهات والعقود؛ منتقي تاريخ جديد؛ التحديث من نسخة احتياطية حين يُحجب GitHub؛ إصلاحات.",
+  "notes_en": "Customizable document types across all documents with conflict checks and a save preview; inter-company invoices; invoice and settings as pages; unified tables for invoices, vouchers, parties and contracts; new date picker; updates from a backup copy when GitHub is blocked; fixes.",
   "file": "ASAS_Books.html"
 }
