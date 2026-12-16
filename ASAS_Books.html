@@ -5470,6 +5470,19 @@ td.num bdi,td bdi[dir=ltr]{white-space:nowrap}
 .dli-def{display:flex;align-items:center;gap:var(--sp-2);margin-top:var(--sp-3);color:var(--muted);font-size:var(--fs-14);cursor:pointer}
 .dli-def input{width:auto;margin:0}
 
+/* الدخول بالإيميل (cg_eml.js) */
+.eml .lg-head small{display:block;line-height:var(--lh-relaxed,1.7)}
+.eml-form{padding:var(--sp-2) 0}
+.eml-form .lg-head{text-align:start;margin-bottom:var(--sp-4)}
+.eml-meter{margin-top:calc(var(--sp-2) * -1);margin-bottom:var(--sp-2)}
+.eml-note{font-size:var(--fs-12);color:var(--muted);line-height:1.7;margin:0 0 var(--sp-3)}
+.lg-field input.eml-code{font-size:var(--fs-24);letter-spacing:.35em;text-align:center;padding-inline:var(--sp-4);font-weight:var(--fw-bold,700)}
+.eml-ta{width:100%;border:1px solid var(--line);border-radius:var(--rad-md);background:var(--soft);color:var(--ink);font-family:monospace;font-size:var(--fs-12);padding:var(--sp-3);resize:vertical;word-break:break-all}
+.eml-row{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+.eml-links{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sp-1) var(--sp-2);margin-top:var(--sp-3)}
+.eml-card{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);flex-wrap:wrap;padding:14px;background:var(--soft);border-radius:var(--rad-md);margin-top:12px}
+#emlForgot{display:inline-block;margin-bottom:var(--sp-2);color:var(--navy3);font-weight:600}
+
 /* ===== الجدول الموحّد Data Grid (الدستور 6) — توكنز فقط، يفحصه lint (ملفات 47 فأعلى) ===== */
 .dg-host{container-type:inline-size;container-name:dg;display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .dg-bar{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;min-height:var(--ctl-md)}
@@ -5489,11 +5502,12 @@ td.num bdi,td bdi[dir=ltr]{white-space:nowrap}
 .dg{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--density-fs,var(--fs-14));font-variant-numeric:tabular-nums}
 .dg th,.dg td{padding:var(--density-cell-py) var(--density-cell-px);text-align:start;vertical-align:middle;border-bottom:var(--hairline) solid var(--table-border);background:var(--surface-raised)}
 .dg tbody tr{height:var(--density-row)}
+.dg tbody tr:nth-child(n) td{background:var(--surface-raised)} /* بلا تلوين متناوب مع الفواصل (الدستور 6.2)؛ قاعدة tbody tr:nth-child(2n) القديمة تغلب .dg td */
 .dg thead th{position:sticky;top:0;z-index:var(--layer-sticky);background:var(--table-head-bg);color:var(--table-head-text);font-size:var(--fs-13);font-weight:var(--fw-medium);white-space:nowrap}
 .dg tfoot td{position:sticky;bottom:0;z-index:var(--layer-sticky);background:var(--table-total-bg);font-weight:var(--fw-semibold);border-top:var(--hairline) solid var(--border-strong);border-bottom:0}
 .dg tbody tr:last-child td{border-bottom:0}
-.dg tbody tr:hover td{background:var(--table-row-hover)}
-.dg tbody tr.dg-on td{background:var(--table-row-selected)}
+.dg tbody tr:hover td,.dg tbody tr:nth-child(n):hover td{background:var(--table-row-hover)}
+.dg tbody tr.dg-on td,.dg tbody tr.dg-on:nth-child(n) td{background:var(--table-row-selected)}
 .dg-sort{display:inline-flex;align-items:center;gap:var(--sp-1);border:0;background:transparent;color:inherit;font:inherit;padding:0;cursor:pointer}
 .dg-sort:hover{color:var(--text-primary)}
 .dg-sort:focus-visible{outline:0;box-shadow:var(--focus);border-radius:var(--rad-xs)}
@@ -5520,6 +5534,8 @@ td.num bdi,td bdi[dir=ltr]{white-space:nowrap}
 .dg .dg-c-user{min-width:16ch;max-width:28ch}
 .dg .dg-c-actions{text-align:end;white-space:nowrap;position:sticky;inset-inline-end:0;width:1%}
 .dg thead .dg-c-actions{z-index:calc(var(--layer-sticky) + 1)}
+/* أيقونة فلتر العمود (البحث الذكي) لا تزيح رأس العمود الرقمي عن أرقامه: تذهب إلى بداية الخلية */
+.dg thead th:is(.dg-c-money,.dg-c-qty,.dg-c-pct) .cf-ic{position:absolute;inset-block:0;inset-inline-start:var(--sp-1);margin:0}
 .dg-tx{display:block;min-width:0;max-width:100%}
 .dg-clip{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .dg-sub{color:var(--text-secondary);font-size:var(--fs-13)}
@@ -5569,7 +5585,7 @@ td.num bdi,td bdi[dir=ltr]{white-space:nowrap}
   .dg tbody tr:nth-child(n) td.dg-c-check{position:absolute;inset-block-start:var(--sp-3);inset-inline-start:auto;inset-inline-end:var(--sp-3);width:auto;min-width:0}
   .dg tbody tr:nth-child(n) td.dg-c-check + td.dg-c-ref,.dg tbody tr:nth-child(n) td.dg-c-check ~ td.dg-c-text{padding-inline-end:var(--ctl-lg)}
   .dg tbody tr:nth-child(n) td.dg-c-actions{width:auto;justify-content:flex-end;gap:var(--sp-1);padding-block-start:var(--sp-2);border-top:var(--hairline) solid var(--table-border)}
-  .dg tbody tr:hover td,.dg tbody tr.dg-on td{background:transparent}
+  .dg tbody tr:hover td,.dg tbody tr.dg-on td,.dg tbody tr:nth-child(n):hover td,.dg tbody tr.dg-on:nth-child(n) td{background:transparent}
   .dg tbody tr.dg-on{background:var(--table-row-selected)}
   .dg tfoot tr{background:var(--table-total-bg)}
   .dg .dg-tot-l{font-weight:var(--fw-semibold)}
@@ -5578,6 +5594,46 @@ td.num bdi,td bdi[dir=ltr]{white-space:nowrap}
 /* مبلغ بعملة ثانية: الأساسية فوق والأصل تحتها بخط أصغر */
 .dg-money2{display:inline-flex;flex-direction:column;align-items:flex-end;line-height:var(--lh-tight)}
 .dg-money2 .dg-sub{font-size:var(--fs-12);color:var(--text-tertiary)}
+
+/* المرحلة (د): جدول مجمّع (قيود اليومية): القيد مجموعة سطور بـ rowspan، والفاصل الواضح بين القيود لا بين سطور القيد الواحد */
+.jr-host{container-type:inline-size;container-name:jr;min-width:0}
+.dg-grp tbody td{border-bottom-color:transparent}
+.dg-grp tbody tr.jr-last td,.dg-grp tbody td[rowspan]{border-bottom-color:var(--table-border)}
+.dg-grp tbody tr.jr-first:not(:first-child) td{border-top:var(--hairline) solid var(--table-border)}
+.dg-grp tbody tr:nth-child(n) td[rowspan]{vertical-align:top;background:var(--table-head-bg)}
+.jr-ref{display:inline-flex;align-items:center;gap:var(--sp-1);white-space:nowrap;font-weight:var(--fw-semibold)}
+.jr-tag{display:inline-grid;place-items:center;color:var(--text-tertiary)}
+.jr-tag .ic{width:var(--ic-sm);height:var(--ic-sm)}
+.jr-cp{font-size:var(--fs-13);white-space:nowrap}
+.jr-more td{text-align:start;background:var(--surface-sunken)}
+.jr-ok{color:var(--status-success-text)}
+.jr-bad{color:var(--status-danger-text)}
+.dg-grp .dg-c-actions .chip{white-space:nowrap}
+/* الهاتف: القيد بطاقة؛ رأسها الرقم والتاريخ والإجراء، وكل سطر حساب ومبلغه */
+@container jr (max-width:720px){
+  .jr-host .dg-wrap{border:0;background:transparent;overflow:visible}
+  .dg-grp,.dg-grp tbody,.dg-grp tfoot{display:block}
+  .jr-host table.dg-grp{min-width:0;width:100%} /* .table-wrap table{min-width:640px} القديم لا يسري على البطاقات */
+  .dg-grp thead{display:none}
+  .dg-grp tbody tr{height:auto;display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-3);padding:var(--sp-1) var(--sp-3);border-inline:var(--hairline) solid var(--table-border);background:var(--surface-raised)}
+  .dg-grp tbody tr.jr-first{margin-block-start:var(--sp-2);padding-block-start:var(--sp-3);border-block-start:var(--hairline) solid var(--table-border);border-start-start-radius:var(--rad-md);border-start-end-radius:var(--rad-md)}
+  .dg-grp tbody tr.jr-last{padding-block-end:var(--sp-3);border-block-end:var(--hairline) solid var(--table-border);border-end-start-radius:var(--rad-md);border-end-end-radius:var(--rad-md)}
+  .dg-grp tbody td,.dg-grp tbody td[rowspan]{display:block;padding:0;border:0;background:transparent;position:static;min-width:0;width:auto;max-width:none}
+  .dg-grp tbody td.dg-c-actions{margin-inline-start:auto}
+  .dg-grp tbody tr:nth-child(n) td[rowspan]{background:transparent}
+  .dg-grp tbody tr:not(.jr-first){border-block-start:var(--hairline) dashed var(--table-border)}
+  .dg-grp tbody tr.jr-first td.dg-c-actions{flex:none}
+  .dg-grp td.dg-c-actions .btn{min-width:var(--ctl-md);min-height:var(--ctl-md)} /* هدف لمس 40 على الأقل */
+  .dg-grp tbody tr.jr-first td.dg-c-text{margin-block-start:var(--sp-2)}
+  .dg-grp tbody td.dg-c-text{flex:1 1 50%;order:5;font-weight:var(--fw-medium)}
+  .dg-grp tbody td.dg-c-money{order:6;display:flex;gap:var(--sp-2);margin-inline-start:auto}
+  .dg-grp tbody td.dg-c-money::before{content:attr(data-label);color:var(--text-secondary);font-size:var(--fs-13)}
+  .dg-grp tbody td.dg-c-money:has(> .dg-nil){display:none}
+  .dg-grp tbody td.dg-c-text2{order:7;flex:1 1 100%;color:var(--text-secondary);font-size:var(--fs-13)}
+  .dg-grp tbody td.jr-cp{display:none}
+  .dg-grp tfoot tr{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-block-start:var(--sp-2);padding:var(--sp-3);border:var(--hairline) solid var(--table-border);border-radius:var(--rad-md);background:var(--table-total-bg)}
+  .dg-grp tfoot td{display:block;position:static;padding:0;border:0;background:transparent}
+}
 
 /* ===== منتقي التاريخ (الدستور 7.2) — توكنز فقط ===== */
 .dp{position:relative;display:inline-flex;align-items:center;width:var(--fld-date);max-width:100%;height:var(--ctl-md);border:var(--hairline) solid var(--input-border);border-radius:var(--rad-sm);background:var(--input-bg);color:var(--input-text);transition:border-color var(--mo-hover) var(--ease-standard)}
@@ -12079,25 +12135,28 @@ function renderJournal(){
   let list=[...entries].sort((a,b)=>a.id-b.id).filter(e=>{ if(from&&e.date<from) return false; if(to&&e.date>to) return false;
     if(q){ const hay=(e.desc||'')+' '+e.id+' '+e.lines.map(l=>{const a=byCode(l.acc); return (a?a.name+' '+a.code:l.acc)+' '+(l.note||'');}).join(' '); if(!hay.toLowerCase().includes(q)) return false; } return true; });
   if(!list.length){ $('journalTable').innerHTML='<div class="empty">'+t('noEntries')+'</div>'; return; }
-  let html=`<table><thead><tr><th>${t('entry')}</th><th>${t('date')}</th><th>${t('account')}</th><th class="num">${t('debit')}</th><th class="num">${t('credit')}</th><th>${t('desc')}</th><th>${t('counterAcc')}</th><th></th></tr></thead><tbody>`;
+  // المرحلة (د): أنماط الجدول الموحّد (الدستور 6) مع بقاء القيد مجموعة سطور (rowspan) كما في دفاتر المحاسبة؛ البحث الذكي يعتمدها
+  const nil='<span class="dg-nil">—</span>', mon=v=>+v?`<span class="dg-num">${esc(formatMoney(+v))}</span>`:nil, cur=settings.currency?` <small class="dg-cur">(${esc(settings.currency)})</small>`:'';
+  let html=`<div class="dg-wrap" tabindex="0" role="region" aria-label="${esc(t('entries'))}"><table class="dg dg-grp jr"><thead><tr><th class="dg-c-ref">${t('entry')}</th><th class="dg-c-date">${t('date')}</th><th class="dg-c-text">${t('account')}</th><th class="dg-c-money num">${t('debit')}${cur}</th><th class="dg-c-money num">${t('credit')}${cur}</th><th class="dg-c-text2">${t('desc')}</th><th class="dg-c-text2">${t('counterAcc')}</th><th class="dg-c-actions"><span class="dg-sr">${esc(settings.lang==='en'?'Actions':'إجراءات')}</span></th></tr></thead><tbody>`;
   let totD=0,totC=0,move=0;
   list.forEach(e=>e.lines.forEach(l=>{ move++; totD+=+l.d||0; totC+=+l.c||0; }));
   // (228) الأداء: أحدث القيود فقط عند كثرتها، والمجاميع للكل
   const JL=window.JLIM||1000, hid=Math.max(0,list.length-JL); const shown=hid?list.slice(hid):list;
-  if(hid) html+=`<tr class="q12-more"><td colspan="8" style="text-align:center"><span class="muted">${esc(q12L('عُرض أحدث '+JL+' قيداً من '+list.length+'. استعمل البحث أو التاريخ للتضييق.','Showing the latest '+JL+' of '+list.length+' entries. Use search or dates to narrow.'))}</span> <button class="btn btn-ghost btn-sm" id="q12JMore" onclick="window.JLIM=(window.JLIM||1000)+2000;renderJournal()">${esc(q12L('عرض المزيد','Show more'))}</button></td></tr>`;
-  shown.forEach(e=>{ e.lines.forEach((l,i)=>{ const a=byCode(l.acc);
-    const locked=e.invId||e.opening===false; // الفواتير لا تُعدّل من هنا
-    html+=`<tr>
-      ${i===0?`<td rowspan="${e.lines.length}" style="background:var(--row-lvl1);font-weight:900;text-align:center">${entLink(e.id)}${e.opening?'<br><span class="chip gold"><svg class="ic"><use href="#i-flag"/></svg></span>':''}${e.invId?'<br><span class="chip gold"><svg class="ic"><use href="#i-cheque"/></svg></span>':''}</td>`:''}
-      ${i===0?`<td rowspan="${e.lines.length}" style="background:var(--row-lvl1)">${dateFmt(e.date)}</td>`:''}
-      <td>${a?accLink(l.acc):'<span class="neg">'+esc(l.acc)+' ؟</span>'}</td>
-      <td class="num">${+l.d?fmt(+l.d):'—'}</td><td class="num">${+l.c?fmt(+l.c):'—'}</td>
-      <td style="font-size:12px;color:var(--muted)">${esc(l.note||e.desc||'—')}</td>
-      <td style="font-size:11.5px">${counterpart(e,l)}</td>
-      ${i===0?`<td rowspan="${e.lines.length}" style="background:var(--row-lvl1);white-space:nowrap">${sysEntry(e)?docTagFor(e):`<button class="btn btn-ghost btn-sm" onclick="openEntryModal(${e.id})">${t('edit')}</button> <button class="btn btn-danger btn-sm" onclick="deleteEntry(${e.id})">${t('del')}</button>`}</td>`:''}
+  if(hid) html+=`<tr class="q12-more jr-more"><td colspan="8"><span class="muted">${esc(q12L('عُرض أحدث '+JL+' قيداً من '+list.length+'. استعمل البحث أو التاريخ للتضييق.','Showing the latest '+JL+' of '+list.length+' entries. Use search or dates to narrow.'))}</span> <button class="btn btn-ghost btn-sm" id="q12JMore" onclick="window.JLIM=(window.JLIM||1000)+2000;renderJournal()">${esc(q12L('عرض المزيد','Show more'))}</button></td></tr>`;
+  const ed=esc(t('edit')), dl=esc(t('del'));
+  shown.forEach(e=>{ const n=e.lines.length, rs=n>1?` rowspan="${n}"`:'';
+    e.lines.forEach((l,i)=>{ const a=byCode(l.acc); const note=l.note||e.desc||'';
+    html+=`<tr class="${i===0?'jr-first':''}${i===n-1?' jr-last':''}">
+      ${i===0?`<td class="dg-c-ref"${rs}><span class="jr-ref">${entLink(e.id)}${e.opening?`<span class="jr-tag" title="${esc(t('openingEntry'))}">${ico('flag')}</span>`:''}${e.invId?`<span class="jr-tag">${ico('cheque')}</span>`:''}</span></td><td class="dg-c-date"${rs}><span class="dg-date">${esc(formatDate(e.date))}</span></td>`:''}
+      <td class="dg-c-text">${a?accLink(l.acc):'<span class="dg-neg">'+esc(l.acc)+' ؟</span>'}</td>
+      <td class="dg-c-money" data-label="${esc(t('debit'))}">${mon(l.d)}</td><td class="dg-c-money" data-label="${esc(t('credit'))}">${mon(l.c)}</td>
+      <td class="dg-c-text2">${note?`<span class="dg-clip" title="${esc(note)}">${esc(note)}</span>`:nil}</td>
+      <td class="dg-c-text2 jr-cp">${counterpart(e,l)}</td>
+      ${i===0?`<td class="dg-c-actions"${rs}>${sysEntry(e)?docTagFor(e):`<button type="button" class="btn btn-ghost btn-sm btn-icon" title="${ed}" aria-label="${ed} ${e.id}" onclick="openEntryModal(${e.id})">${ico('edit')}</button><button type="button" class="btn btn-ghost btn-sm btn-icon dg-danger" title="${dl}" aria-label="${dl} ${e.id}" onclick="deleteEntry(${e.id})">${ico('trash')}</button>`}</td>`:''}
     </tr>`; }); });
-  html+=`</tbody><tfoot><tr><td colspan="3">${t('total')} — ${list.length} ${t('entries')} / ${move} ${t('moves')}</td><td class="num">${fmt(totD)}</td><td class="num">${fmt(totC)}</td><td colspan="3">${Math.abs(totD-totC)<0.005?ico('check')+' '+t('balancedOK'):ico('alert')+' '+t('balancedBad')}</td></tr></tfoot></table>`;
-  $('journalTable').innerHTML=html;
+  const bal=Math.abs(totD-totC)<0.005;
+  html+=`</tbody><tfoot><tr><td class="dg-tot-l" colspan="3">${t('total')} — ${formatNumber(list.length)} ${t('entries')} / ${formatNumber(move)} ${t('moves')}</td><td class="dg-c-money"><span class="dg-num">${esc(formatMoney(totD))}</span></td><td class="dg-c-money"><span class="dg-num">${esc(formatMoney(totC))}</span></td><td colspan="3" class="${bal?'jr-ok':'jr-bad'}">${bal?ico('check')+' '+t('balancedOK'):ico('alert')+' '+t('balancedBad')}</td></tr></tfoot></table></div>`;
+  const jh=$('journalTable'); jh.classList.add('jr-host'); jh.innerHTML=html;
 }
 function fillAllSelects(){
   // قوائم الحسابات
@@ -17938,7 +17997,7 @@ async function aesDecrypt(key, obj){ const pt=await crypto.subtle.decrypt({name:
 async function sha256Hex(str){ const h=await crypto.subtle.digest('SHA-256', enc.encode(str)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
 /* ---------- إصدار المنتج (لتمييز أحدث نسخة عند التوزيع) ---------- */
-const APP_VERSION='3.12';
+const APP_VERSION='3.13';
 const APP_BUILD='2026-12-16';
 /* ---------- ترخيص الجهاز الإجباري (مستقل عن الأمان) ---------- */
 const LIC_KEY='contracting_license_v1';
@@ -21277,7 +21336,7 @@ function addTableExports(root){
    لا تمرير أفقي: على ≤900px دائماً، وحتى 1180px إن فاض الجدول عن عرضه.
    لا يغيّر نص الخلايا (البحث الذكي والتصدير يقرآن النص نفسه)؛ العناوين من thead عبر data-l.
 ============================================================ */
-const MC_SKIP='#tradingReport,#plReport,#bsReport,.entry-lines,.inv-lines,.no-mc,.no-xl,.lb-tbl,#invoiceModal,#entryModal,.dx-card,.print-only,.ix-mx table,.dg-host'; // .dg-host: الجدول الموحّد يرسم بطاقاته بنفسه (47_dg.css)
+const MC_SKIP='.jr,#tradingReport,#plReport,#bsReport,.entry-lines,.inv-lines,.no-mc,.no-xl,.lb-tbl,#invoiceModal,#entryModal,.dx-card,.print-only,.ix-mx table,.dg-host'; // .dg-host: الجدول الموحّد يرسم بطاقاته بنفسه (47_dg.css)
 const MC_AMT=/(المبلغ|الإجمالي|الاجمالي|القيمة|الصافي|الرصيد|المتبقي|amount|total|value|net|balance|remaining)/i;
 const MC_ST=/(الحالة|حالة|status|state)/i;
 function mcTxt(el){ return (el.textContent||'').replace(/[\u200e\u200f\u061c\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim(); }
@@ -38229,6 +38288,173 @@ function dliPageExtras(){ const act=document.querySelector('#page-ctDeliveries .
   if(host) host.querySelectorAll('tbody tr').forEach(tr=>{ const b=tr.querySelector('.dl-mark'); const m=b&&/ctMark\((-\d+)/.exec(b.getAttribute('onclick')||''); const pb=tr.querySelector('button[onclick^="printContract(-"]');
     if((m||pb)&&!tr.querySelector('.dli-kind')){ const td=tr.cells[1]; if(td) td.insertAdjacentHTML('beforeend',`<span class="ct-sub dli-kind">${esc(dliL('فاتورة بيع','Sales invoice'))}</span>`); } }); }
 
+/* ===== ASAS EMAIL — الدخول بالإيميل مع رمز تحقق (eml*، 2026-12-16، التصميم في تصميم_الدخول_بالإيميل.md) =====
+   - إلزامي لكل المستخدمين. الإيميل سمة على سجل المستخدم (u.email، u.emailAt) واسم المستخدم لا يتغيّر (سجل التدقيق والاعتمادات مرتبطة به). كلمة السر لا تغادر الجهاز.
+   - تثبيت جديد: بوابة كاملة الشاشة قبل أي شيء (إيميل + كلمة سر + رمز) ثم setupSecurity نفسها.
+   - تثبيت قائم: مهلة الأمان نفسها (idGraceDays) ثم يتوقف الإدخال لذلك المستخدم (whyBlocked)، والقراءة والتصدير باقيان. مستخدم يضيفه المدير بعد ذلك (u.emNew): يتحقق عند أول دخول.
+   - الإنترنت لمرة واحدة. بلا إنترنت: رمز بديل يوقّعه البائع من وحدة تحكمه (ASAS-EML1|جهاز|إيميل|nonce)، لمرة واحدة ولهذا الجهاز.
+   - الاسترجاع بالإيميل قفل من جزأين: u.emx = نسخة DEK مغلّفة بـ K (وkid) على الجهاز، وK يشتقّه الوسيط ولا يسلّمه إلا بعد رمز صحيح. u.emk = K مغلّفاً بـ DEK (لإعادة التغليف بعد تدوير المفتاح).
+   - لا فرض قبل أن يؤكّد الوسيط أن البريد يعمل (svc من GET /)، ولا في الشركات التجريبية ولا نسخة التطوير (إلا window.__emlForce)، ولا حيث لا يوجد crypto.subtle (http على هاتف). */
+const EML_KEY='asas_email_v1', EML={gate:false,S:null,tick:null};
+function emlL(a,e){ return (settings.lang||'ar')==='en'?e:a; }
+function emlSt(){ try{ return JSON.parse(localStorage.getItem(EML_KEY)||'{}')||{}; }catch(e){ return {}; } }
+function emlPut(o){ try{ localStorage.setItem(EML_KEY,JSON.stringify(o)); }catch(e){} }
+function emlNorm(x){ const e=String(x||'').trim().toLowerCase(); return e.length<=254&&/^[a-z0-9_%+-]+(\.[a-z0-9_%+-]+)*@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,24}$/.test(e)&&e.indexOf('@')<=64?e:''; }
+function emlDev(){ try{ return String(getDeviceLicense().id||''); }catch(e){ return ''; } }
+function emlEnforce(){ try{ if(cdmIsDemo()) return false; }catch(e){} return (typeof APP_INTEGRITY!=='undefined'||!!window.__emlForce)&&!!(window.crypto&&crypto.subtle); }
+async function emlFetch(path,body){ const c=new AbortController(), tm=setTimeout(()=>c.abort(),body?30000:5000);
+  try{ const r=await fetch(relayBase()+path,body?{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body),signal:c.signal}:{signal:c.signal}); let j=null; try{ j=await r.json(); }catch(e){} return j||{ok:false,err:'upstream'}; }
+  catch(e){ return {ok:false,err:'net'}; } finally{ clearTimeout(tm); } }
+// هل خدمة البريد تعمل على الوسيط؟ 1 نعم، 0 لا (لا فرض)، غير معروف = لم يتصل الجهاز بعد
+async function emlPing(){ const j=await emlFetch(''); if(j&&j.service&&typeof j.otp==='boolean'||j&&j.service){ const o=emlSt(); o.svc=j.otp?1:0; o.at=Date.now(); emlPut(o); } return emlSt().svc; }
+function emlUsers(){ const m=getSecMeta(); return (m&&m.users)||[]; }
+function emlMe(){ return SESSION&&SESSION.user?emlUsers().find(u=>u.username===SESSION.user)||null:null; }
+function emlByMail(e){ e=emlNorm(e); return e?emlUsers().find(u=>u.email===e)||null:null; }
+/* حالة المستخدم الداخل: null = لا شيء مطلوب */
+function emlUserState(){ if(!emlEnforce()||!securityEnabled()) return null; const u=emlMe(); if(!u||u.role==='owner'||u.emailAt) return null; const o=emlSt(); if(o.svc!==1) return null;
+  if(u.emNew) return {left:0,over:true,hard:true}; o.since=o.since||{}; const k=CO_CUR+'|'+u.username; if(!o.since[k]){ o.since[k]=Date.now(); emlPut(o); } const left=idDaysLeft(o.since[k]); return {left:Math.max(0,left),over:left<=0}; }
+p1Wrap('whyBlocked',f=>function(perm){ const w=f.apply(this,arguments); if(w||!['write','delete','approve'].includes(perm)) return w; try{ const s=emlUserState(); if(s&&s.over) return emlL('انتهت مهلة التحقق من إيميلك. أضفه من الإعدادات ← المستخدمون كي تستمر بالإدخال. البيانات سليمة وتستطيع قراءتها وتصديرها.','The grace period to verify your email has ended. Add it in Settings → Users to keep entering data. Your data is safe and you can read and export it.'); }catch(e){} return w; });
+p1Wrap('buildAlerts',f=>function(){ const A=f.apply(this,arguments); try{ const s=emlUserState(); if(s&&Array.isArray(A)) A.push({sev:s.over?'danger':'warn',icon:'user',page:'users',text:s.over?emlL('الإدخال متوقف لحسابك حتى تتحقق من إيميلك.','Data entry is stopped for your account until you verify your email.'):emlL('أضف إيميلك وتحقق منه. يتوقف الإدخال بعد ','Add and verify your email. Data entry stops in ')+s.left+emlL(' يوماً.',' days.')}); }catch(e){} return A; });
+/* ---------- الواجهة: خطوات واحدة داخل شاشة الدخول (بوابة) أو نافذة ----------
+   S={mode:'setup'|'user'|'reset', host:'gate'|'modal', step:'mail'|'code'|'alt', email, pass, hard, done} */
+const EML_ERR={ net:['لا يوجد اتصال بالإنترنت. تحقق منه ثم حاول مجدداً، أو استعمل الرمز البديل.','No internet connection. Check it and try again, or use the alternate code.'],
+  email:['الإيميل غير صحيح. مثال: name@example.com','The email is not valid. Example: name@example.com'], rate:['طلبات كثيرة. انتظر ساعة ثم حاول مجدداً.','Too many requests. Wait an hour, then try again.'],
+  full:['خدمة الرسائل مشغولة اليوم. استعمل الرمز البديل أو حاول غداً.','The mail service is full today. Use the alternate code or try tomorrow.'], mail:['تعذّر إرسال الرسالة الآن. حاول بعد قليل، أو استعمل الرمز البديل.','The email could not be sent now. Try again shortly, or use the alternate code.'],
+  expired:['انتهت صلاحية الرمز. اطلب رمزاً جديداً.','The code has expired. Request a new one.'], tries:['محاولات كثيرة خاطئة. اطلب رمزاً جديداً.','Too many wrong attempts. Request a new code.'], busy:['حاول مرة أخرى.','Try again.'] };
+function emlErrText(r){ if(r.err==='wait') return emlL('أُرسل رمز إلى هذا الإيميل قبل قليل. انتظر ','A code was sent to this email a moment ago. Wait ')+(r.wait||60)+emlL(' ثانية ثم أعد المحاولة.',' seconds, then try again.'); if(r.err==='code') return emlL('الرمز غير صحيح. بقي لك ','Wrong code. Attempts left: ')+r.left+emlL(' محاولات.','.'); const x=EML_ERR[r.err]||['خدمة التحقق غير متاحة الآن. حاول بعد قليل، أو استعمل الرمز البديل.','The verification service is not available now. Try again shortly, or use the alternate code.']; return emlL(x[0],x[1]); }
+function emlDigits(x){ return String(x||'').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/\D/g,''); }
+function emlShowErr(t){ const e=$('emlErr'); if(e){ e.innerHTML=t?ico('alert')+'<span>'+esc(t)+'</span>':''; } return false; }
+function emlBusy(on){ const b=$('emlGoBtn'); if(b){ b.classList.toggle('loading',on); b.disabled=on; } }
+function emlFld(id,label,icon,attrs,eye){ return `<div class="lg-field"><label for="${id}">${esc(label)}</label><div class="lg-inwrap"><span class="lg-lead">${ico(icon)}</span><input id="${id}" ${attrs}>${eye?`<button type="button" class="lg-eye" title="${esc(t('showPw'))}" aria-label="${esc(t('showPw'))}" onclick="togglePw('${id}',this)"><svg class="ic"><use href="#i-eye"/></svg></button>`:''}</div></div>`; }
+function emlPwFields(reset){ return emlFld('emlP1',reset?emlL('كلمة السر الجديدة','New password'):emlL('كلمة السر (6 أحرف على الأقل)','Password (at least 6 characters)'),'lock','type="password" autocomplete="new-password" maxlength="200" oninput="renderPwStrength(this.value,\'emlMeter\')"',1)+'<div id="emlMeter" class="eml-meter"></div>'+emlFld('emlP2',emlL('أعد كتابة كلمة السر','Repeat the password'),'lock','type="password" autocomplete="new-password" maxlength="200"',1); }
+function emlInner(){ const S=EML.S, setup=S.mode==='setup', reset=S.mode==='reset'; let h='', title, sub, go, links=[];
+  if(S.step==='mail'){
+    title=setup?emlL('أنشئ حساب الدخول','Create your sign-in account'):reset?emlL('استرجاع كلمة السر','Reset your password'):S.change?emlL('تغيير إيميل الدخول','Change your sign-in email'):emlL('تحقق من إيميلك','Verify your email');
+    sub=setup?emlL('تدخل بهذا الإيميل وكلمة السر كل مرة. الإنترنت يلزم الآن فقط، لاستلام رمز التحقق.','You sign in with this email and password every time. Internet is needed only now, to receive the verification code.'):reset?emlL('نرسل رمزاً إلى إيميلك، ثم تختار كلمة سر جديدة. بياناتك تبقى كما هي.','We send a code to your email, then you choose a new password. Your data stays as it is.'):emlL('تدخل به بدل اسم المستخدم، وتسترجع به كلمة السر إن نسيتها.','You sign in with it instead of the username, and use it to reset a forgotten password.');
+    h=emlFld('emlMail',emlL('الإيميل','Email'),'user',`type="email" inputmode="email" dir="ltr" autocomplete="${setup?'username':'email'}" maxlength="254" spellcheck="false" value="${esc(S.email||'')}"`)+(setup?emlPwFields():'')+(S.change?emlFld('emlCur',emlL('كلمة سرك الحالية','Your current password'),'lock','type="password" autocomplete="current-password"',1):'');
+    go=emlL('أرسل رمز التحقق','Send the code');
+    if(setup) h+=`<p class="eml-note">${esc(emlL('يصل إيميلك إلى بائع البرنامج للتحقق والاسترجاع والدعم. كلمة السر لا تغادر هذا الجهاز.','Your email is sent to the software vendor for verification, password reset and support. Your password never leaves this device.'))}</p>`;
+    if(S.host==='gate'&&setup) links.push([emlL('English','العربية'),'emlLang()']);
+  } else if(S.step==='code'){
+    title=emlL('أدخل الرمز','Enter the code'); sub=emlL('أرسلنا رمزاً من 6 أرقام إلى ','We sent a 6-digit code to ')+'⁨'+S.email+'⁩'+emlL('. إن لم تجده فابحث في البريد المزعج.','. If you cannot find it, check your spam folder.');
+    h=`<div class="lg-field"><label for="emlCode">${esc(emlL('رمز التحقق','Verification code'))}</label><input id="emlCode" class="eml-code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></div>`+(reset?emlPwFields(1):'');
+    go=reset?emlL('احفظ كلمة السر الجديدة','Save the new password'):emlL('تأكيد','Confirm'); links.push([emlL('أرسل رمزاً جديداً','Send a new code'),'emlResend()','emlRe'],[emlL('تغيير الإيميل','Change the email'),"emlStep('mail')"]);
+  } else {
+    title=emlL('الرمز البديل','Alternate code'); sub=emlL('إن لم يصلك الإيميل أو لا يوجد إنترنت: أرسل هذا الطلب إلى الدعم بأي وسيلة، والصق الرد هنا.','If the email does not arrive or there is no internet: send this request to support by any means, then paste the reply here.');
+    h=`<div class="lg-field"><label for="emlReq">${esc(emlL('طلبك','Your request'))}</label><textarea id="emlReq" class="eml-ta" dir="ltr" rows="3" readonly onclick="this.select()">${esc(S.req||'')}</textarea></div><div class="eml-row"><button type="button" class="btn btn-ghost btn-sm" onclick="copyText($('emlReq').value,this)">${ico('copy')} ${esc(emlL('انسخ','Copy'))}</button>${SUPPORT_WHATSAPP?`<button type="button" class="btn btn-ghost btn-sm" onclick="emlAltWa()">${ico('chat')} ${esc(emlL('أرسله بواتساب','Send by WhatsApp'))}</button>`:''}</div>
+      <div class="lg-field"><label for="emlAltTx">${esc(emlL('رد الدعم','Reply from support'))}</label><textarea id="emlAltTx" class="eml-ta" dir="ltr" rows="3" spellcheck="false"></textarea></div>`;
+    go=emlL('تأكيد','Confirm'); links.push([emlL('رجوع','Back'),"emlStep('mail')"]);
+  }
+  if(S.step!=='alt'&&!reset) links.push([emlL('لا إنترنت أو لم يصلني الرمز','No internet or no code'),'emlAlt()']);
+  if(reset) links.push([emlL('رجوع إلى الدخول','Back to sign-in'),'emlCancel()']); else if(S.host==='gate'&&S.mode==='user') links.push([emlL('خروج','Sign out'),'emlOut()']); else if(S.host==='modal') links.push([emlL('لاحقاً','Later'),'emlCancel()']);
+  return `<form class="${S.host==='gate'?'lg-card':'eml-form'} eml" id="emlForm" onsubmit="emlGo();return false;" novalidate><div class="lg-head"><b>${esc(title)}</b><small>${esc(sub)}</small></div>${h}<div id="emlErr" class="lg-err" role="alert"></div>
+    <button type="submit" class="btn btn-primary lg-btn" id="emlGoBtn"><span class="lg-spin"></span><span>${esc(go)}</span></button><div class="eml-links">${links.map(x=>`<button type="button" class="btn btn-text btn-sm"${x[2]?` id="${x[2]}"`:''} onclick="${x[1]}">${esc(x[0])}</button>`).join('')}</div></form>`; }
+// المعرّفات لا تطابق أسماء الدوال: داخل <form> يحجب المعرّف الدالة في onclick/onsubmit
+function emlRender(){ const S=EML.S; if(!S) return; if(S.host==='gate'){ EML.gate=true; $('loginScreen').innerHTML=lgShell(emlInner()); $('loginScreen').style.display='flex'; setAppLocked(true); }
+  else { const m=p1Modal('emlModal',S.mode==='setup'?emlL('تفعيل الأمان','Turn on security'):emlL('إيميل الدخول','Sign-in email'),emlInner(),460); m.onclick=null; }
+  clearInterval(EML.tick); if(S.step==='code'){ emlTick(); EML.tick=setInterval(emlTick,1000); }
+  setTimeout(()=>{ const e=$(S.step==='mail'?(S.email&&$('emlP1')?'emlP1':'emlMail'):S.step==='code'?'emlCode':'emlAltTx'); if(e) e.focus(); },80); }
+function emlTick(){ const b=$('emlRe'), S=EML.S; if(!b||!S){ clearInterval(EML.tick); return; } const w=Math.ceil(((S.next||0)-Date.now())/1000); b.disabled=w>0; b.textContent=emlL('أرسل رمزاً جديداً','Send a new code')+(w>0?' ('+w+')':''); }
+function emlStep(s){ if(!EML.S) return; EML.S.step=s; emlRender(); }
+function emlLang(){ const e=$('emlMail'); if(e) EML.S.email=e.value.trim(); toggleLang(); emlRender(); }
+function emlStart(o){ EML.S=Object.assign({step:'mail',host:'modal',email:''},o); emlRender(); }
+function emlClose(){ const S=EML.S; clearInterval(EML.tick); EML.S=null; if(S&&S.host==='gate'){ EML.gate=false; $('loginScreen').style.display='none'; $('loginScreen').innerHTML=''; setAppLocked(false); } else closeModal('emlModal'); return S; }
+function emlCancel(){ const S=EML.S; emlClose(); if(S&&S.mode==='reset') showLoginScreen(); }
+async function emlOut(){ await sessionWindDown(); SESSION={user:null,role:null,dek:null}; clearSession(); location.reload(); }
+/* قراءة الخطوة الأولى والتحقق منها محلياً */
+function emlPassBad(p1,p2){ if(String(p1||'').length<6) return t('passTooShort'); const b=q13PwBad(p1); if(b) return b; return p1!==p2?t('passMismatch'):''; }
+async function emlReadMail(){ const S=EML.S, e=emlNorm($('emlMail').value); if(!e) return emlShowErr(emlErrText({err:'email'}));
+  if(S.mode==='reset'){ const u=emlByMail(e); if(!u||!u.emx||!u.active) return emlShowErr(emlL('هذا الإيميل غير مسجّل للاسترجاع على هذا الجهاز. استعمل رمز الاسترداد، أو اطلب من المدير كلمة سر مؤقتة.','This email is not set up for password reset on this device. Use the recovery code, or ask the administrator for a temporary password.')); S.user=u.username; }
+  else { const o=emlByMail(e); if(o&&!(S.mode==='user'&&o.username===SESSION.user)) return emlShowErr(emlL('هذا الإيميل لمستخدم آخر على هذا الجهاز.','This email belongs to another user on this device.')); }
+  if(S.mode==='setup'){ const bad=emlPassBad($('emlP1').value,$('emlP2').value); if(bad) return emlShowErr(bad); S.pass=$('emlP1').value; }
+  if(S.change&&!S.curOk){ try{ await unwrapDEK(emlMe(),$('emlCur').value); S.curOk=true; }catch(x){ return emlShowErr(emlL('كلمة السر الحالية غير صحيحة.','The current password is wrong.')); } }
+  if(S.email!==e) S.next=0; S.email=e; return true; }
+async function emlSend(){ const S=EML.S, q={v:1,email:S.email,dev:emlDev(),purpose:S.mode==='reset'?'reset':'verify',lang:settings.lang==='en'?'en':'ar'}; try{ const L=getDeviceLicense(); if(L.key) q.key=L.key; }catch(e){}
+  const r=await emlFetch('otp/send',q); if(EML.S!==S) return false;
+  if(r.ok||(r.err==='wait'&&r.live)){ S.next=Date.now()+(r.wait||60)*1000; return true; } // live = أُرسل لهذا الجهاز رمز قبل لحظات وما زال صالحاً؛ بدونه لا رمز في الطريق فتظهر المهلة
+  return emlShowErr(emlErrText(r)); }
+async function emlResend(){ emlShowErr(''); const b=$('emlRe'); if(b) b.disabled=true; await emlSend(); emlTick(); }
+async function emlGo(){ const S=EML.S; if(!S||S.busy) return false; S.busy=true; emlShowErr(''); emlBusy(true);
+  try{
+    if(S.step==='mail'){ if(!await emlReadMail()) return false; if((S.next||0)>Date.now()||await emlSend()) emlStep('code'); return true; }
+    if(S.step==='alt') return await emlAltGo();
+    const code=emlDigits($('emlCode').value); if(code.length!==6) return emlShowErr(emlL('الرمز 6 أرقام.','The code has 6 digits.'));
+    let np=''; if(S.mode==='reset'){ np=$('emlP1').value; const bad=emlPassBad(np,$('emlP2').value); if(bad) return emlShowErr(bad); }
+    const u0=S.mode==='reset'?emlUsers().find(x=>x.username===S.user):null, kid=u0?u0.emx.k:[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
+    const q={v:1,email:S.email,dev:emlDev(),purpose:S.mode==='reset'?'reset':'verify',code,kid,app:APP_VERSION}; try{ q.tag=licTag(true); q.company=orgName()||''; }catch(e){}
+    const r=await emlFetch('otp/verify',q); if(EML.S!==S) return false; if(!r.ok) return emlShowErr(emlErrText(r));
+    if(S.mode==='reset') return await emlResetDone(S,r.k,np);
+    return await emlVerified(S,{k:r.k,kid,via:'otp'});
+  }catch(e){ console.warn('eml',e); return emlShowErr(t('tError')); }
+  finally{ S.busy=false; emlBusy(false); } }
+/* ---------- بعد التحقق ---------- */
+const emlKek=hex=>crypto.subtle.importKey('raw',Uint8Array.from(hex.match(/../g).map(h=>parseInt(h,16))),'AES-GCM',false,['encrypt','decrypt']);
+async function emlSeal(u,k,kid){ const raw=sessionDekRaw(); if(!raw||!/^[0-9a-f]{64}$/.test(k||'')) return; u.emx={k:kid,box:await aesEncrypt(await emlKek(k),b64(raw))}; u.emk=await aesEncrypt(SESSION.dek,k); }
+async function emlMark(user,email,o){ const m0=getSecMeta().users.find(x=>x.username===user), patch={}; if(o.k) await emlSeal(patch,o.k,o.kid); // التشفير أولاً ثم قراءة وكتابة متتاليتان بلا انتظار بينهما
+  const m=getSecMeta(), u=m.users.find(x=>x.username===user); if(!u) return false; delete u.emNew; delete u.emx; delete u.emk; Object.assign(u,patch,{email,emailAt:Date.now(),emVia:o.via}); setSecMeta(m);
+  try{ adLog('security','user',emlL('تحقق الإيميل: ','Email verified: ')+user+' · '+email+(m0&&m0.emailAt&&m0.email!==email?' ('+m0.email+')':'')+(o.via==='alt'?emlL(' · بالرمز البديل',' · alternate code'):'')); persistQuiet(); }catch(e){} return true; }
+function emlUserName(email){ const b=email.split('@')[0].replace(/[^a-z0-9._-]/g,'').slice(0,40)||'admin'; return b; }
+async function emlVerified(S,o){
+  if(S.mode==='setup'){ const user=emlUserName(S.email); let rc; try{ rc=await setupSecurity(user,S.pass,0); }catch(e){ return emlShowErr(t('storageFull')); }
+    CURRENT_USER=user; await emlMark(user,S.email,o); S.pass=''; try{ q13PwStamp(user); }catch(e){} logAudit('create','entry',t('securityEnabled')); persistQuiet(); emlClose(); try{ updateUserChip(); applyRoleUI(); renderUsers(); resetIdle(); }catch(e){}
+    showRecoveryCode(rc,true); await emlWait(()=>!$('recoveryShowModal').classList.contains('open')); if(S.done) S.done(); return true; }
+  if(!await emlMark(SESSION.user,S.email,o)) return emlShowErr(t('tError')); emlClose(); toast(emlL('تم التحقق من إيميلك. ادخل به من الآن.','Your email is verified. Sign in with it from now on.'),'success'); try{ applyRoleUI(); renderUsers(); }catch(e){} if(S.done) S.done(); return true; }
+async function emlResetDone(S,k,np){ const u0=emlUsers().find(x=>x.username===S.user); let raw; try{ raw=unb64(await aesDecrypt(await emlKek(k),u0.emx.box)); if(raw.length!==32) throw 0; }catch(e){ return emlShowErr(emlL('تعذّر فتح نسخة المفتاح على هذا الجهاز. استعمل رمز الاسترداد.','The key copy on this device could not be opened. Use the recovery code.')); }
+  const w=await wrapDEKForUser(raw,np), m=getSecMeta(), u=m.users.find(x=>x.username===S.user); if(!u||!u.active) return emlShowErr(t('tError')); Object.assign(u,w); delete u.dkrTemp; delete u.dkrReset; delete u.qlk; m.q13pw=m.q13pw||{}; m.q13pw[u.username]=Date.now();
+  m.emrLog=(m.emrLog||[]).concat({u:u.username,at:new Date().toISOString(),dev:emlDev()}).slice(-20); setSecMeta(m); try{ const F=q13St(); delete F.fail; q13StSet(F); }catch(e){}
+  const em=S.email; emlClose(); showLoginScreen(); if($('lgUser')) $('lgUser').value=em; toast(emlL('حُفظت كلمة السر الجديدة. ادخل بها الآن.','The new password is saved. Sign in with it now.'),'success'); setTimeout(()=>{ if($('lgPass')) $('lgPass').focus(); },150); return true; } // الدخول العادي بعدها، فتبقى الخطوة الثانية (TOTP) مطلوبة
+/* ---------- الرمز البديل (بلا إنترنت) ---------- */
+async function emlAlt(){ const S=EML.S; if(S.step==='mail'&&!await emlReadMail()) return; const o=emlSt(); if(!o.req||o.req.e!==S.email||o.req.d!==emlDev()) o.req={e:S.email,d:emlDev(),n:[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('')}; emlPut(o);
+  let tag=''; try{ tag=licTag(true); }catch(e){} S.req='ASAS-EMR1.'+btoa(JSON.stringify({d:o.req.d,e:o.req.e,n:o.req.n,t:tag})); emlStep('alt'); }
+function emlAltWa(){ window.open('https://wa.me/'+SUPPORT_WHATSAPP.replace(/\D/g,'')+'?text='+encodeURIComponent(emlL('أحتاج رمز التحقق البديل لبرنامج ASAS Books:','I need the alternate verification code for ASAS Books:')+'\n'+EML.S.req),'_blank','noopener'); }
+async function emlAltGo(){ const S=EML.S, o=emlSt(), q=o.req, sig=$('emlAltTx').value.replace(/^\s*ASAS-EML1\./i,'').replace(/[^0-9A-Fa-f]/g,''); let ok=false;
+  try{ ok=!!(q&&q.e===S.email&&q.d===emlDev()&&sig.length===128&&await vendorVerify('ASAS-EML1|'+q.d+'|'+q.e+'|'+q.n,sig)); }catch(e){}
+  if(!ok) return emlShowErr(emlL('الرد غير صحيح أو ليس لهذا الطلب. انسخه كاملاً كما وصلك.','The reply is wrong or not for this request. Copy it in full as you received it.'));
+  delete o.req; emlPut(o); return emlVerified(S,{via:'alt'}); }
+/* ---------- متى تظهر ---------- */
+function emlFresh(){ return !securityEnabled()&&!secMetaBroken()&&!DATA_LOAD_FAILED&&!settings.onboarded&&!invoices.length&&!vouchers.length; } // لا idHasData: التهيئة الأولى تزرع قيداً افتتاحياً
+async function emlWait(fn){ while(!fn()) await new Promise(r=>setTimeout(r,250)); }
+// أُغلقت النافذة بزر × = «لاحقاً»
+function emlBusyUi(){ if(EML.S&&EML.S.host==='modal'&&!($('emlModal')&&$('emlModal').classList.contains('open'))){ clearInterval(EML.tick); EML.S=null; } return !!EML.S; }
+const emlClear=()=>!emlBusyUi()&&!document.querySelector('.modal-bg.open');
+// بوابة التثبيت الجديد؛ تعيد true إن ظهرت (وتُكمل done بعدها)
+async function emlGate(done){ if(EML.gate||!emlEnforce()||securityEnabled()) return false; const o=emlSt(); if(o.svc!==1) await emlPing(); if(emlSt().svc===0||EML.gate||securityEnabled()) return false; emlStart({mode:'setup',host:'gate',hard:true,done}); return true; }
+p1Wrap('firstRunStart',f=>async function(){ const a=arguments; if(EML.gate) return; if(emlEnforce()&&emlFresh()&&await emlGate(()=>f.apply(this,a))) return; if(EML.gate) return; return f.apply(this,a); });
+// جهاز جديد انضم بدعوة أو اقتران (لا يمرّ بـ firstRunStart): البوابة بعد انتهاء الانضمام
+p1Wrap('deskAfterLogin',f=>async function(){ const fresh=emlEnforce()&&emlFresh(); const r=await f.apply(this,arguments); if(fresh&&!EML.gate&&!securityEnabled()) (async()=>{ await new Promise(x=>setTimeout(x,1500)); await emlWait(()=>emlClear()||EML.gate); if(!EML.gate&&!securityEnabled()) await emlGate(()=>{ if(!settings.onboarded&&!syncOn()) firstRunStart(); }); })(); return r; });
+async function emlPrompt(){ if(!emlEnforce()||!securityEnabled()) return; if(!(Date.now()-(emlSt().at||0)<6*3600e3)||emlSt().svc!==1) await emlPing(); const s=emlUserState(), u=emlMe(); if(!s||!u||emlBusyUi()) return;
+  if(s.hard){ emlStart({mode:'user',host:'gate',hard:true,email:u.email||''}); return; }
+  const o=emlSt(), k=CO_CUR+'|'+u.username, d=todayISO(); o.asked=o.asked||{}; if(!s.over&&o.asked[k]===d) return; o.asked[k]=d; emlPut(o); await emlWait(()=>emlClear()||!SESSION.user); if(SESSION.user===u.username&&emlUserState()) emlStart({mode:'user',host:'modal',email:u.email||''}); }
+p1Wrap('afterLogin',f=>async function(){ const r=await f.apply(this,arguments);
+  try{ const m=getSecMeta(); if(m&&m.emrLog&&m.emrLog.length&&!DATA_LOAD_FAILED){ const L=m.emrLog; delete m.emrLog; setSecMeta(m); L.forEach(x=>adLog('security','user',emlL('استُرجعت كلمة السر بالإيميل: ','Password reset by email: ')+x.u+' · '+x.at.slice(0,16).replace('T',' '))); persistQuiet(); } }catch(e){}
+  emlPrompt().catch(()=>{}); return r; });
+p1Wrap('openSetupSecurity',f=>function(){ const a=arguments; if(!emlEnforce()) return f.apply(this,a); emlPing().then(s=>{ if(securityEnabled()) return; if(s===1) emlStart({mode:'setup',host:'modal'}); else f.apply(this,a); }); });
+setTimeout(()=>{ if(emlEnforce()) emlPing(); },9000); setInterval(()=>{ if(emlEnforce()) emlPing(); },6*3600e3);
+/* ---------- الدخول بالإيميل والاسترجاع ---------- */
+p1Wrap('doLogin',f=>function(u,p){ const x=emlByMail(u); return f.call(this,x?x.username:u,p); });
+p1Wrap('qlkUnlock',f=>function(u){ const x=emlByMail(u); return f.call(this,x?x.username:u); });
+p1Wrap('showLoginScreen',f=>function(){ EML.gate=false; const r=f.apply(this,arguments); try{ const U=emlUsers(); if(U.some(u=>u.email)){ const i=$('lgUser'), l=i&&i.closest('.lg-field').querySelector('label'); if(l) l.textContent=emlL('الإيميل أو اسم المستخدم','Email or username'); }
+  if(crypto.subtle&&U.some(u=>u.active&&u.emx)){ const b=document.querySelector('#lgForm .lg-forgot'); if(b) b.insertAdjacentHTML('afterbegin',`<a id="emlForgot" role="button" tabindex="0" onclick="emlForgot()" onkeydown="if(event.key==='Enter')emlForgot()">${esc(emlL('نسيت كلمة السر؟ استرجعها بالإيميل','Forgot your password? Reset it by email'))}</a><br>`); } }catch(e){} return r; });
+function emlForgot(){ const v=($('lgUser')||{}).value||''; const u=emlByMail(v)||emlUsers().find(x=>x.username===v.trim()); emlStart({mode:'reset',host:'gate',email:(u&&u.email)||emlNorm(v)}); }
+/* تدوير مفتاح البيانات: نسخة الاسترجاع للمدير الذي دوّر تُغلَّف من جديد، ولغيره تُحذف (دخولهم بكلمة مؤقتة من المدير، فلا يلتفّ عليها إيميل موظف غادر) */
+p1Wrap('dkrRotate',f=>async function(){ const r=await f.apply(this,arguments); if(r&&r.ok){ try{ const me0=emlMe(), P={}; if(me0&&me0.emx&&me0.emk){ try{ await emlSeal(P,await aesDecrypt(SESSION.dek,me0.emk),me0.emx.k); }catch(e){} } const m=getSecMeta(); m.users.forEach(u=>{ delete u.emx; delete u.emk; if(u.username===SESSION.user) Object.assign(u,P); }); setSecMeta(m); }catch(e){ console.warn('eml rotate',e); } } return r; });
+/* ---------- المستخدمون ---------- */
+let EML_NEW='';
+p1Wrap('submitAddUser',f=>async function(){ const raw=($('newUserEmail')||{}).value||'', e=emlNorm(raw); if(raw.trim()&&!e){ toastErr(emlErrText({err:'email'})); return; } EML_NEW=e; try{ await f.apply(this,arguments); if(e&&emlByMail(e)&&$('newUserEmail')) $('newUserEmail').value=''; } finally{ EML_NEW=''; } });
+p1Wrap('addUser',f=>async function(nu){ const e=EML_NEW, need=emlEnforce()&&emlSt().svc===1; if(need&&!e) return {ok:false,msg:emlL('اكتب إيميل المستخدم. يتحقق منه عند أول دخول.','Enter the user\'s email. They verify it at first sign-in.')};
+  if(e&&emlByMail(e)) return {ok:false,msg:emlL('هذا الإيميل لمستخدم آخر على هذا الجهاز.','This email belongs to another user on this device.')};
+  const r=await f.apply(this,arguments); if(r&&r.ok&&e){ const m=getSecMeta(), u=m.users.find(x=>x.username===nu); if(u){ u.email=e; if(need) u.emNew=1; setSecMeta(m); } } return r; });
+function emlMine(){ const u=emlMe(); if(!u) return; if(!crypto.subtle) return; emlStart({mode:'user',host:'modal',email:u.email||'',change:!!u.emailAt&&!!u.emx}); }
+async function emlEdit(name){ if(!can('users')||SESSION.role!=='admin') return toastErr(t('adminOnly')); const u0=emlUsers().find(x=>x.username===name); if(!u0) return; const v=await uiAsk(emlL('الإيميل','Email'),u0.email||'',{title:emlL('إيميل المستخدم ','Email of ')+name,help:emlL('يتحقق منه المستخدم بنفسه عند دخوله القادم.','The user verifies it at their next sign-in.')}); if(v==null) return; const e=emlNorm(v); if(!e) return toastErr(emlErrText({err:'email'}));
+  const o=emlByMail(e); if(o&&o.username!==name) return toastErr(emlL('هذا الإيميل لمستخدم آخر على هذا الجهاز.','This email belongs to another user on this device.')); const m=getSecMeta(), u=m.users.find(x=>x.username===name); if(!u||u.email===e) return; const b=u.email||''; u.email=e; delete u.emailAt; delete u.emx; delete u.emk; delete u.emVia; setSecMeta(m); adLog('security','user',emlL('تغيير إيميل ','Changed email of ')+name+': '+(b||'—')+' → '+e); persistQuiet(); renderUsers(); }
+function emlCardHTML(){ const u=emlMe(); if(!u||u.role==='owner') return ''; const ok=!!u.emailAt; return `<div id="emlCard" class="eml-card"><div><div class="u-fs2 u-b u-flex u-aic u-gap-2">${ico('user')} ${esc(emlL('إيميل الدخول','Sign-in email'))}</div><div class="u-small u-mt-1">${u.email?`<bdi dir="ltr">${esc(u.email)}</bdi> · `:''}${esc(ok?emlL('تم التحقق','Verified'):emlL('لم يتم التحقق بعد','Not verified yet'))}${ok&&!u.emx?' · '+esc(emlL('الاسترجاع بالإيميل غير مفعّل. تحقق برمز يصلك لتفعيله.','Reset by email is off. Verify with an emailed code to turn it on.')):''}</div></div><button type="button" class="btn ${ok&&u.emx?'btn-ghost':'btn-gold'} btn-sm" onclick="emlMine()">${esc(ok&&u.emx?emlL('غيّر الإيميل','Change email'):emlL('تحقق الآن','Verify now'))}</button></div>`; }
+p1Wrap('renderUsers',f=>function(){ const r=f.apply(this,arguments); try{
+  const li=$('licInfo'), old=$('emlCard'); if(old) old.remove(); if(li&&securityEnabled()) li.insertAdjacentHTML('beforeend',emlCardHTML());
+  const nu=$('newUserName'); if(nu){ let w=$('newUserEmail'); if(!w){ nu.closest('.field').insertAdjacentHTML('afterend','<div class="field"><label for="newUserEmail" id="newUserEmailL"></label><input id="newUserEmail" type="email" dir="ltr" maxlength="254" autocomplete="off"></div>'); } $('newUserEmailL').textContent=emlL('إيميل المستخدم','User\'s email'); }
+  const tb=$('usersBody').querySelector('table'); if(tb&&!tb.dataset.eml&&SESSION.role==='admin'){ tb.dataset.eml='1'; const U=emlUsers(); tb.tHead.rows[0].cells[0].insertAdjacentHTML('afterend','<th>'+esc(emlL('الإيميل','Email'))+'</th>');
+    [...tb.tBodies[0].rows].forEach((tr,i)=>{ const u=U[i]; if(!u) return; const td=tr.insertCell(1); td.innerHTML=(u.email?`<bdi dir="ltr">${esc(u.email)}</bdi> <span class="chip ${u.emailAt?'on':''}">${esc(u.emailAt?emlL('متحقق','Verified'):emlL('بانتظار التحقق','Pending'))}</span>`:'<span class="u-muted">—</span>')+(u.username!==SESSION.user?` <button type="button" class="btn btn-ghost btn-sm">${esc(emlL('عدّل','Edit'))}</button>`:''); const b=td.querySelector('button'); if(b) b.onclick=()=>emlEdit(u.username); }); }
+  }catch(e){ console.warn('eml users',e); } return r; });
+
 /* ===== دوال التنسيق المركزية (الدستور 12، المرحلة ب) =====
    كل تنسيق تاريخ أو رقم أو عملة في أي مكوّن جديد يمرّ بها، ولا تنسيق في مكان آخر.
    تبني على ما هو موجود (dispLocale للتاريخ، numLoc للأرقام وخيار الأرقام العربية/الغربية في الإعدادات)
@@ -40005,6 +40231,6 @@ window.addEventListener('load',()=>{ try{
 }catch(e){ console.warn('ici',e); } });
 
 </script>
-<script id="asasInt">const APP_INTEGRITY={sha256:'08f34dcf1aa02dd87dbe02a6278281b530fff8ee495924ec3051380eee0eab98',sig:'EFB6966BDEC9F9D3A6E200A56BE6B67D9C6E2639ABFFDE9CC5EE2885BD7B3B646C21FC4D2EA9954B1579B368D69506CFE485C5BE189008918F65DC5706F844DF'};</script>
+<script id="asasInt">const APP_INTEGRITY={sha256:'15d2fcd3bc300f9dfa499ed1cb1ce2745c15478a31e0a83963c0e7ff318db9bf',sig:'629315FD3901D3F237036B672FF981B654DC9B85533CA35E6A4C9AC19FA322FD976132B3947CCA8CD999A520E447CEB3456C6DD5741BC4002433E52BA6B33B9B'};</script>
 </body>
 </html>

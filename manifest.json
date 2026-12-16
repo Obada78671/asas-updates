@@ -1,11 +1,11 @@
 {
-  "version": "3.12",
+  "version": "3.13",
   "build": "2026-12-16",
   "date": "2026-12-16",
-  "sha256": "76ba6e0637abfc82c6f9af89fba7ba1d0b1b397957443820f6bd8037c133f78a",
-  "size": 15439667,
-  "sig": "8CAA4E05B903EFC616585F16D51CCC5F11372900796DE41E48A3ED89608A42B7E7AFC271059C5F519E07C9624B52547D3D2D4333FD09A80F1D3DADDABBE8B870",
-  "notes_ar": "أنواع المستندات القابلة للتخصيص لكل المستندات (المبيعات والمشتريات والمرتجعات والسندات والإشعارات وأوامر البيع وحركات المخزون والعقود والإجازات وبنود الراتب والزبائن والموردين) مع فحص التعارض والمحاكاة قبل الحفظ؛ فاتورة بين الشركات الشقيقة؛ الفاتورة والإعدادات بشكل صفحة؛ جداول موحّدة للفواتير والسندات والجهات والعقود؛ منتقي تاريخ جديد؛ التحديث من نسخة احتياطية حين يُحجب GitHub؛ إصلاحات.",
-  "notes_en": "Customizable document types across all documents with conflict checks and a save preview; inter-company invoices; invoice and settings as pages; unified tables for invoices, vouchers, parties and contracts; new date picker; updates from a backup copy when GitHub is blocked; fixes.",
+  "sha256": "d2e3c60d57a972105c4be3ffe97765a30cc8c64972228021b7c1fa84cd0d7062",
+  "size": 15479826,
+  "sig": "28D159E6CA6C71A931E16AD8773A2875037B7EA176C0EABC041ED896CE1D54EF88D47707229A9EAC447D9CD6BB2E267C2BEAEE8F0FBB80EE6D37DE3D68A2B39B",
+  "notes_ar": "الدخول بالإيميل مع رمز تحقق يصل إلى بريدك (للتثبيت الجديد ولاسترجاع كلمة المرور، ومهلة 14 يوماً للتثبيتات القائمة)؛ قيود اليومية بتصميم الجداول الموحّد وبطاقات على الهاتف؛ جداول أنظف بلا تلوين متناوب؛ إصلاحات.",
+  "notes_en": "Email login with a verification code sent to your inbox (new setups and password recovery; 14 days' grace for existing installs); journal entries in the unified table design with cards on phones; cleaner tables; fixes.",
   "file": "ASAS_Books.html"
 }
