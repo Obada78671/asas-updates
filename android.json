@@ -1,13 +1,11 @@
 {
   "app": "com.asas.books",
-  "version": "2.1.0",
-  "versionCode": 9,
-  "size": 20045265,
-  "sha256": "ce3aa18c61a8a4d74d6fab529b7ff896a5268bdd50d085dfc6ab4cdd8723b7a3",
+  "version": "2.2.0",
+  "versionCode": 10,
+  "size": 27970329,
+  "sha256": "af7d887517e8e8b38aeefe9d65a0fae96a3b85fc1b65c4c761fb430bdec26b71",
   "cert": "0f06a849c1556fe430d6340e467e9da04a69ed3a45672ca98909753aeb9339eb",
   "apk": "ASAS_Books.apk",
-  "notes_ar": "الانضمام برمز دعوة عبر الإنترنت، والرجوع التلقائي إلى الشبكة المحلية، وحجم أصغر.",
-  "notes_en": "Join with an invite code over the internet, automatic fallback to the local network, and a smaller download.",
-  "date": "2026-12-11",
-  "sig": "bed47e2628090265df5697e94b020c573d499352c50443403eeb67c57de30062552635d052fbfc3619bdcdb103b520def803d6086e94d695b13ba6dcf020338a"
+  "date": "2026-12-16",
+  "sig": "5258ad61bf76637cafb82a33612ae8d0c2c2d06014e278d2e324b205946ba4437926f32be29bb0fcf6f79676ee82b07e1181b34ddc00858b38643e778ca383c9"
 }

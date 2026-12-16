@@ -1,35 +1,33 @@
 {
   "app": "asas-desktop",
-  "version": "3.11.0",
-  "tag": "v3.11",
+  "version": "3.12.0",
+  "tag": "v3.12",
   "files": [
     {
       "os": "mac",
       "arch": "arm64",
-      "name": "ASAS_Books_3.11.0_mac_arm64.dmg",
-      "size": 128441523,
-      "sha256": "b5679b604df9adbcab3ac28cea341bef0c0473b4217e8a03bd4616425adb02c2",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.11/ASAS_Books_3.11.0_mac_arm64.dmg"
+      "name": "ASAS_Books_3.12.0_mac_arm64.dmg",
+      "size": 128593701,
+      "sha256": "62ed37635998f4edd3d8f31574137a0a6a4cea6a21db99efba536a45d757ca6e",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.12/ASAS_Books_3.12.0_mac_arm64.dmg"
     },
     {
       "os": "mac",
       "arch": "x64",
-      "name": "ASAS_Books_3.11.0_mac_x64.dmg",
-      "size": 135913843,
-      "sha256": "7c9f7fe346cbe48bf30272552891bdcbbd97eb92cfc162fdec65789aeebd3836",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.11/ASAS_Books_3.11.0_mac_x64.dmg"
+      "name": "ASAS_Books_3.12.0_mac_x64.dmg",
+      "size": 136044292,
+      "sha256": "c4591d7a188803b81ed7589a89b3de7f7d685479c6175f4d961fdf48ab31163e",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.12/ASAS_Books_3.12.0_mac_x64.dmg"
     },
     {
       "os": "win",
       "arch": "x64",
-      "name": "ASAS_Books_Setup_3.11.0.exe",
-      "size": 130245558,
-      "sha256": "ecffbc7e038683ed16f80b391ba67505fde23191ba7f8ebc041b834d5239edbc",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.11/ASAS_Books_Setup_3.11.0.exe"
+      "name": "ASAS_Books_Setup_3.12.0.exe",
+      "size": 130336599,
+      "sha256": "83be9c3bdb6f68a3597e9d46eb4c7c3ae78730379cd35b3d8d2b3a0565aaea5e",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.12/ASAS_Books_Setup_3.12.0.exe"
     }
   ],
-  "notes_ar": "تبديل العملة الأساسية على الأجهزة المتزامنة: خادم المزامنة يرفض أي مبلغ بالعملة القديمة.",
-  "notes_en": "Base currency switch on synced devices: the sync server refuses any old-currency amount.",
-  "date": "2026-12-15",
-  "sig": "0dfb5fffc87ba4c5dc49134697c20b8101c4161f4ad6b83abf3f4ec2cbf9b2feded68bf8fb77e6a79fdfff7b37d45462c6066834154ace4947e368ac759ca384"
+  "date": "2026-12-16",
+  "sig": "90614c72909ebe26f52aa8751201063b412f56f671cd3b0fcd97bbe47b1e176b29ead06074cde795a6d7999b4404b3cd8baef5fa511b7d1cfe1f53827b9c8220"
 }
