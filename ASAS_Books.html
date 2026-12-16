@@ -9487,9 +9487,9 @@ function checkBackupReminder(){
 ============================================================ */
 // نسخة سطح المكتب (Electron) تكشف جسراً آمناً؛ في المتصفح null فلا يتغيّر شيء
 const DESK=(typeof window!=='undefined' && window.asasDesktop) || null;
-const UPDATE_URL='https://obada78671.github.io/asas-updates/';
-// نسخ احتياطية من قناة التحديث (الملفات موقّعة فلا خطر من المصدر)، تُجرَّب بعد UPDATE_URL: للمناطق التي لا يصلها GitHub (tools/mirror.js)
-const UPDATE_MIRRORS=['https://asas-dl.asas-books.workers.dev/'];
+const UPDATE_URL='https://asas-dl.asas-books.workers.dev/';
+// القناة الأساسية منذ 3.14 على Cloudflare (يصلها من سوريا، tools/mirror.js)، وGitHub نسخة احتياطية تُجرَّب بعدها؛ الملفات موقّعة فلا خطر من المصدر
+const UPDATE_MIRRORS=['https://obada78671.github.io/asas-updates/'];
 // قنوات الدعم في أداة الإبلاغ (تُترك فارغة فتختفي أزرارها): رقم واتساب بالصيغة الدولية بلا +، وبريد الدعم
 const SUPPORT_WHATSAPP='+971507432345';
 const REPORT_URL='https://asas-report-relay.asas-books.workers.dev/'; // وسيط البلاغات (Cloudflare Worker ← تيليغرام المالك)، tools/report-relay
@@ -17997,7 +17997,7 @@ async function aesDecrypt(key, obj){ const pt=await crypto.subtle.decrypt({name:
 async function sha256Hex(str){ const h=await crypto.subtle.digest('SHA-256', enc.encode(str)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
 /* ---------- إصدار المنتج (لتمييز أحدث نسخة عند التوزيع) ---------- */
-const APP_VERSION='3.13';
+const APP_VERSION='3.14';
 const APP_BUILD='2026-12-16';
 /* ---------- ترخيص الجهاز الإجباري (مستقل عن الأمان) ---------- */
 const LIC_KEY='contracting_license_v1';
@@ -40231,6 +40231,6 @@ window.addEventListener('load',()=>{ try{
 }catch(e){ console.warn('ici',e); } });
 
 </script>
-<script id="asasInt">const APP_INTEGRITY={sha256:'15d2fcd3bc300f9dfa499ed1cb1ce2745c15478a31e0a83963c0e7ff318db9bf',sig:'629315FD3901D3F237036B672FF981B654DC9B85533CA35E6A4C9AC19FA322FD976132B3947CCA8CD999A520E447CEB3456C6DD5741BC4002433E52BA6B33B9B'};</script>
+<script id="asasInt">const APP_INTEGRITY={sha256:'af06d89784cf26f397a3c2ad7ef34b842185429673f20ef88b3e8c27b9df0232',sig:'F995D342D57B59A8DA420F590E79C13346525DDF57C582040B536517A7C527F46B07724C2BDA5E5FE5B6E4B94F04BA366F3E23FEA1FB2AB9317A6A577F61DA79'};</script>
 </body>
 </html>

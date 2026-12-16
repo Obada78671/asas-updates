@@ -1,11 +1,11 @@
 {
-  "version": "3.13",
+  "version": "3.14",
   "build": "2026-12-16",
   "date": "2026-12-16",
-  "sha256": "d2e3c60d57a972105c4be3ffe97765a30cc8c64972228021b7c1fa84cd0d7062",
-  "size": 15479826,
-  "sig": "28D159E6CA6C71A931E16AD8773A2875037B7EA176C0EABC041ED896CE1D54EF88D47707229A9EAC447D9CD6BB2E267C2BEAEE8F0FBB80EE6D37DE3D68A2B39B",
-  "notes_ar": "الدخول بالإيميل مع رمز تحقق يصل إلى بريدك (للتثبيت الجديد ولاسترجاع كلمة المرور، ومهلة 14 يوماً للتثبيتات القائمة)؛ قيود اليومية بتصميم الجداول الموحّد وبطاقات على الهاتف؛ جداول أنظف بلا تلوين متناوب؛ إصلاحات.",
-  "notes_en": "Email login with a verification code sent to your inbox (new setups and password recovery; 14 days' grace for existing installs); journal entries in the unified table design with cards on phones; cleaner tables; fixes.",
+  "sha256": "1ad0cc86c51abffbe323b83c4196ebf62ec541331212f1c3d994812c4e79f9b7",
+  "size": 15479842,
+  "sig": "B583B3E3E0028BE7D6230EAB811482402FF7196C0FC728AD530552D761994AD969B834568398D7C109A2565BBB4E7609C142F57AC3DD9BCA4D46EBA626860331",
+  "notes_ar": "التحديثات تأتي الآن أولاً من خادم Cloudflare الذي يصل من سوريا، وGitHub احتياطي.",
+  "notes_en": "Updates now come first from a Cloudflare server reachable from Syria, with GitHub as backup.",
   "file": "ASAS_Books.html"
 }
