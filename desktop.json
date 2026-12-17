@@ -1,33 +1,33 @@
 {
   "app": "asas-desktop",
-  "version": "3.16.0",
-  "tag": "v3.16",
+  "version": "3.18.0",
+  "tag": "v3.18",
   "files": [
     {
       "os": "mac",
       "arch": "arm64",
-      "name": "ASAS_Books_3.16.0_mac_arm64.dmg",
-      "size": 128120680,
-      "sha256": "5a9e365f0175e982cf893f95e7c7786ca3b75d95ee804bbe355ccd28999cf540",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.16/ASAS_Books_3.16.0_mac_arm64.dmg"
+      "name": "ASAS_Books_3.18.0_mac_arm64.dmg",
+      "size": 128134861,
+      "sha256": "ab05f9717b23254c3330ac1eca7905831393a6174897ad43b173e495668af25e",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.18/ASAS_Books_3.18.0_mac_arm64.dmg"
     },
     {
       "os": "mac",
       "arch": "x64",
-      "name": "ASAS_Books_3.16.0_mac_x64.dmg",
-      "size": 135560304,
-      "sha256": "cf7f24a3a8a1f0e3c55eab348d91ed1a7c3482c05afa38fcd7b4cc42935ffc36",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.16/ASAS_Books_3.16.0_mac_x64.dmg"
+      "name": "ASAS_Books_3.18.0_mac_x64.dmg",
+      "size": 135558066,
+      "sha256": "03228a45976e5fa29a95d9f317699de7f176880d99bb7c6610258bac2a69b8fc",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.18/ASAS_Books_3.18.0_mac_x64.dmg"
     },
     {
       "os": "win",
       "arch": "x64",
-      "name": "ASAS_Books_Setup_3.16.0.exe",
-      "size": 123806080,
-      "sha256": "5f7aee62845bb785500fe7f660bc0bce3aecb9c4bab764cf90266fab6fc6a477",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.16/ASAS_Books_Setup_3.16.0.exe"
+      "name": "ASAS_Books_Setup_3.18.0.exe",
+      "size": 123782107,
+      "sha256": "38d68ce0f9e4c77718da5ebf05fb5057d61e19229820690aedfbdd74a11cc5da",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.18/ASAS_Books_Setup_3.18.0.exe"
     }
   ],
   "date": "2026-12-17",
-  "sig": "cefa8c032668b2db94081d8eee375711326aab8022dc484af4b2a72be30ae273ce063407b85ed281006014563f7984441761b0fffd4cfc9b94ff25a6bd7da216"
+  "sig": "11e393a0ce24f1c228936e9c7510f2ca6a9d9728524c2eea7600d083017d644217c90ea4b12abeafe76a9f79ff5f2ff6739a18eb5cc28ec1cc58ba9fddd150ce"
 }

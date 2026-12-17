@@ -1,11 +1,11 @@
 {
-  "version": "3.17",
+  "version": "3.18",
   "build": "2026-12-17",
   "date": "2026-12-17",
-  "sha256": "6cd7ebd716b17151cbbf14c5d0850bf69c66366057929bcaed65f1e522229f74",
-  "size": 18379389,
-  "sig": "8697D588B0EACF1CDABDC920D3AA5232C2C06DE56A7D57156F838DB9C67ADF1D0863614EE13B8C8CC525C387B92EFBD9026804626A9076119F1DE30B40372FC0",
-  "notes_ar": "لا تضيع معلومة ولا يُحذف شيء بالخطأ: إن أغلقت نافذة أو انتقلت وفيها ما لم تحفظه يسألك البرنامج ويعرض لك ما كتبته، مع زر «احفظ». وأزرار الحذف والإيقاف وإعادة الضبط تسأل قبل التنفيذ. ونافذة تأكيد جديدة أوضح على الحاسوب والهاتف. يمكنك إيقاف التنبيه من ملفك الشخصي.",
-  "notes_en": "Nothing is lost or deleted by mistake: if you close a window or leave with unsaved input, the app asks first and shows what you typed, with a Save button. Delete, stop and reset buttons ask before acting. A new, clearer confirmation window on computer and phone. You can turn the warning off in your profile.",
+  "sha256": "c89e8f64dc870888bc21199862d0301ab3fe1cc9503b273d2a5b4eee973327db",
+  "size": 18453298,
+  "sig": "5D8EDC8BD0FC7CC719A97E008D2C5F4AECD389A92E174386A02C5AAF4A74B6E1EB420051FCD8B75ECE2BE0852F73C7FB5DE632E6B0610940035E4AC1A712B6F8",
+  "notes_ar": "سند يفهم كلام السوق أكثر بكثير: الجمل اليومية للبائع والمحاسب وصاحب المحل، ويسأل «بالليرة الجديدة أم القديمة؟» عند الشك في المبلغ، ويعرض عليك الأقرب بدل أن يقول «غير موجود». وبرنامج سطح المكتب يسأل قبل إغلاق نافذته وفيها ما لم تحفظه.",
+  "notes_en": "Sanad understands everyday market speech much better, asks whether an amount is in new or old lira when unsure, and offers the closest match instead of saying something does not exist. The desktop app now asks before closing with unsaved input.",
   "file": "ASAS_Books.html"
 }
