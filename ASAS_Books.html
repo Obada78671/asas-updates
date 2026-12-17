@@ -2972,11 +2972,6 @@ td.num.neg, td.num .neg, .amt.neg{color:var(--pom)}
 /* 42: رأس وتذييل النافذة ثابتان مع ظل عند التمرير */
 .modal .modal-head{position:sticky;top:0;z-index:3;background:var(--card)}
 .modal .modal-foot{position:sticky;bottom:0;z-index:3;background:var(--card);box-shadow:0 -1px 0 var(--line),0 -8px 16px -12px rgba(0,0,0,.18)}
-/* 43: أيقونة التأكيد حسب الخطورة */
-#confirmModal .cf-ic{width:44px;height:44px;border-radius:50%;display:grid;opacity:1;place-items:center;margin:0 0 12px;background:var(--c-bad-soft);color:var(--c-bad)}
-#confirmModal .cf-ic .ic{width:24px;height:24px}
-#confirmModal[data-sev="info"] .cf-ic{background:var(--c-info-soft);color:var(--c-info)}
-#confirmModal[data-sev="ok"] .cf-ic{background:var(--c-ok-soft);color:var(--c-ok)}
 /* 44: بطاقة الإجمالي في الفاتورة كإيصال */
 .inv-tot .is-grand{position:relative;padding-bottom:20px}
 .inv-tot .is-grand::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:7px;background:radial-gradient(circle at 7px 7px,var(--card) 4.5px,transparent 5px) repeat-x;background-size:14px 7px}
@@ -6259,8 +6254,6 @@ button.av-u:focus-visible{outline:none;box-shadow:var(--focus)}
 .dlo-s{color:var(--danger)}
 #p1QtModal .tn-bar select{inline-size:auto}
 .soe-why,.cmq-res{margin-block-start:var(--sp-1)}
-#confirmMsg:empty{display:none}
-#confirmModal:has(#confirmAskWrap:not([hidden])) .cf-ic{display:none}
 
 /* ===== ASAS LOOP 4 ===== */
 .dly-ph{max-inline-size:min(100%,48%);border-radius:var(--rad-md);margin-block:var(--sp-1);margin-inline-end:var(--sp-1);vertical-align:top}
@@ -6335,6 +6328,41 @@ body .u18-fab,body .u18-fabm{display:none}
 .wbp p{margin:var(--sp-1) 0 0;color:var(--text-secondary);font-size:var(--fs-14)}
 .wbp .btn{flex:none}
 .wbp-ios{font-size:var(--fs-14);color:var(--text-secondary);overflow-wrap:anywhere}
+
+/* ===== نافذة التأكيد والسؤال (uiConfirm) — الدستور 9 و10 — توكنز فقط =====
+   رمز الموقف ← السؤال وشرحه ← ما يتأثر فعلاً ← الإجراءات (الأساسي في الطرف، والخطير مع زر ثالث منفصل في بداية السطر) */
+#confirmModal{--cfx-bg:var(--status-info-bg);--cfx-bd:var(--status-info-border);--cfx-fg:var(--status-info-text)}
+#confirmModal[data-sev="warn"]{--cfx-bg:var(--status-warning-bg);--cfx-bd:var(--status-warning-border);--cfx-fg:var(--status-warning-text)}
+#confirmModal[data-sev="bad"]{--cfx-bg:var(--status-danger-bg);--cfx-bd:var(--status-danger-border);--cfx-fg:var(--status-danger-text)}
+#confirmModal .cfx{max-width:var(--modal-sm);background:var(--surface-overlay);border-color:var(--border-subtle)}
+#confirmModal:has(.has-alt) .cfx{max-width:var(--drawer-sm)}
+#confirmModal .modal-head{align-items:flex-start;justify-content:flex-start;gap:var(--sp-4);padding:var(--sp-5) var(--sp-5) var(--sp-4);border:0;background:transparent;flex-shrink:1;overflow-y:auto}
+.cfx-ic{flex:none;display:grid;place-items:center;width:var(--ctl-lg);height:var(--ctl-lg);border-radius:var(--rad-lg);border:var(--hairline) solid var(--cfx-bd);background:var(--cfx-bg);color:var(--cfx-fg)}
+.cfx-ic .ic{width:var(--ic-xl);height:var(--ic-xl)}
+.cfx-tx{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:var(--sp-1);min-height:var(--ctl-lg)}
+#confirmModal .modal-head h3{margin:0;font-size:var(--fs-18);font-weight:var(--fw-bold);line-height:var(--lh-tight,1.4);color:var(--text-primary);overflow-wrap:anywhere;text-wrap:balance}
+#confirmMsg{font-size:var(--fs-14);line-height:var(--lh-relaxed,1.7);color:var(--text-secondary);white-space:pre-line;overflow-wrap:anywhere}
+#confirmMsg:empty{display:none}
+#confirmModal .modal-body{padding:0 var(--sp-5) var(--sp-5)}
+#confirmModal .modal-body .ui-ask,#confirmDateWrap{margin:0}
+.cfx-rows{margin:0;border:var(--hairline) solid var(--border-subtle);border-radius:var(--rad-md);background:var(--surface-sunken);overflow:hidden}
+.cfx-rows>div{display:flex;align-items:baseline;gap:var(--sp-4);padding:var(--sp-2) var(--sp-3)}
+.cfx-rows>div+div{border-top:var(--hairline) solid var(--border-subtle)}
+.cfx-rows dt{flex:none;max-width:45%;font-size:var(--fs-13);color:var(--text-secondary)}
+.cfx-rows dd{flex:1;min-width:0;margin:0;text-align:end;font-size:var(--fs-14);color:var(--text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cfx-rows b{font-weight:var(--fw-semibold)}
+.cfx-rows s{margin-inline-end:var(--sp-2);color:var(--text-tertiary)}
+.cfx-more{margin:var(--sp-2) 0 0;font-size:var(--fs-13);color:var(--text-secondary)}
+#confirmModal .modal-foot{padding:var(--sp-3) var(--sp-5);border-top:var(--hairline) solid var(--border-subtle);background:var(--surface-base);box-shadow:none;justify-content:flex-end}
+.has-alt #confirmOk{margin-inline-end:auto}
+.btn.cfx-bad{background:color-mix(in srgb,var(--status-danger-solid) 85%,var(--status-danger-text));border-color:transparent;color:var(--white)}
+.btn.cfx-bad:hover:not(:disabled){background:var(--status-danger-text);color:var(--surface-overlay)}
+.btn.cfx-quiet{background:transparent;border-color:transparent;color:var(--status-danger-text);padding-inline:var(--sp-3);margin-inline-start:calc(-1 * var(--sp-3))}
+.btn.cfx-quiet:hover:not(:disabled){background:var(--status-danger-bg)}
+@media(max-width:600px){
+  #confirmModal .modal-foot{flex-direction:column-reverse;align-items:stretch;gap:var(--sp-2);padding-bottom:calc(var(--sp-4) + var(--sab,0px))}
+  #confirmModal .modal-foot .btn{width:100%;min-height:var(--ctl-lg);margin:0}
+}
 
 </style>
 </head>
@@ -7811,9 +7839,9 @@ body .u18-fab,body .u18-fabm{display:none}
 
 <!-- نافذة تأكيد موحّدة -->
 <div class="modal-bg" id="confirmModal">
-  <div class="modal" style="max-width:410px">
-    <div class="modal-head"><h3 id="confirmTitle"></h3><button class="x" onclick="_confirmClose(false)"><svg class="ic"><use href="#i-x"/></svg></button></div>
-    <div class="modal-body"><div id="confirmMsg" style="font-size:14px;line-height:1.75"></div><div id="confirmDateWrap" style="display:none;margin-top:12px"><label class="lbl" id="confirmDateLbl"></label><input type="date" id="confirmDate"></div><div id="confirmAskWrap" class="ui-ask" hidden></div></div>
+  <div class="modal cfx">
+    <div class="modal-head"><span class="cfx-ic" id="confirmIc" aria-hidden="true"></span><div class="cfx-tx"><h3 id="confirmTitle"></h3><div id="confirmMsg"></div></div><button class="x" onclick="_confirmClose(false)"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="modal-body" id="confirmBody"><div id="confirmRows" hidden></div><div id="confirmDateWrap" class="field" hidden><label class="lbl" id="confirmDateLbl" for="confirmDate"></label><input type="date" id="confirmDate"></div><div id="confirmAskWrap" class="ui-ask" hidden></div></div>
     <div class="modal-foot">
       <button class="btn btn-ghost" id="confirmCancel" onclick="_confirmClose(false)"></button>
       <button class="btn btn-danger" id="confirmOk" onclick="_confirmClose(true)"></button>
@@ -10560,19 +10588,31 @@ function toastWarn(msg){ toast(msg,'warn'); }
 function toastInfo(msg){ toast(msg,'info'); }
 // نافذة تأكيد موحّدة تُرجع Promise<boolean> (بديل confirm المتصفّح)
 let _confirmResolve=null;
+/* لون الموقف ورمزه من معناه: حذف، عكس، أرشفة، خروج… والسؤال العادي هادئ بلون المعلومات */
+function confirmKind(o,s){ const bad=o.danger!==false;
+  if(o.date) return ['info','calendar']; if(/حذف|سيُحذف|احذف|مسح|delete|remove|erase/i.test(s)) return [bad?'bad':'warn','trash']; if(/عكسي|تراجع عن|استرجاع|reverse|roll ?back|restore/i.test(s)) return [bad?'warn':'info','undo'];
+  if(/أرشف|archive/i.test(s)) return ['info','archive']; if(/تسجيل الخروج|log ?out|sign out/i.test(s)) return ['info','logout']; if(/إعادة الضبط|أعد الضبط|\breset/i.test(s)) return ['warn','refresh']; if(o.ask&&!bad) return ['info','edit']; return bad?['warn','alert']:['info','help']; }
 function uiConfirm(message, opts){
   opts=opts||{};
   return new Promise(res=>{
     _confirmResolve=res;
     const el=$('confirmModal'); if(!el){ res(window.confirm(message)); return; }
-    $('confirmTitle').textContent=opts.title||t('confirmTitle');
-    $('confirmMsg').textContent=message;
+    /* بلا عنوان صريح: السؤال الأول في الرسالة هو العنوان، والباقي شرحه */
+    const q=opts.title?null:/^([^\n؟?]{4,90}[؟?])\s*([\s\S]*)$/.exec(String(message||''));
+    $('confirmTitle').textContent=opts.title||(q?q[1]:t('confirmTitle')); $('confirmMsg').textContent=q?q[2]:(message||'');
+    const ok=$('confirmOk'); ok.textContent=opts.okText||''; $('confirmCancel').textContent=opts.cancelText||t('confirmNo');
+    const k=opts.kind||confirmKind(opts,String(message||'')+' '+(opts.title||'')+' '+ok.textContent); el.dataset.sev=k[0]; $('confirmIc').innerHTML=ico(k[1]);
+    if(!opts.okText){ const v={trash:['احذف','Delete'],logout:['سجّل الخروج','Sign out'],archive:['أرشف','Archive'],refresh:['أعد الضبط','Reset']}[k[1]]; ok.textContent=v&&!opts.ask?v[settings.lang==='en'?1:0]:t('confirmYes'); }
+    ok.className='btn '+(k[0]==='bad'?'cfx-bad':k[0]==='warn'&&opts.alt?'cfx-quiet':opts.danger===false||k[0]==='info'?'btn-primary':'cfx-bad');
     const aw=$('confirmAskWrap'); if(aw&&!opts.ask){ aw.hidden=true; aw.innerHTML=''; }
-    const dw=$('confirmDateWrap'); if(dw){ dw.style.display=opts.date?'':'none'; if(opts.date){ $('confirmDateLbl').textContent=opts.dateLabel||t('date'); $('confirmDate').value=opts.date; } }
-    const ok=$('confirmOk'); ok.textContent=opts.okText||t('confirmYes'); ok.className='btn '+(opts.danger===false?'btn-primary':'btn-danger');
-    $('confirmCancel').textContent=opts.cancelText||t('confirmNo');
+    const dw=$('confirmDateWrap'); dw.hidden=!opts.date; if(opts.date){ $('confirmDateLbl').textContent=opts.dateLabel||t('date'); $('confirmDate').value=opts.date; }
+    /* rows: ما يتأثر فعلاً [{l:الاسم, v:القيمة, was:القيمة السابقة}]؛ alt: زر ثالث أساسي {text,id,fn}، ومعه ينفصل الزر الخطير في الطرف الآخر */
+    const R=opts.rows||[], rw=$('confirmRows'); rw.hidden=!R.length; rw.innerHTML=R.length?`<dl class="cfx-rows">${R.map(x=>`<div><dt>${esc(x.l)}</dt><dd>${x.was?`<s>${esc(x.was)}</s>`:''}<b>${esc(x.v)}</b></dd></div>`).join('')}</dl>${opts.more?`<p class="cfx-more">${esc(opts.more)}</p>`:''}`:'';
+    $('confirmBody').hidden=!(R.length||opts.date||opts.ask);
+    const ft=ok.parentNode; ft.querySelectorAll('.cfx-alt').forEach(x=>x.remove()); ft.classList.toggle('has-alt',!!opts.alt);
+    if(opts.alt){ ft.prepend(ok); const b=document.createElement('button'); b.type='button'; b.className='btn btn-primary cfx-alt'; b.id=b.dataset.sn=opts.alt.id; b.textContent=opts.alt.text; b.onclick=()=>{ _confirmClose(false); setTimeout(opts.alt.fn,0); }; ft.append(b); } else ft.append(ok);
     el.classList.add('open');
-    setTimeout(()=>{ const f=opts.ask&&$('confirmAskWrap').querySelector('input,select,textarea'); if(f){ f.focus(); try{ f.select(); }catch(e){} } else ok.focus(); },50);
+    setTimeout(()=>{ const f=opts.ask&&$('confirmAskWrap').querySelector('input,select,textarea'); if(f){ f.focus(); try{ f.select(); }catch(e){} } else (opts.alt?$(opts.alt.id):opts.safe?$('confirmCancel'):ok).focus(); },50);
   });
 }
 // btnBusy(el,on): حالة التحميل للزر (البند 12) — يحفظ العرض ويمنع النقر المكرر
@@ -18384,7 +18424,7 @@ async function aesDecrypt(key, obj){ const pt=await crypto.subtle.decrypt({name:
 async function sha256Hex(str){ const h=await crypto.subtle.digest('SHA-256', enc.encode(str)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
 /* ---------- إصدار المنتج (لتمييز أحدث نسخة عند التوزيع) ---------- */
-const APP_VERSION='3.16';
+const APP_VERSION='3.17';
 const APP_BUILD='2026-12-17';
 /* ---------- ترخيص الجهاز الإجباري (مستقل عن الأمان) ---------- */
 const LIC_KEY='contracting_license_v1';
@@ -22275,10 +22315,6 @@ function ui18PageIcon(page){ try{ page=page||activePage(); const h=document.quer
   const u=document.querySelector('#nav button[data-page="'+page+'"] use'); const href=u&&(u.getAttribute('href')||u.getAttribute('xlink:href')); if(!href) return;
   const s=document.createElement('span'); s.className='ph-ic'; s.setAttribute('aria-hidden','true'); s.innerHTML='<svg class="ic"><use href="'+esc(href)+'"/></svg>'; h.insertBefore(s,h.firstChild); }catch(e){} }
 if(typeof go==='function'){ const _go=go; go=function(){ const r=_go.apply(this,arguments); ui18PageIcon(); return r; }; }
-// 43: أيقونة التأكيد حسب الخطورة
-if(typeof uiConfirm==='function'){ const _uc=uiConfirm; uiConfirm=function(message,opts){ const p=_uc(message,opts); try{ const el=$('confirmModal'), body=el&&el.querySelector('.modal-body');
-  if(body){ const sev=(opts&&opts.danger===false)?(opts.date?'info':'ok'):'bad'; el.dataset.sev=sev; let ic=body.querySelector('.cf-ic'); if(!ic){ ic=document.createElement('div'); ic.className='cf-ic'; ic.setAttribute('aria-hidden','true'); body.insertBefore(ic,body.firstChild); }
-    ic.innerHTML=ico(sev==='bad'?'alert':sev==='info'?'calendar':'check'); } }catch(e){} return p; }; }
 // 46: لون السند
 if(typeof openVoucherModal==='function'){ const _ov=openVoucherModal; openVoucherModal=function(kind,id){ const r=_ov.apply(this,arguments); try{ $('voucherModal').dataset.kind=kind==='receipt'?'receipt':'payment'; ui18AmtHint($('vcAmount')); }catch(e){} return r; }; }
 // 45: سطر الفاتورة الذي يتجاوز المتاح
@@ -38519,6 +38555,7 @@ async function upxShellApply(){
   if(!(await uiConfirm(upxL('سيُغلق البرنامج ويُثبَّت التحديث ثم يُفتح من جديد. احفظ ما تعمل عليه أولاً. متابعة؟','The app will close, install the update and reopen. Save your work first. Continue?')))) return;
   try{ if(storeWritable()&&SESSION&&SESSION.dek) await saveEncrypted(); }catch(e){}
   try{ if(typeof deskBackup==='function') await deskBackup('before_shell','ASAS_'+(orgName()||'ASAS')+'_before_desktop_update_'+todayISO()); }catch(e){}
+  { const u=unsAny(); if(u&&!await unsAsk(u)) return; }
   let r=null; try{ r=await DESK.shellApply(); }catch(e){}
   if(!r||(!r.ok&&!['busy','none','notready','manual'].includes(r.error))) cvdUpd('fail',{err:(r&&r.error)||'failed',part:'desktop'});
   if(r&&r.ok) { toast(upxL('يُثبَّت التحديث… سيُفتح البرنامج بعد قليل.','Installing the update… the app will reopen shortly.'),'info',20000); return; }
@@ -41439,6 +41476,8 @@ const PRF_HTML={
    +(pp.length?`<section class="ux-sc"><header><h3>${esc(prfL('الصفحات المثبّتة','Pinned pages'))}</h3></header><div class="prf-chips">${pp.map(x=>`<button type="button" class="prf-chip on" data-unpin="${esc(x)}" aria-label="${esc(prfL('ألغِ تثبيت ','Unpin ')+q26PageName(x))}"><span>${esc(q26PageName(x))}</span>${ico('x')}</button>`).join('')}</div></section>`:'')
    +uxSetCard({t:prfL('أسلوب العمل','Way of working'),rows:[
     {t:prfL('وضع نقطة البيع للتابلت','Tablet point-of-sale mode'),d:prfL('أزرار كبيرة في فاتورة البيع.','Large buttons on the sales invoice.'),for:'prfPos',ctl:uxSwitch('prfPos',!!p.q10Pos)},
+    {t:prfL('نبّهني قبل إغلاق ما لم يُحفظ','Warn me before closing unsaved work'),d:prfL('يسألك البرنامج إن أغلقت نافذة كتبت فيها ولم تحفظ.','Asks you when you close a window with unsaved information.'),for:'prfUns',ctl:uxSwitch('prfUns',p.unsOff!==true)},
+    {t:prfL('اسأل قبل حذف سطر','Ask before removing a line'),d:prfL('في الفواتير والعقود والقيود. السطر الفارغ يُحذف بلا سؤال. حذف السجلات يسأل دائماً.','In invoices, contracts and entries. Empty lines go without asking. Deleting records always asks.'),for:'prfUnl',ctl:uxSwitch('prfUnl',p.unsLineOff!==true)},
     {t:prfL('وضع البائع المتجوّل','Roaming seller mode'),d:prfL('أزرار بيع وقبض ومسح ثابتة أسفل الهاتف.','Sell, receive and scan buttons fixed at the bottom of the phone.'),for:'prfRoam',ctl:uxSwitch('prfRoam',!!p.roam)},
     {t:prfL('اختصارات لوحة المفاتيح','Keyboard shortcuts'),d:Object.keys(K).length?Q14_ACTS.filter(a=>K[a[0]]).map(a=>prfL(a[1],a[2])+': '+K[a[0]]).join(' · '):prfL('لم تسجّل اختصاراً خاصاً بعد.','You have not recorded a shortcut yet.'),ctl:prfBtn('prfKeys',prfL('خصّصها','Customise'))}]}); },
  ntf(){ return `<section class="ux-sc" id="prfNtf">${ntcSetHTML(ntcItems(),ntcState())}</section>`; },
@@ -41472,7 +41511,7 @@ const PRF_WIRE={
   if($('prfKill')) $('prfKill').onclick=async()=>{ if(!await uiConfirm(prfL('إنهاء جلساتك على الأجهزة الأخرى؟ ستبقى هنا.','End your sessions on other devices? You stay signed in here.'))) return; const K=Object.assign({},settings.sessKill||{}); K[u]=new Date().toISOString(); settings.sessKill=K; SSN.start=Date.parse(K[u])+1; adLog('sessKill','security',u); adLog('login','security',u); persist(); toast(prfL('ستُغلق الجلسات الأخرى خلال دقيقة تقريباً.','Other sessions will close within about a minute.'),'success'); prfDraw(); }; },
  look(u){ const R=f=>{ f(); setTimeout(prfDraw,0); return true; }; uxAutoSave('prfLang',v=>R(()=>changeLang(v))); uxAutoSave('prfDig',v=>(changeDigits(v),true)); uxAutoSave('prfReg',v=>(changeRegion(v),true)); uxAutoSave('prfHij',v=>(setUiPref('hijri',v||undefined),true)); uxAutoSave('prfTheme',v=>(changeTheme(v),true)); uxAutoSave('prfTh2',v=>(setUiPref('theme2',v||undefined),applySettingsToUI(),true)); uxAutoSave('prfAcc',v=>(changeAccent(v),true)); uxAutoSave('prfDen',v=>(dsDensitySet(v),true)); uxAutoSave('prfFs',v=>(setUiPref('fs',v||undefined),true)); uxAutoSave('prfFx',v=>(setUiPref('lowfx',v===''?undefined:v==='1'),true)); uxAutoSave('prfHc',v=>(q14SetHc(v),true)); uxAutoSave('prfCb',v=>(q14SetCb(v),true));
   uxAutoSave('prfFol',v=>{ const r=prfSave(u,v?{nof:undefined,p:Object.assign({},prfOf(u).p||{},prfSnap())}:{nof:1}); PRF.base=prfSnap(); return r; }); if($('prfRst')) $('prfRst').onclick=async()=>{ if(!await uiConfirm(prfL('مسح مظهرك ومساحة عملك المحفوظين والعودة إلى شكل الجهاز؟','Clear your saved look and workspace and go back to the device look?'))) return; prfSave(u,{p:undefined}); PRF.hold=1; try{ prfPut(Object.assign({},uiPrefs().prfDev||{})); prfPaint(); PRF.base=prfSnap(); }finally{ PRF.hold=0; } prfDraw(); }; },
- work(u){ const b=$('prfBody'); prfAuto('prfHome','home',u); prfAuto('prfHide','hide',u); uxAutoSave('prfPos',v=>(q10PosToggle(v),true)); uxAutoSave('prfRoam',v=>(setUiPref('roam',v||undefined),p6RoamApply(),true)); $('prfKeys').onclick=()=>q14KeysOpen(); b.querySelectorAll('[data-pin]').forEach(x=>x.onclick=()=>{ rpinToggle(x.dataset.pin); const k=x.dataset.pin; prfDraw(); const n=$('prfBody').querySelector(`[data-pin="${k}"]`); if(n) n.focus({preventScroll:true}); }); if($('prfPinA')) $('prfPinA').onclick=()=>{ rpinAutoSet(); prfDraw(); }; b.querySelectorAll('[data-unpin]').forEach(x=>x.onclick=()=>{ q26PinToggle(x.dataset.unpin); prfDraw(); }); },
+ work(u){ const b=$('prfBody'); prfAuto('prfHome','home',u); prfAuto('prfHide','hide',u); uxAutoSave('prfPos',v=>(q10PosToggle(v),true)); uxAutoSave('prfUns',v=>(setUiPref('unsOff',v?undefined:true),true)); uxAutoSave('prfUnl',v=>(setUiPref('unsLineOff',v?undefined:true),true)); uxAutoSave('prfRoam',v=>(setUiPref('roam',v||undefined),p6RoamApply(),true)); $('prfKeys').onclick=()=>q14KeysOpen(); b.querySelectorAll('[data-pin]').forEach(x=>x.onclick=()=>{ rpinToggle(x.dataset.pin); const k=x.dataset.pin; prfDraw(); const n=$('prfBody').querySelector(`[data-pin="${k}"]`); if(n) n.focus({preventScroll:true}); }); if($('prfPinA')) $('prfPinA').onclick=()=>{ rpinAutoSet(); prfDraw(); }; b.querySelectorAll('[data-unpin]').forEach(x=>x.onclick=()=>{ q26PinToggle(x.dataset.unpin); prfDraw(); }); },
  ntf(){ const h=$('prfNtf'); ntcWire(h); h.querySelectorAll('[data-unsnz]').forEach(b=>{ const f=b.onclick; b.onclick=()=>{ f(); prfDraw(); }; }); },
  docs(u){ [['prfWh','wh'],['prfBox','box'],['prfBr','br']].forEach(x=>prfAuto(x[0],x[1],u)); prfAuto('prfRep','rep',u,prfTxt(60)); if($('prfDc')) $('prfDc').onclick=()=>dcOpen('sale'); },
  perm(){ $('prfBody').querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>rqPermAsk(b.dataset.ask)); if($('prfDlg')) $('prfDlg').onclick=()=>gvDlgOpen(); },
@@ -42674,7 +42713,7 @@ async function trsAsk(id){ const r=q6Arr('q29Transit').find(x=>x.id===id); if(!r
 p1Wrap('q29TransitOpen',f=>function(){ const wn=id=>(warehouses.find(w=>w.id===id)||{}).name||id, W=can('write'), n=lw2N('tr'); const L=q6Arr('q29Transit').slice().reverse().slice(0,200);
   p1Modal('q29TrModal',q29L('تحويل بين المستودعات (في الطريق)','Transfers in transit'),(W?`<div class="q9-grid">${tnField(q29L('الصنف','Item'),`<select id="q29TrItem">${q29Opts()}</select>`)}${tnField(q29L('الكمية','Qty'),'<input id="q29TrQty" type="number" min="0" step="any">')}${tnField(lw2L('من مستودع','From'),`<select id="q29TrFrom">${q29WhOpts()}</select>`)}${tnField(lw2L('إلى مستودع','To'),`<select id="q29TrTo">${q29WhOpts()}</select>`)}</div><div class="tn-bar"><button class="btn btn-primary" type="button" onclick="if(q29TransitSend($('q29TrItem').value,$('q29TrQty').value,$('q29TrFrom').value,$('q29TrTo').value))q29TransitOpen()">${esc(q29L('إرسال','Send'))}</button>${lw2Gear()}</div>`:'')+'<div id="trsGrid"></div>',960);
   dgRender('trsGrid',{id:'transit',rows:L,cols:[{k:'ref',type:'ref',l:q29L('الرقم','Ref')},{k:'item',type:'text',l:q29L('الصنف','Item'),get:r=>(itemById(r.item)||{}).name||''},{k:'qty',type:'qty',l:q29L('الكمية','Qty')},{k:'way',type:'text2',l:lw2L('من — إلى','From — to'),get:r=>wn(r.from)+' — '+wn(r.to)},{k:'sent',type:'date',l:q29L('أُرسل','Sent'),tone:r=>!r.recv&&!r.cancelled&&lw2Days(r.sent)>=n?'late':''},{k:'st',type:'status',l:lw2L('الحالة','Status'),get:r=>r.cancelled?{l:lw2L('ملغى','Cancelled'),tone:'neutral'}:!r.recv?{l:lw2L('في الطريق','In transit'),tone:'info'}:r.short?{l:lw2L('وصل ناقصاً','Arrived short'),tone:'warning'}:{l:lw2L('وصل كاملاً','Arrived complete'),tone:'success'}},{k:'sh',type:'text2',l:lw2L('النقص','Shortage'),get:r=>r.short?l3Qty(r.short.qty)+' — '+r.short.why:''}],
-    actions:W?r=>r.recv||r.cancelled?[]:[{l:q29L('استلام','Receive'),i:'check',fn:()=>trsAsk(r.id)},{l:t('cancel'),i:'x',danger:true,fn:()=>{ if(q29TransitCancel(r.id)) q29TransitOpen(); }}]:undefined,empty:{t:q29L('لا شيء في الطريق.','Nothing in transit.'),d:lw2L('أرسل بضاعة إلى مستودع آخر، ثم سجّل ما وصل منها فعلاً.','Send goods to another warehouse, then record what actually arrived.')}}); });
+    actions:W?r=>r.recv||r.cancelled?[]:[{l:q29L('استلام','Receive'),i:'check',fn:()=>trsAsk(r.id)},{l:t('cancel'),i:'x',danger:true,fn:async()=>{ if(await unsDelAsk('cancel',r.no||r.id)&&q29TransitCancel(r.id)) q29TransitOpen(); }}]:undefined,empty:{t:q29L('لا شيء في الطريق.','Nothing in transit.'),d:lw2L('أرسل بضاعة إلى مستودع آخر، ثم سجّل ما وصل منها فعلاً.','Send goods to another warehouse, then record what actually arrived.')}}); });
 
 /* ---------- 4) طلبات عروض الأسعار ---------- */
 function rfqLate(){ const d=todayISO(); return q3Rfqs().filter(r=>r.due&&r.due<=d&&!r.poId&&!r.poNo&&!r.cancelled); }
@@ -43291,7 +43330,97 @@ p1Wrap('fxbExit',f=>async function(){ try{ const c=fxbCo(); if(c&&c.trial&&can('
 p1Wrap('coOpen',f=>function(){ const r=f.apply(this,arguments); try{ coList().list.filter(c=>c.trial&&c.id!==CO_CUR).forEach(c=>{ const row=document.querySelector('#coModal .co-row[data-co="'+c.id+'"]'); if(row&&!row.querySelector('.rlc-del')) row.insertAdjacentHTML('beforeend',`<button type="button" class="btn btn-ghost btn-sm rlc-del" data-id="${esc(c.id)}" onclick="rlcDel(this.dataset.id)">${esc(L7('احذف نسخة التجربة','Delete trial copy'))}</button>`); }); }catch(e){} return r; });
 async function rlcDel(id){ const c=coList().list.find(x=>x.id===id); if(!c||!c.trial||id===CO_CUR) return false; if(!await uiConfirm(L7('تُحذف نسخة التجربة وكل ما فيها. بيانات منشأتك لا تتأثر. متابعة؟','The trial copy and everything in it is deleted. Your own data is not affected. Continue?'),{danger:true})) return false; await fxbPurge(c); coOpen(); return true; }
 
+/* ===== ASAS UNSAVED — لا تضيع معلومة ولا يُحذف شيء بنقرة واحدة (uns*، 2026-12-17) =====
+   1) كل نافذة أو شاشة أداة فيها زر حفظ: إن كتب المستخدم فيها شيئاً ولم يحفظه، فالإغلاق بأي طريق (X، إلغاء، Esc، النقر خارجها، الرجوع، الانتقال إلى صفحة أخرى،
+      الخروج، إغلاق الصفحة أو البرنامج) يسأل أولاً: احفظ / أغلق بلا حفظ / تابع التعديل. بلا تغيير = يغلق فوراً بلا سؤال.
+   2) كل زر حذف أو إيقاف أو إعادة ضبط كان ينفّذ فوراً صار يسأل (UNS_DEL). زر جديد من هذا النوع: يسأل بنفسه أو يُضاف هنا، وإلا رفضه tools/unsaved.js.
+   الحارس على نقرة المستخدم، لا على الدوال: ما يستدعيه البرنامج نفسه لا يتأثر. */
+const UNS={m:new WeakMap(),live:new Set(),last:null,at:0,asking:false};
+const unsL=(a,e)=>settings&&settings.lang==='en'?e:a;
+const unsOn=()=>uiPrefs().unsOff!==true, unsLineOn=()=>uiPrefs().unsLineOff!==true;
+const UNS_F='input:not([type=hidden]):not([type=search]):not([type=button]):not([type=submit]),textarea,select', UNS_SKIP=/search|find|filter|بحث|ابحث/i, UNS_NO='confirmModal q31Panel cmdModal pvModal';
+/* نماذج تحفظ عملها في الذاكرة وتعيد رسم حقولها: أي كتابة فيها تُعدّ تغييراً حتى تُحفظ */
+const UNS_WIZ=new Set(['invDesignModal','cdzModal','fwModal','dtyModal','ilzModal']);
+const UNS_SAVE=/(save|add|post|new|create|apply|send|record|submit|import|issue|sched|pay|set)\w*\(/i, UNS_SAVET=/^(حفظ|احفظ|أضف|إضافة|سجّل|تسجيل|رحّل|ترحيل|اعتمد|أنشئ|إنشاء|طبّق|تطبيق|أرسل|إرسال|تحديث|save|add|post|create|apply|send|submit|record|update)/i, UNS_CLOSET=/^(إلغاء|إغلاق|أغلق|رجوع|cancel|close|back|×)$/i;
+function unsRoot(el){ const r=el&&el.closest?el.closest('.modal-bg,.p1-screen'):null; return r&&!UNS_NO.split(' ').includes(r.id)?r:null; }
+function unsVal(f){ return f.type==='checkbox'||f.type==='radio'?(f.checked?'1':''):f.type==='file'?String((f.files||[]).length||''):String(f.value||''); }
+function unsField(f){ return !f.disabled&&!f.readOnly&&!f.closest('[data-nosave],.tt-find,.ss-box,.tbl-tools,.cf-bar')&&!UNS_SKIP.test([f.id,f.className,f.placeholder||'',f.getAttribute('aria-label')||''].join(' ')); }
+function unsSnap(r,again){ let M=UNS.m.get(r); if(M&&!again) return M; M={v:new Map(),typed:false}; r.querySelectorAll(UNS_F).forEach(f=>M.v.set(f,unsVal(f))); UNS.m.set(r,M); UNS.live.add(r);
+  if(!r._unsMo&&r.classList.contains('modal-bg')){ r._unsMo=new MutationObserver(()=>{ if(!r.classList.contains('open')) unsDrop(r); }); r._unsMo.observe(r,{attributes:true,attributeFilter:['class']}); } return M; }
+function unsDrop(r){ if(!r) return; UNS.m.delete(r); UNS.live.delete(r); if(r.dataset) r.dataset.dirty=''; }
+function unsSaveBtn(r){ return [...r.querySelectorAll('button')].filter(b=>b.offsetParent&&!b.disabled&&!b.classList.contains('x')&&!b.closest('td')&&(UNS_SAVE.test(b.getAttribute('onclick')||'')&&!/^\s*(closeModal|dismissModal)\([^)]*\)\s*;?\s*$/.test(b.getAttribute('onclick')||'')||UNS_SAVET.test((b.textContent||'').trim())||!r.matches('[data-rep]')&&b.classList.contains('btn-primary')&&!UNS_CLOSET.test((b.textContent||'').trim()))); }   /* «فتح وردية» و«بيع بطاقة» أزرار رئيسية أيضاً؛ التقارير (data-rep) حقولها فلاتر */
+function unsLabel(f){ let t=''; try{ const l=f.labels&&f.labels[0]||f.closest('.field,label')&&(f.closest('.field')||f).querySelector('label,.lbl'); t=l?l.textContent:f.getAttribute('aria-label')||f.placeholder||f.title||''; }catch(e){} return t.replace(/[*:]/g,'').replace(/\s+/g,' ').trim().slice(0,30); }
+/* ما تغيّر ولم يُحفظ؛ [] = لا شيء */
+function unsChanged(r){ if(!r||!r.isConnected) return []; if(r.id==='invoiceModal'&&IVP.on) return ivpDirty()?[unsL('الفاتورة','the invoice')]:[]; if(/^fb(Edit)?Modal$/.test(r.id)) return r.dataset.dirty==='1'&&r.classList.contains('open')?[unsL('البلاغ','the report')]:[];
+  const M=UNS.m.get(r); if(!M||r.classList.contains('modal-bg')&&!r.classList.contains('open')||!r.getClientRects().length) return []; const o=[]; M.v.forEach((v,f)=>{ if(f.isConnected&&r.contains(f)&&unsField(f)&&unsVal(f)!==v) o.push(unsLabel(f)); });
+  if(!o.length&&M.typed&&UNS_WIZ.has(r.id)) o.push(''); return o.length&&(UNS_WIZ.has(r.id)||unsSaveBtn(r).length)?o:[]; }
+function unsAny(){ UNS.live.forEach(r=>{ if(!r.isConnected) unsDrop(r); }); if(!unsOn()) return null; const L=[...UNS.live]; const inv=$('invoiceModal'); if(inv&&!L.includes(inv)) L.push(inv); return L.find(r=>unsChanged(r).length)||null; }
+function unsTitle(r){ const h=r.querySelector('.modal-head h3,.ux-head h3,.scr-bar h2,.scr-bar h3,h3,h2'); return h?h.textContent.replace(/\s+/g,' ').trim().slice(0,60):''; }
+/* السؤال الواحد: يعيد true = تابع الإغلاق، false = ابقَ. زر «احفظ» يضغط زر الحفظ نفسه فتمرّ كل فحوصه */
+/* قيمة الحقل كما يقرؤها الموظف؛ كلمات المرور لا تُعرض */
+function unsShow(f,v){ if(f.type==='password') return v?'••••':''; if(f.type==='checkbox'||f.type==='radio') return v?unsL('نعم','Yes'):unsL('لا','No'); if(f.type==='file') return v?unsL(v+' ملف',v+' file(s)'):''; if(f.tagName==='SELECT'){ const o=[...f.options].find(x=>x.value===v); return o&&v?o.text.trim():''; } if(f.type==='date'&&v) return formatDate(v); return v.replace(/\s+/g,' ').trim(); }
+function unsRows(r){ const M=UNS.m.get(r), o=[], seen=new Set(); if(!M) return o; M.v.forEach((v,f)=>{ if(!f.isConnected||!r.contains(f)||!unsField(f)||unsVal(f)===v) return; const l=unsLabel(f), n=unsShow(f,unsVal(f))||unsL('(فارغ)','(empty)'); if(!l||seen.has(l+n)) return; seen.add(l+n); const was=f.type==='checkbox'?'':unsShow(f,v); o.push({l,v:n.slice(0,60),was:was===n?'':was.slice(0,40)}); }); return o; }
+async function unsAsk(r){ const C=unsChanged(r); if(!C.length||!unsOn()) return true; if(UNS.asking) return false; UNS.asking=true;
+  try{ const ti=unsTitle(r), R=unsRows(r), sv=unsSaveBtn(r), one=sv.filter(b=>b.classList.contains('btn-primary')||b.classList.contains('inv-save')), go1=one.length===1?one[0]:sv.length===1?sv[0]:null, M=4, more=R.length-M;
+    const y=await uiConfirm(unsL('هل أنت متأكد من الإغلاق؟ ','Are you sure you want to close? ')+unsL('ما أدخلته','What you entered')+(ti?unsL(' في «',' in “')+ti+unsL('»','”'):'')+unsL(' سيضيع إن لم تحفظه.',' will be lost unless you save it.'),
+      {title:unsL('معلومات لم تُحفظ','Unsaved information'),kind:['warn','edit'],safe:1,okText:unsL('أغلق بلا حفظ','Close without saving'),cancelText:unsL('تابع التعديل','Keep editing'),rows:R.slice(0,M),more:more>0?(more===1?unsL('وحقل آخر','and 1 more field'):more===2?unsL('وحقلان آخران','and 2 more fields'):unsL('و'+more+(more<11?' حقول أخرى':' حقلاً آخر'),'and '+more+' more fields')):'',
+       alt:go1?{id:'unsSave',text:unsL('احفظ','Save'),fn:()=>go1.click()}:null});
+    if(y) unsDrop(r); return y; }
+  finally{ UNS.asking=false; } }
+/* ---------- الحذف والإيقاف وإعادة الضبط ---------- */
+const UNS_DEL={del:'removeLogo deleteBackup deskClearExtra plRuleDel idzLhRemove ssDelFav removeUser fbRemoveImg lbDel p1HeldDel p5ItemImgClear q1CouponDel q3AgrDel q4TagDel q4TaskDel q4ListDel q4LeadDel q5TruckDel q7FavDel q7KpiDel q9ShiftDel q9LeaveDel q9AdjDel q17Del q20RuleDel q28ClientDel q28CalcDel q29PromoDel q30AttDel q31Clear auDelC auDelA impTplDel rpPartDel crActDel crTplDel pvsDel cdzExDel czLcDel gvPendDel gvPrtDel gvDlgDel ilzDelFree lcPkDel',
+  reset:'lblReset u18DxReset q7DashReset cdzReset dcReset fzReset czResetField ilzReset habEdReset dtyResetK',
+  stop:'q5SvcStop rcStop q15TrainOff', cancel:'q18VisitCancel q29TransitCancel q29LandedUndo deskRemoteCancel gvDiscard', arch:'coArchive brArchive'};
+/* تسأل بنفسها في مسار آخر، أو لا تُضيع شيئاً (لها تراجع، أو تمسح توقيعاً قبل حفظه أو فلتراً) */
+const UNS_FREE='fbUndo fbDeleteSel fbNoteDel q8SignClear q5SignClear czSignClear ssClearAll ssColClear p5SelClear q10CountUndo deskPairCancel q26UndoDo mfWoStop q9LeaveDecide';
+const UNS_KIND=new Map(Object.entries(UNS_DEL).flatMap(([k,v])=>v.split(' ').map(n=>[n,k])));
+function unsName(b){ const bad=t=>!t||t.length<2||/^[\d\s.,:/٠-٩\-—%#]+$/.test(t); const row=b.closest('tr'); if(row){ for(const c of row.cells){ if(c.contains(b)) continue; const f=c.querySelector('input:not([type=hidden]):not([type=checkbox]),textarea'), s=c.querySelector('select'); const t=(f?f.value:s?(s.options[s.selectedIndex]||{}).text||'':c.textContent).replace(/\s+/g,' ').trim(); if(!bad(t)) return t.slice(0,60); } return ''; }
+  const x=b.closest('li,article,.q9-row,.p1-row,.chip,.tag,.card'); if(!x) return ''; const h=x.querySelector('b,strong,h4,h3'); const t=(h?h.textContent:[...x.childNodes].filter(n=>n!==b&&!(n.contains&&n.contains(b))).map(n=>n.textContent).join(' ')).replace(/\s+/g,' ').trim(); return bad(t)||t.length>60?'':t; }
+function unsDelAsk(kind,name){ const q=name?unsL(' «'+name+'»',' “'+name+'”'):''; const T={
+  del:[unsL('هل أنت متأكد من الحذف؟'+(q?' سيُحذف'+q+'.':''),'Are you sure you want to delete'+(q||' this')+'?'),unsL('احذف','Delete')],
+  line:[unsL('هل أنت متأكد من حذف السطر'+q+'؟','Are you sure you want to remove the line'+q+'?'),unsL('احذف السطر','Remove line')],
+  reset:[unsL('هل أنت متأكد من إعادة الضبط؟ تعود القيم إلى الافتراضي ويضيع ما خصّصته هنا.','Are you sure you want to reset? Values return to default and what you customised here is lost.'),unsL('أعد الضبط','Reset')],
+  stop:[unsL('هل أنت متأكد من الإيقاف'+(q?':'+q:'')+'؟','Are you sure you want to stop'+(q||' this')+'?'),unsL('أوقف','Stop')],
+  cancel:[unsL('هل أنت متأكد من الإلغاء'+(q?':'+q:'')+'؟','Are you sure you want to cancel'+(q||' this')+'?'),unsL('نعم، ألغِ','Yes, cancel it')],
+  arch:[unsL('هل أنت متأكد من الأرشفة'+(q?':'+q:'')+'؟ لا تُحذف البيانات، ويمكنك إعادتها.','Are you sure you want to archive'+(q||' this')+'? No data is deleted and you can bring it back.'),unsL('أرشف','Archive')]}[kind];
+  return uiConfirm(T[0],{danger:kind!=='arch',okText:T[1],cancelText:unsL('تراجع','Go back')}); }
+function unsDelOf(b){ const s=b.getAttribute('onclick')||''; if(/this\.(closest\(\s*\\?['"]tr\\?['"]\s*\)|parentNode)\.remove\(\)/.test(s)){ if(!unsLineOn()) return null; const row=b.closest('tr')||b.parentNode; const full=[...row.querySelectorAll('input:not([type=hidden]):not([type=checkbox]),textarea,select')].some(f=>f.tagName==='SELECT'?f.selectedIndex>0&&f.value:/[^\s0.]/.test(f.value)&&f.value!=='1'&&f.value!==f.defaultValue||/[^\d\s.,]/.test(f.value)); return full?{kind:'line'}:null; }
+  for(const m of s.matchAll(/\b([A-Za-z_$][\w$]*)\s*\(/g)){ const k=UNS_KIND.get(m[1]); if(k){ if(k==='arch'&&!/أرشف|archive/i.test(b.textContent+(b.title||'')+(b.getAttribute('aria-label')||''))) return null; return {kind:k}; } } return null; }
+/* ---------- نقرة المستخدم ---------- */
+window.addEventListener('click',e=>{ const now=performance.now(); if(UNS.pass||!e.target||!e.target.closest) return; if(e.isTrusted) UNS.user=now; const mine=e.isTrusted||now-(UNS.user||-1e9)<60; if(!mine) return; const el=e.target;
+  const b=el.closest('button,a,[role=button],[onclick]'), stop=()=>{ e.preventDefault(); e.stopImmediatePropagation(); }, again=x=>{ UNS.pass=1; try{ x.click(); }finally{ UNS.pass=0; } };
+  if(b&&!b.disabled&&b.id!=='unsSave'){ const d=unsDelOf(b); if(d){ stop(); const nm=unsName(b); unsDelAsk(d.kind,nm).then(ok=>{ if(ok&&b.isConnected) again(b); }); return; } }
+  if(!e.isTrusted) return;
+  if(el.classList.contains('modal-bg')&&el.classList.contains('p1-modal')&&unsChanged(el).length&&unsOn()){ stop(); unsAsk(el).then(ok=>{ if(ok) again(el); }); return; }   /* النقر خارج النافذة */
+  if(!b) return; const s=(b.getAttribute('onclick')||'').trim(), tx=(b.textContent||'').trim(); if(/dismissModal\(|_confirmClose/.test(s)) return;
+  const id=(/^closeModal\(\s*\\?['"]([\w-]+)/.exec(s)||[])[1]; let r=null; if(id) r=$(id); else if(/closest\([^)]*modal-bg[^)]*\)[^;]*(remove|close)/.test(s)||UNS_CLOSET.test(tx)&&!b.closest('.ux-head')&&!/scrBack|navBack|uxDoc|ivp/.test(s)) r=unsRoot(b);
+  if(!r||!unsOn()||UNS_NO.split(' ').includes(r.id)||!unsChanged(r).length) return; stop(); unsAsk(r).then(ok=>{ if(ok&&b.isConnected) again(b); }); },true);
+/* لقطة القيم قبل أول لمسة، وحقل جديد (سطر أُضيف) عند الوصول إليه */
+function unsTouch(e){ if(!e.isTrusted) return; const r=unsRoot(e.target); if(!r) return; const M=unsSnap(r); UNS.last=r; UNS.at=performance.now(); const f=e.target; if(f.matches&&f.matches(UNS_F)){ if(!M.v.has(f)) M.v.set(f,unsVal(f)); if(e.type==='input'||e.type==='change') M.typed=M.typed||unsField(f); } }
+['pointerdown','keydown','focusin','input','change'].forEach(t=>window.addEventListener(t,unsTouch,true));
+/* الحفظ الناجح (كتابة البيانات أو تنبيه نجاح بعد نقرة في النافذة نفسها) = لم يعد فيها شيء معلّق */
+function unsSaved(){ const r=UNS.last; if(r&&performance.now()-UNS.at<1500&&UNS.m.has(r)&&r.isConnected) unsSnap(r,true); }
+p1Wrap('persist',f=>function(){ const r=f.apply(this,arguments); try{ unsSaved(); }catch(e){} return r; });
+p1Wrap('setUiPref',f=>function(){ const r=f.apply(this,arguments); try{ unsSaved(); }catch(e){} return r; });
+p1Wrap('toast',f=>function(m,ty){ if(ty==='success') try{ unsSaved(); }catch(e){} return f.apply(this,arguments); });
+p1Wrap('p1Modal',f=>function(id){ const o=$(id), was=o&&o.classList.contains('open')&&UNS.m.get(o); if(o&&!was) unsDrop(o); return f.apply(this,arguments); });
+/* Esc والنقر خارج النوافذ الثابتة */
+p1Wrap('dismissModal',f=>async function(m){ if(m&&m.id!=='confirmModal'&&!modalLocked(m)&&!(m.id==='invoiceModal'&&IVP.on)){ if(unsChanged(m).length&&!await unsAsk(m)) return; m.dataset.dirty=''; } return f.apply(this,arguments); });
+/* النوافذ والأدراج الموحّدة: من لم يعرّف dirty يأخذ الحارس */
+p1Wrap('uxLayer',f=>function(kind,o){ o=o||{}; if(!o.id) o.id='ux'+kind+Date.now().toString(36); const own=o.dirty; o.dirty=own||(()=>{ const r=$(o.id); return unsOn()&&unsChanged(r).length>0; }); return f.call(this,kind,o); });
+/* مغادرة شاشة أداة فيها معلومات لم تُحفظ */
+function unsScreen(){ return unsOn()?[...UNS.live].find(r=>r.classList.contains('p1-screen')&&unsChanged(r).length)||null:null; }
+['go','scrBack','appOpen','appGo','doLogout','coSwitch'].forEach(n=>p1Wrap(n,f=>function(){ const r=(n==='doLogout'||n==='coSwitch')?unsAny():unsScreen(); if(!r||UNS.leaving) return f.apply(this,arguments); const a=arguments, self=this; return unsAsk(r).then(ok=>{ if(!ok) return false; UNS.leaving=1; try{ return f.apply(self,a); }finally{ UNS.leaving=0; } }); }));
+/* القفل بعد الخمول والخروج وإيقاف الحساب لا ينتظران جواباً، وبرنامج سطح المكتب يسأل بنافذته (كروم فيه يلغي إعادة التحميل بصمت) */
+['sessionWindDown','showLoginScreen'].forEach(n=>p1Wrap(n,f=>function(){ UNS.out=1; try{ IVP.fp=''; }catch(e){} return f.apply(this,arguments); }));
+p1Wrap('afterLogin',f=>function(){ UNS.out=0; return f.apply(this,arguments); });
+window.addEventListener('beforeunload',e=>{ if(!DESK&&!UNS.out&&!UNS.leaving&&unsAny()){ e.preventDefault(); e.returnValue=''; } });
+/* برنامج سطح المكتب يسأل الصفحة قبل الإغلاق (main.js: نافذة نظام) */
+window.unsPending=()=>{ const r=unsAny(); return r?{title:unsTitle(r),lang:settings.lang==='en'?'en':'ar'}:null; };
+/* الخياران في الملف الشخصي ← مساحة العمل، ويتبعان صاحبهما */
+PRF_UI.push('unsOff','unsLineOff');
+
 </script>
-<script id="asasInt">const APP_INTEGRITY={sha256:'94327f732a690c445410b63fb91cd2a3da780c1afd4f8b7e5d691022788ef957',sig:'09D49F987B534D16A6415988608EE95FA721A00D023BD632E231C25CCD826C3A33B80B02F7AEAEA3807963323BD4184D1AC192D4222520D883E5C95F26217140'};</script>
+<script id="asasInt">const APP_INTEGRITY={sha256:'f935f7a3375808567d767aee3e2340fe4238693577573853b1fd478ec6f334f1',sig:'6DB0495E4C5255D04D2BC3EF4C439AF2E0165A97AABF27EC5315263539709AF0613F0686F61D4B0EF453D0609FAA501A85FE790C47D3F94F4B4755A5B35DDBFB'};</script>
 </body>
 </html>

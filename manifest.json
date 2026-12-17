@@ -1,11 +1,11 @@
 {
-  "version": "3.16",
+  "version": "3.17",
   "build": "2026-12-17",
   "date": "2026-12-17",
-  "sha256": "44a070551c87b3865693eadbf47722c220432f8b5110b32c7f4d0b3f5c0b5023",
-  "size": 18356659,
-  "sig": "0E17D348EBEF46E17E353D6B759401208405E0077DFADA56E0C1299B0D8297D4DA7BF2D31908B77EDB6FB79D3FDE9410ABACAE6B41376558AD14558D50FD52BC",
-  "notes_ar": "المزامنة أوثق: أجهزة كثيرة تعود معاً بعد انقطاع فلا تضيع فاتورة ولا تنتقل إلى زبون آخر. انقل الجهاز الرئيسي إلى حاسوب جديد أو جهّز حاسوباً احتياطياً. طباعة الإيصال مباشرة على طابعة الشبكة. شطب الديون وتحصيلها لاحقاً، والحضور يوماً بيوم، والمواد عند الورشة الخارجية. ونسخة تعمل على الآيفون من المتصفح.",
-  "notes_en": "More reliable sync: many devices can return together after an outage with no invoice lost or moved to another customer. Move the main computer to a new one, or prepare a standby. Print receipts straight to a network printer. Debt write-off and later collection, day-by-day attendance, materials at outside workshops. And a browser version that works on iPhone.",
+  "sha256": "6cd7ebd716b17151cbbf14c5d0850bf69c66366057929bcaed65f1e522229f74",
+  "size": 18379389,
+  "sig": "8697D588B0EACF1CDABDC920D3AA5232C2C06DE56A7D57156F838DB9C67ADF1D0863614EE13B8C8CC525C387B92EFBD9026804626A9076119F1DE30B40372FC0",
+  "notes_ar": "لا تضيع معلومة ولا يُحذف شيء بالخطأ: إن أغلقت نافذة أو انتقلت وفيها ما لم تحفظه يسألك البرنامج ويعرض لك ما كتبته، مع زر «احفظ». وأزرار الحذف والإيقاف وإعادة الضبط تسأل قبل التنفيذ. ونافذة تأكيد جديدة أوضح على الحاسوب والهاتف. يمكنك إيقاف التنبيه من ملفك الشخصي.",
+  "notes_en": "Nothing is lost or deleted by mistake: if you close a window or leave with unsaved input, the app asks first and shows what you typed, with a Save button. Delete, stop and reset buttons ask before acting. A new, clearer confirmation window on computer and phone. You can turn the warning off in your profile.",
   "file": "ASAS_Books.html"
 }
