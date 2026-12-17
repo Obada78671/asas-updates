@@ -1,11 +1,11 @@
 {
-  "version": "3.14",
-  "build": "2026-12-16",
-  "date": "2026-12-16",
-  "sha256": "1ad0cc86c51abffbe323b83c4196ebf62ec541331212f1c3d994812c4e79f9b7",
-  "size": 15479842,
-  "sig": "B583B3E3E0028BE7D6230EAB811482402FF7196C0FC728AD530552D761994AD969B834568398D7C109A2565BBB4E7609C142F57AC3DD9BCA4D46EBA626860331",
-  "notes_ar": "التحديثات تأتي الآن أولاً من خادم Cloudflare الذي يصل من سوريا، وGitHub احتياطي.",
-  "notes_en": "Updates now come first from a Cloudflare server reachable from Syria, with GitHub as backup.",
+  "version": "3.15",
+  "build": "2026-12-17",
+  "date": "2026-12-17",
+  "sha256": "e1083e5f8f1638df4f2af8f30b7b87496839f9c98ce64021c309ba48bc9c80d6",
+  "size": 18271314,
+  "sig": "B104B72FC573E54976B37D5D64C6012AAE0B88306093ADCF258A676E17467C6E01FF7A9A095176592AD70B94F7EDFB8A6CF7AA4128BBB43DA78ADAD708D1579B",
+  "notes_ar": "لكل عملية نهاية واضحة: متابعة التحصيل ومحاولات التسليم والشيكات المرتجعة والعُهد والإقرارات. طلباتك والموافقات في مكان واحد، وملف شخصي وصورة لكل مستخدم. المرفقات تصل إلى كل أجهزتك وتُنسخ احتياطياً. سند يفهم كلامك أكثر ويتعلّم منك. الجداول أوضح على الحاسوب والهاتف.",
+  "notes_en": "Every process now has a clear end: collections, delivery attempts, returned cheques, imprests and tax returns. Your requests and approvals in one place, with a profile and picture for each user. Attachments reach all your devices and are backed up. Sanad understands you better and learns from you. Clearer tables on desktop and phone.",
   "file": "ASAS_Books.html"
 }

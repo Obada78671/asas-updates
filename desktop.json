@@ -1,33 +1,33 @@
 {
   "app": "asas-desktop",
-  "version": "3.12.0",
-  "tag": "v3.12",
+  "version": "3.15.0",
+  "tag": "v3.15",
   "files": [
     {
       "os": "mac",
       "arch": "arm64",
-      "name": "ASAS_Books_3.12.0_mac_arm64.dmg",
-      "size": 128593701,
-      "sha256": "62ed37635998f4edd3d8f31574137a0a6a4cea6a21db99efba536a45d757ca6e",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.12/ASAS_Books_3.12.0_mac_arm64.dmg"
+      "name": "ASAS_Books_3.15.0_mac_arm64.dmg",
+      "size": 130381572,
+      "sha256": "77b48a881a7064409651a896c13ea600acf6ce8a2c2224685356947951c364f4",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.15/ASAS_Books_3.15.0_mac_arm64.dmg"
     },
     {
       "os": "mac",
       "arch": "x64",
-      "name": "ASAS_Books_3.12.0_mac_x64.dmg",
-      "size": 136044292,
-      "sha256": "c4591d7a188803b81ed7589a89b3de7f7d685479c6175f4d961fdf48ab31163e",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.12/ASAS_Books_3.12.0_mac_x64.dmg"
+      "name": "ASAS_Books_3.15.0_mac_x64.dmg",
+      "size": 137850668,
+      "sha256": "32ae314828f10b193be34d5ef310ecbed93592869212b67ce51db6cf505d5b91",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.15/ASAS_Books_3.15.0_mac_x64.dmg"
     },
     {
       "os": "win",
       "arch": "x64",
-      "name": "ASAS_Books_Setup_3.12.0.exe",
-      "size": 130336599,
-      "sha256": "83be9c3bdb6f68a3597e9d46eb4c7c3ae78730379cd35b3d8d2b3a0565aaea5e",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.12/ASAS_Books_Setup_3.12.0.exe"
+      "name": "ASAS_Books_Setup_3.15.0.exe",
+      "size": 132132954,
+      "sha256": "4dec4ed88c7a927b30a635bdab79afceb45d3d4f1b3fd4be30524cf4344c2d2f",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.15/ASAS_Books_Setup_3.15.0.exe"
     }
   ],
-  "date": "2026-12-16",
-  "sig": "90614c72909ebe26f52aa8751201063b412f56f671cd3b0fcd97bbe47b1e176b29ead06074cde795a6d7999b4404b3cd8baef5fa511b7d1cfe1f53827b9c8220"
+  "date": "2026-12-17",
+  "sig": "a58e648ec94fab308ebe42f7376a881da374a7885fb6428fe1ebe329ac1bf1998e49d018352b3531cb74e16eaa165ca1dd3e8ab474f6c11f73dab0a6f7c3f362"
 }
