@@ -1,11 +1,11 @@
 {
   "app": "com.asas.books",
-  "version": "2.2.0",
-  "versionCode": 10,
-  "size": 27970329,
-  "sha256": "af7d887517e8e8b38aeefe9d65a0fae96a3b85fc1b65c4c761fb430bdec26b71",
+  "version": "2.3.0",
+  "versionCode": 11,
+  "size": 30004252,
+  "sha256": "4887f21699836944f468db9d11f173f80f6a69e03cc2bfb908a96275693d4462",
   "cert": "0f06a849c1556fe430d6340e467e9da04a69ed3a45672ca98909753aeb9339eb",
   "apk": "ASAS_Books.apk",
-  "date": "2026-12-16",
-  "sig": "5258ad61bf76637cafb82a33612ae8d0c2c2d06014e278d2e324b205946ba4437926f32be29bb0fcf6f79676ee82b07e1181b34ddc00858b38643e778ca383c9"
+  "date": "2026-12-17",
+  "sig": "a46b9b5745b3309ea5a6f9882915fef9c4e40aa73a30896465ce0cf03fb624f1b68aaa8b10685d24def4653d54bfc460c8949ff0d9dfd6b03b8115c537d82030"
 }

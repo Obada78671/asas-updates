@@ -1,11 +1,11 @@
 {
-  "version": "3.15",
+  "version": "3.16",
   "build": "2026-12-17",
   "date": "2026-12-17",
-  "sha256": "e1083e5f8f1638df4f2af8f30b7b87496839f9c98ce64021c309ba48bc9c80d6",
-  "size": 18271314,
-  "sig": "B104B72FC573E54976B37D5D64C6012AAE0B88306093ADCF258A676E17467C6E01FF7A9A095176592AD70B94F7EDFB8A6CF7AA4128BBB43DA78ADAD708D1579B",
-  "notes_ar": "لكل عملية نهاية واضحة: متابعة التحصيل ومحاولات التسليم والشيكات المرتجعة والعُهد والإقرارات. طلباتك والموافقات في مكان واحد، وملف شخصي وصورة لكل مستخدم. المرفقات تصل إلى كل أجهزتك وتُنسخ احتياطياً. سند يفهم كلامك أكثر ويتعلّم منك. الجداول أوضح على الحاسوب والهاتف.",
-  "notes_en": "Every process now has a clear end: collections, delivery attempts, returned cheques, imprests and tax returns. Your requests and approvals in one place, with a profile and picture for each user. Attachments reach all your devices and are backed up. Sanad understands you better and learns from you. Clearer tables on desktop and phone.",
+  "sha256": "44a070551c87b3865693eadbf47722c220432f8b5110b32c7f4d0b3f5c0b5023",
+  "size": 18356659,
+  "sig": "0E17D348EBEF46E17E353D6B759401208405E0077DFADA56E0C1299B0D8297D4DA7BF2D31908B77EDB6FB79D3FDE9410ABACAE6B41376558AD14558D50FD52BC",
+  "notes_ar": "المزامنة أوثق: أجهزة كثيرة تعود معاً بعد انقطاع فلا تضيع فاتورة ولا تنتقل إلى زبون آخر. انقل الجهاز الرئيسي إلى حاسوب جديد أو جهّز حاسوباً احتياطياً. طباعة الإيصال مباشرة على طابعة الشبكة. شطب الديون وتحصيلها لاحقاً، والحضور يوماً بيوم، والمواد عند الورشة الخارجية. ونسخة تعمل على الآيفون من المتصفح.",
+  "notes_en": "More reliable sync: many devices can return together after an outage with no invoice lost or moved to another customer. Move the main computer to a new one, or prepare a standby. Print receipts straight to a network printer. Debt write-off and later collection, day-by-day attendance, materials at outside workshops. And a browser version that works on iPhone.",
   "file": "ASAS_Books.html"
 }
