@@ -1,34 +1,34 @@
 {
-  "tag": "v3.16",
+  "tag": "v3.18",
   "repo": "Obada78671/asas-updates",
   "date": "2026-12-17",
   "files": [
     {
       "k": "win",
-      "name": "ASAS_Books_Setup_3.16.0.exe",
-      "version": "3.16.0",
-      "size": 123806080,
-      "sha256": "5f7aee62845bb785500fe7f660bc0bce3aecb9c4bab764cf90266fab6fc6a477",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.16/ASAS_Books_Setup_3.16.0.exe",
-      "mirror": "https://asas-dl.asas-books.workers.dev/ASAS_Books_Setup_3.16.0.exe"
+      "name": "ASAS_Books_Setup_3.18.0.exe",
+      "version": "3.18.0",
+      "size": 123782107,
+      "sha256": "38d68ce0f9e4c77718da5ebf05fb5057d61e19229820690aedfbdd74a11cc5da",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.18/ASAS_Books_Setup_3.18.0.exe",
+      "mirror": "https://asas-dl.asas-books.workers.dev/ASAS_Books_Setup_3.18.0.exe"
     },
     {
       "k": "mac",
-      "name": "ASAS_Books_3.16.0_mac_arm64.dmg",
-      "version": "3.16.0",
-      "size": 128120680,
-      "sha256": "5a9e365f0175e982cf893f95e7c7786ca3b75d95ee804bbe355ccd28999cf540",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.16/ASAS_Books_3.16.0_mac_arm64.dmg",
-      "mirror": "https://asas-dl.asas-books.workers.dev/ASAS_Books_3.16.0_mac_arm64.dmg"
+      "name": "ASAS_Books_3.18.0_mac_arm64.dmg",
+      "version": "3.18.0",
+      "size": 128134861,
+      "sha256": "ab05f9717b23254c3330ac1eca7905831393a6174897ad43b173e495668af25e",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.18/ASAS_Books_3.18.0_mac_arm64.dmg",
+      "mirror": "https://asas-dl.asas-books.workers.dev/ASAS_Books_3.18.0_mac_arm64.dmg"
     },
     {
       "k": "macx",
-      "name": "ASAS_Books_3.16.0_mac_x64.dmg",
-      "version": "3.16.0",
-      "size": 135560304,
-      "sha256": "cf7f24a3a8a1f0e3c55eab348d91ed1a7c3482c05afa38fcd7b4cc42935ffc36",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.16/ASAS_Books_3.16.0_mac_x64.dmg",
-      "mirror": "https://asas-dl.asas-books.workers.dev/ASAS_Books_3.16.0_mac_x64.dmg"
+      "name": "ASAS_Books_3.18.0_mac_x64.dmg",
+      "version": "3.18.0",
+      "size": 135558066,
+      "sha256": "03228a45976e5fa29a95d9f317699de7f176880d99bb7c6610258bac2a69b8fc",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.18/ASAS_Books_3.18.0_mac_x64.dmg",
+      "mirror": "https://asas-dl.asas-books.workers.dev/ASAS_Books_3.18.0_mac_x64.dmg"
     },
     {
       "k": "apk",
@@ -36,25 +36,25 @@
       "version": "2.3.0",
       "size": 30004252,
       "sha256": "4887f21699836944f468db9d11f173f80f6a69e03cc2bfb908a96275693d4462",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.16/ASAS_Books_2.3.0.apk",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.18/ASAS_Books_2.3.0.apk",
       "mirror": "https://asas-dl.asas-books.workers.dev/ASAS_Books_2.3.0.apk"
     },
     {
       "k": "web",
       "name": "ASAS_Books_Online_Setup.exe",
-      "version": "3.16.0",
-      "size": 657612,
-      "sha256": "13a280ccdad029ea663c3ff4e0ed0a02a9f29417ef21fd20853d6ddcbb8db74b",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.16/ASAS_Books_Online_Setup.exe",
+      "version": "3.18.0",
+      "size": 657615,
+      "sha256": "60412c89d4d92c42579cbd52d1374263e913e15bca2d031bedf7f0a11f2a3881",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.18/ASAS_Books_Online_Setup.exe",
       "mirror": "https://asas-dl.asas-books.workers.dev/ASAS_Books_Online_Setup.exe"
     },
     {
       "k": "pkg",
       "name": "ASAS_Books_package_x64.nsis.7z",
-      "version": "3.16.0",
-      "size": 123382279,
-      "sha256": "8c70e7ba8c54d9e2eb1ba9b3dcf53a1b5a107184a26b7a9390d5b09bd43e9136",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.16/ASAS_Books_package_x64.nsis.7z",
+      "version": "3.18.0",
+      "size": 123358314,
+      "sha256": "d3dd11b2427689986b1a499880072d933be2241aae0d3fa66fb312a94565b6ae",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.18/ASAS_Books_package_x64.nsis.7z",
       "mirror": "https://asas-dl.asas-books.workers.dev/ASAS_Books_package_x64.nsis.7z"
     }
   ]
