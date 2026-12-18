@@ -1,11 +1,11 @@
 {
-  "version": "3.18",
-  "build": "2026-12-17",
-  "date": "2026-12-17",
-  "sha256": "c89e8f64dc870888bc21199862d0301ab3fe1cc9503b273d2a5b4eee973327db",
-  "size": 18453298,
-  "sig": "5D8EDC8BD0FC7CC719A97E008D2C5F4AECD389A92E174386A02C5AAF4A74B6E1EB420051FCD8B75ECE2BE0852F73C7FB5DE632E6B0610940035E4AC1A712B6F8",
-  "notes_ar": "سند يفهم كلام السوق أكثر بكثير: الجمل اليومية للبائع والمحاسب وصاحب المحل، ويسأل «بالليرة الجديدة أم القديمة؟» عند الشك في المبلغ، ويعرض عليك الأقرب بدل أن يقول «غير موجود». وبرنامج سطح المكتب يسأل قبل إغلاق نافذته وفيها ما لم تحفظه.",
-  "notes_en": "Sanad understands everyday market speech much better, asks whether an amount is in new or old lira when unsure, and offers the closest match instead of saying something does not exist. The desktop app now asks before closing with unsaved input.",
+  "version": "3.19",
+  "build": "2026-12-18",
+  "date": "2026-12-18",
+  "sha256": "cd3eb104b27f82fefc382536c10acf341d148fddec12bde7a2765c3a84bab094",
+  "size": 20278711,
+  "sig": "E511B3960526B9D5930F314976716F4885BEC4246FCFF3D780C39304FD7B514AF8B5366011CF2690F66EECD4EA1AC5FF01C85CAB9BC36B2F5C530B518A2CE424",
+  "notes_ar": "سند يفهم الكتابة بالعربيزي وبلوحة المفاتيح الخطأ والكلمات الملتصقة، ويفهم ما تحكيه عمّا حدث (زبون رجّع، بضاعة انسرقت) فيبدأ بالسلامة حين يلزم. الإشعارات مرتّبة: الآن، اليوم، هذا الأسبوع، للعلم، والتأجيل لا يضيع حين يتغيّر رقم في الإشعار. حفظ أسرع مع البيانات الكبيرة.",
+  "notes_en": "Sanad understands Arabizi, text typed on the wrong keyboard and glued words, and understands what you tell it happened (a returned sale, stolen goods), starting with safety when needed. Notifications are layered: now, today, this week, for information, and a snooze survives a changed number. Faster saves with large data.",
   "file": "ASAS_Books.html"
 }
