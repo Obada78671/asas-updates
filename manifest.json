@@ -1,11 +1,11 @@
 {
-  "version": "3.21",
+  "version": "3.22",
   "build": "2026-12-19",
   "date": "2026-12-19",
-  "sha256": "44bb94a08469330c72f81f3956f63853b4f30b5db2c9752da0712924eaa94a05",
-  "size": 21047448,
-  "sig": "BCE941F40D34DF6C7EB484A11855390CB7EE0938442899C6D9708C4E7720889D8548C328F07AAC9B11318C125BBB81D10E0A1CE46826F6EF8E20D1E4D17E405E",
-  "notes_ar": "التبويبات مثل المتصفح: ثابتة في مكانها، قائمة بالنقر الأيمن (نسخ، تثبيت، إغلاق البقية، إعادة فتح المغلق)، السحب لإعادة الترتيب، واختصارات Alt. تأكيد قبل إغلاق البرنامج. النوافذ ولوحة التخصيص فوق ما خلفها دائماً، والتنبيه لا يغطي رأس النافذة. رقم الوثيقة الورقية داخل قسم «العقد الورقي»، والكفيل مرة واحدة.",
-  "notes_en": "Tabs like a browser: fixed in place, right-click menu (duplicate, pin, close others, reopen closed), drag to reorder, and Alt shortcuts. Confirmation before closing the program. Windows and the customise panel always on top of what is behind them, and notifications no longer cover the window header. Paper document number inside the «paper contract» section, and one guarantor block.",
+  "sha256": "7d97b4dea6b1bc153cbd59f3a61cf41dd7ef30dac16ec5c322ac1adb8b912312",
+  "size": 21060546,
+  "sig": "E2AD8F733F1F2628DD214B3FB297737A04E3BB17FFAABDD390C0D313E2E06BC8763B8B6AE3967A9151F3A5946629CF45ED2DEB16FA12579B979479F82700D855",
+  "notes_ar": "التسجيل الصوتي في أداة الإبلاغ وتحويله إلى نص. الرقم الثاني يظهر في عرض العقد وطباعته. إذن الميكروفون والكاميرا على ماك.",
+  "notes_en": "Voice recording in the report tool, and turning it into text. The second phone shows in the contract view and printout. Microphone and camera permission on Mac.",
   "file": "ASAS_Books.html"
 }

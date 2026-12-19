@@ -6738,6 +6738,18 @@ html.sgd-still .sgd-spot::after{opacity:.6}
 /* رقم الوثيقة الورقية داخل قسم «العقد الورقي» */
 .cx-att .cgu-pno{margin-block:var(--sp-2) var(--sp-3);max-width:var(--fld-code)}
 
+/* التسجيل الصوتي في أداة الإبلاغ */
+.fbv{grid-column:1/-1;margin-block:var(--sp-1) var(--sp-3)}
+.fbv[hidden],.fbv [hidden]{display:none}
+.fbv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.fbv-row audio{height:var(--ctl-md);max-width:100%}
+.fbv-time{font-variant-numeric:tabular-nums;color:var(--text-secondary);min-width:6ch}
+.fbv-note{margin:var(--sp-1) 0 0;font-size:var(--fs-13);color:var(--text-secondary)}
+#fbvRec.fbv-live{background:var(--danger-soft,var(--pill-soft));border-color:var(--danger);color:var(--danger)}
+#fbvRec.fbv-live .ic{animation:fbvPulse var(--mo-skeleton) var(--ease-standard) infinite}
+@keyframes fbvPulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){#fbvRec.fbv-live .ic{animation:none}}
+
 </style>
 </head>
 <body>
@@ -6804,6 +6816,7 @@ html.sgd-still .sgd-spot::after{opacity:.6}
   <symbol id="i-swap" viewBox="0 0 24 24"><polyline points="16 3 21 8 16 13"/><line x1="21" y1="8" x2="7" y2="8"/><polyline points="8 21 3 16 8 11"/><line x1="3" y1="16" x2="17" y2="16"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></symbol>
   <symbol id="i-image" viewBox="0 0 24 24"><rect class="d" x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
@@ -14460,7 +14473,7 @@ function contractDocHTML(c, o){ o=o||{};
   const contact=SH('contact')?`${esc(settings.address||'')}${settings.phone?' — '+esc(settings.phone):''}`:'';
   const logo=SH('logo')&&settings.logo?`<img class="logo" src="${settings.logo}" alt="">`:'';
   const head=D&&D.head==='none'?'':D&&D.head==='center'?`<div class="head center">${logo}<div class="company">${esc(settings.company||'')}</div><div class="muted">${contact}</div></div>`:`<div class="head"><div><div class="company">${esc(settings.company||'')}</div><div class="muted">${contact}</div></div>${logo}</div>`;
-  const buyerInfo=[SH('idNo')&&c.idNo?L('ctIdNo')+': '+esc(c.idNo):'',SH('phone')&&c.phone?esc(c.phone):''].filter(Boolean).join(' · ');
+  const buyerInfo=[SH('idNo')&&c.idNo?L('ctIdNo')+': '+esc(c.idNo):'',SH('phone')&&c.phone?esc(c.phone):'',SH('phone')&&c.phone2?esc(c.phone2):''].filter(Boolean).join(' · ');
   const wit=D&&D.witness?Array.from({length:D.witness},(_,i)=>`<div>${esc(coL('الشاهد','Witness'))}${D.witness>1?' '+(i+1):''}</div>`).join(''):'';
   const SEC={
     parties:`<div class="parties"><div class="box"><h3>${LB('seller',L('ctSeller'))}</h3><b>${esc(settings.company||'')}</b><div class="muted">${SH('contact')?esc(settings.address||'')+' '+(settings.phone?'· '+esc(settings.phone):''):''}</div></div>
@@ -18801,7 +18814,7 @@ async function aesDecrypt(key, obj){ const pt=await crypto.subtle.decrypt({name:
 async function sha256Hex(str){ const h=await crypto.subtle.digest('SHA-256', enc.encode(str)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
 /* ---------- إصدار المنتج (لتمييز أحدث نسخة عند التوزيع) ---------- */
-const APP_VERSION='3.21';
+const APP_VERSION='3.22';
 const APP_BUILD='2026-12-19';
 /* ---------- ترخيص الجهاز الإجباري (مستقل عن الأمان) ---------- */
 const LIC_KEY='contracting_license_v1';
@@ -38653,7 +38666,7 @@ ol{padding-inline-start:5mm}li{margin-bottom:1mm}.notes{border:1px dashed #9aa3b
   <h1>${L('ctDocTitle')}</h1><div class="no"><bdi>${esc(c.docNo||'')}</bdi> · <bdi>${prnDate(c.date)}</bdi></div>
   <p class="pre">${esc(dtdL('إنه في تاريخ ','On '))}<b>${esc(prnDate(c.date))}</b>${esc(dtdL(' تم الاتفاق بين الطرفين المذكورين أدناه، وهما بكامل الأهلية القانونية للتعاقد، على ما يلي:',', the parties named below, each with full legal capacity to contract, have agreed as follows:'))}</p>
   <div class="parties"><div><h3>${L('ctSeller')}</h3><b>${esc(settings.company||'')}</b><small>${esc([settings.address,settings.phone].filter(Boolean).join(' · '))}</small></div>
-   <div><h3>${L('ctBuyer')}</h3><b>${esc(p.name||'')}</b><small>${[c.idNo?L('ctIdNo')+': '+esc(c.idNo):'',c.phone?'<bdi>'+esc(c.phone)+'</bdi>':''].filter(Boolean).join(' · ')}</small>${loc?`<small>${esc(loc)}</small>`:''}${c.rep?`<small>${esc(dtdL('المندوب: ','Sales rep: '))}${esc(c.rep)}</small>`:''}</div></div>
+   <div><h3>${L('ctBuyer')}</h3><b>${esc(p.name||'')}</b><small>${[c.idNo?L('ctIdNo')+': '+esc(c.idNo):'',c.phone?'<bdi>'+esc(c.phone)+'</bdi>':'',c.phone2?'<bdi>'+esc(c.phone2)+'</bdi>':''].filter(Boolean).join(' · ')}</small>${loc?`<small>${esc(loc)}</small>`:''}${c.rep?`<small>${esc(dtdL('المندوب: ','Sales rep: '))}${esc(c.rep)}</small>`:''}</div></div>
   ${art(L('ctGoods'),`<table><thead><tr><th class="c">#</th><th>${L('item')}</th><th class="n">${L('qty')}</th><th class="n">${L('price')}</th><th class="n">${L('total')}</th></tr></thead><tbody>${goods}${fl.length?`<tr class="fee"><td></td><td><b>${esc(dtdL('مجموع البضاعة','Goods subtotal'))}</b></td><td></td><td></td><td class="n"><b>${fmt(sub)}</b></td></tr>`:''}${fees}<tr class="tot"><td></td><td>${L('ctTotal')}</td><td></td><td></td><td class="n">${fmt(c.total)} ${cn}</td></tr></tbody></table>`)}
   ${art(L('ctPayments'),`<div class="del" style="margin-bottom:6px"><span>${L('ctContractDate')}: <b>${prnDate(c.date)}</b></span>${end?`<span>${L('ctEnd')}: <b>${prnDate(end)}</b></span>`:''}</div><div class="money"><span>${L('ctTotal')}: <b>${fmt(c.total)} ${cn}</b></span>${+c.down>0?`<span>${L('ctDownRow')}: <b>${fmt(c.down)} ${cn}</b></span>`:''}<span>${esc(dtdL('كتابةً: ','In words: '))}${esc(dtdWords(c.total,ctCurName(c)))}</span></div>${payHTML}`)}
   ${art(L('ctDelivery'),`<div class="del">${[c.deliveryDate?`${L('ctDelDate')}: <b>${prnDate(c.deliveryDate)}</b>`:'',c.deliveryAddr?`${L('ctDelAddr')}: <b>${esc(c.deliveryAddr)}</b>`:'',loc?`${L('ctLocation')}: <b>${esc(loc)}</b>`:'',c.install?`${L('ctInstall')}: <b>${L('ctInstallYes')}</b>${c.installDate?' — '+prnDate(c.installDate):''}`:`${L('ctInstall')}: <b>${L('ctNoInstall')}</b>`,c.warrantyMonths?`${L('ctWarranty').replace(/\s*\(.*\)/,'')}: <b>${c.warrantyMonths} ${L('ctMonths')}</b>`:''].filter(Boolean).map(x=>`<span>${x}</span>`).join('')}</div>`)}
@@ -47293,7 +47306,83 @@ p1Wrap('saveContract',f=>function(){ let g=null, ed=0; try{ g=cguVals(); ed=+(($
   const r=f.apply(this,arguments); if(r&&typeof r.then==='function') return r.then(v=>{ done(); return v; }); done(); return r; });
 p1Wrap('contractDocHTML',f=>function(c){ let h=f.apply(this,arguments); try{ if(c&&c.guar&&(c.guar.name||c.guar.idNo)) h=h.replace(/<div class="p2-docg"[^>]*>[\s\S]*?<\/div>/,''); }catch(e){} return h; });
 
+/* ===== ASAS REPORT VOICE — تسجيل صوتي في أداة الإبلاغ وتحويله إلى نص (طلب المالك 2026-12-19) =====
+   - «سجّل بصوتك»: الميكروفون بإذن المستخدم، حتى FBV_MAX ثانية، ثم استماع وحذف وإعادة. التسجيل يُرفق بالبلاغ
+     (يصل إلى البائع مع الصور، ويُحفظ في سجل البلاغات المشفّر، ويدخل ملف البلاغ المنزَّل).
+   - «حوّل إلى نص»: بنقرة من المستخدم فقط. الصوت يُقسم مقاطع ≤ FBV_CHUNK ثانية (WAV 16kHz أحادي، صيغة يقبلها نموذج
+     التفريغ دائماً) ويُرسل إلى وسيط البائع (`/transcribe`) فيعيد نصاً يُضاف إلى «التفاصيل» قابلاً للتعديل. الوسيط لا يحفظ الصوت.
+   - لا شيء يُرسل وحده، ولا تسجيل بلا نقرة، والميكروفون يُغلق فور التوقف أو إغلاق النافذة. */
+const FBV_MAX=180, FBV_CHUNK=28;
+const FBV={rec:null,stream:null,chunks:[],t0:0,tick:0,voice:null,busy:false};
+function fbvL(a,e){ return settings&&settings.lang==='en'?e:a; }
+function fbvOk(){ return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&typeof MediaRecorder!=='undefined'); }
+function fbvMime(){ const L=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4','audio/webm']; for(const m of L){ try{ if(MediaRecorder.isTypeSupported(m)) return m; }catch(e){} } return ''; }
+function fbvClock(s){ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+function fbvBox(){ const d=$('fbDetails'); const f=d&&d.closest('.field'); if(!f) return null; let b=$('fbvBox'); if(b) return b;
+  b=document.createElement('div'); b.id='fbvBox'; b.className='fbv';
+  b.innerHTML=`<div class="fbv-row"><button type="button" class="btn btn-sm" id="fbvRec"><svg class="ic"><use href="#i-mic"/></svg><span></span></button><span class="fbv-time" id="fbvTime" aria-live="polite"></span>
+    <audio id="fbvAudio" controls preload="metadata"></audio>
+    <button type="button" class="btn btn-sm" id="fbvText"><svg class="ic"><use href="#i-edit"/></svg><span></span></button>
+    <button type="button" class="btn btn-sm btn-text" id="fbvDel"><svg class="ic"><use href="#i-trash"/></svg><span></span></button></div><p class="fbv-note" id="fbvNote"></p>`;
+  f.after(b); $('fbvRec').onclick=()=>FBV.rec?fbvStop():fbvStart(); $('fbvText').onclick=fbvTranscribe; $('fbvDel').onclick=fbvDelete; return b; }
+function fbvRender(){ const b=fbvBox(); if(!b) return; b.hidden=!fbvOk(); const on=!!FBV.rec, v=FBV.voice;
+  $('fbvRec').querySelector('span').textContent=on?fbvL('أوقف التسجيل','Stop recording'):v?fbvL('سجّل من جديد','Record again'):fbvL('سجّل بصوتك','Record your voice');
+  $('fbvRec').classList.toggle('fbv-live',on); $('fbvRec').setAttribute('aria-pressed',on?'true':'false');
+  $('fbvTime').textContent=on?fbvClock((Date.now()-FBV.t0)/1000)+' / '+fbvClock(FBV_MAX):v?fbvClock(v.dur):'';
+  const a=$('fbvAudio'); a.hidden=on||!v; if(v&&a.dataset.src!==v.id){ a.src=v.data; a.dataset.src=v.id; } if(!v){ a.removeAttribute('src'); a.dataset.src=''; }
+  const tx=$('fbvText'); tx.hidden=on||!v||!REPORT_URL; tx.disabled=FBV.busy; if(!FBV.busy) tx.querySelector('span').textContent=fbvL('حوّل إلى نص','Turn into text');
+  $('fbvDel').hidden=on||!v; $('fbvDel').querySelector('span').textContent=fbvL('احذف التسجيل','Delete recording');
+  $('fbvNote').textContent=on?fbvL('تكلّم بوضوح. يتوقف التسجيل وحده بعد 3 دقائق.','Speak clearly. Recording stops by itself after 3 minutes.')
+    :v?fbvL('يُرفق التسجيل بالبلاغ. «حوّل إلى نص» يرسل الصوت إلى خادمنا ليكتبه في التفاصيل، ولا يُحفظ هناك.','The recording is attached to the report. «Turn into text» sends the audio to our server to write it into the details; it is not kept there.')
+    :fbvL('اشرح المشكلة بصوتك بدل الكتابة إن كان أسهل.','Explain the problem by voice instead of typing, if that is easier.'); }
+async function fbvStart(){ if(FBV.rec||!fbvOk()) return;
+  try{ FBV.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}}); }
+  catch(e){ toast(fbvL('لم يُسمح باستعمال الميكروفون. اسمح به من إعدادات المتصفح أو النظام ثم أعد المحاولة.','Microphone access was not allowed. Allow it in the browser or system settings, then try again.'),'warn',7000); return; }
+  const mime=fbvMime(); let r; try{ r=new MediaRecorder(FBV.stream,mime?{mimeType:mime,audioBitsPerSecond:32000}:undefined); }catch(e){ fbvRelease(); toast(fbvL('التسجيل الصوتي غير مدعوم هنا.','Voice recording is not supported here.'),'warn'); return; }
+  FBV.chunks=[]; FBV.rec=r; FBV.t0=Date.now();
+  r.ondataavailable=e=>{ if(e.data&&e.data.size) FBV.chunks.push(e.data); };
+  r.onstop=async()=>{ const dur=(Date.now()-FBV.t0)/1000, type=(r.mimeType||mime||'audio/webm').split(';')[0]; fbvRelease(); FBV.rec=null; clearInterval(FBV.tick);
+    const blob=new Blob(FBV.chunks,{type}); FBV.chunks=[]; if(blob.size<800||dur<1){ fbvRender(); return; }
+    const data=await new Promise(res=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result); fr.onerror=()=>res(''); fr.readAsDataURL(blob); });
+    if(data){ FBV.voice={id:'v'+Date.now(),mime:type,dur:Math.round(dur),data}; if(typeof fbMarkDirty==='function') fbMarkDirty(); } fbvRender(); };
+  r.start(1000); FBV.tick=setInterval(()=>{ if((Date.now()-FBV.t0)/1000>=FBV_MAX) fbvStop(); else fbvRender(); },500); fbvRender(); }
+function fbvStop(){ try{ if(FBV.rec&&FBV.rec.state!=='inactive') FBV.rec.stop(); }catch(e){ fbvRelease(); FBV.rec=null; } }
+function fbvRelease(){ try{ if(FBV.stream) FBV.stream.getTracks().forEach(x=>x.stop()); }catch(e){} FBV.stream=null; }
+async function fbvDelete(){ if(!FBV.voice) return; const ok=typeof uiConfirm==='function'?await uiConfirm(fbvL('حذف التسجيل الصوتي؟','Delete the voice recording?'),{okText:fbvL('احذف','Delete'),kind:['warn','trash']}):true; if(!ok) return; FBV.voice=null; fbvRender(); }
+function fbvReset(){ fbvStop(); fbvRelease(); FBV.rec=null; clearInterval(FBV.tick); FBV.voice=null; FBV.busy=false; fbvRender(); }
+/* ---- التحويل إلى نص: فكّ الصوت ← 16kHz أحادي ← مقاطع WAV ← الوسيط ---- */
+function fbvWav(f32,rate){ const n=f32.length, buf=new ArrayBuffer(44+n*2), v=new DataView(buf); const w=(o,s)=>{ for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i)); };
+  w(0,'RIFF'); v.setUint32(4,36+n*2,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,rate,true); v.setUint32(28,rate*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){ const s=Math.max(-1,Math.min(1,f32[i])); v.setInt16(44+i*2,s<0?s*0x8000:s*0x7fff,true); } return new Uint8Array(buf); }
+function fbvB64(u8){ let s=''; for(let i=0;i<u8.length;i+=0x8000) s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000)); return btoa(s); }
+async function fbvPcm16k(dataUrl){ const bin=await (await fetch(dataUrl)).arrayBuffer(); const AC=window.AudioContext||window.webkitAudioContext; const ac=new AC(); let ab; try{ ab=await ac.decodeAudioData(bin); } finally{ try{ ac.close(); }catch(e){} }
+  const len=Math.ceil(ab.duration*16000), oc=new OfflineAudioContext(1,len,16000), src=oc.createBufferSource(); src.buffer=ab; src.connect(oc.destination); src.start(); const out=await oc.startRendering(); return out.getChannelData(0); }
+async function fbvTranscribe(){ const v=FBV.voice; if(!v||FBV.busy||!REPORT_URL) return; if(typeof remoteOff==='function'&&remoteOff('report')){ toast(t('vmOffRep'),'warn',7000); return; }
+  FBV.busy=true; const btn=$('fbvText'), lbl=btn.querySelector('span'); fbvRender(); const parts=[];
+  try{ const pcm=await fbvPcm16k(v.data), step=FBV_CHUNK*16000, n=Math.ceil(pcm.length/step)||1; const L=getDeviceLicense();
+    for(let i=0;i<n;i++){ lbl.textContent=fbvL('يكتب… ','Writing… ')+(i+1)+'/'+n;
+      const res=await fetch(REPORT_URL+'transcribe',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',cache:'no-store',
+        body:JSON.stringify({v:1,dev:L.id||'',lang:settings.lang==='en'?'en':'ar',n:i,audio:fbvB64(fbvWav(pcm.subarray(i*step,(i+1)*step),16000))})});
+      const j=await res.json().catch(()=>({})); if(!res.ok||!j.ok){ const e=new Error(j.err||('http'+res.status)); e.code=j.err||res.status; throw e; } if(j.text) parts.push(String(j.text).trim()); }
+    const txt=cleanTextInput(parts.join(' ').replace(/\s+/g,' ').trim()).slice(0,3800);
+    if(!txt){ toast(fbvL('لم نسمع كلاماً واضحاً في التسجيل.','No clear speech was heard in the recording.'),'warn'); return; }
+    const d=$('fbDetails'); d.value=(d.value.trim()?d.value.trim()+'\n\n':'')+txt; d.value=d.value.slice(0,+d.maxLength||4000); d.dispatchEvent(new Event('input',{bubbles:true})); if(typeof fbMarkDirty==='function') fbMarkDirty();
+    toast(fbvL('كُتب الكلام في «التفاصيل». راجعه وعدّله قبل الإرسال.','The speech was written into «Details». Review and edit it before sending.'),'success',6000); d.focus();
+  }catch(e){ const c=e&&e.code; toast(c==='rate'||c===429?fbvL('حاولت كثيراً خلال ساعة. حاول بعد قليل، أو أرسل البلاغ بالتسجيل كما هو.','Too many tries this hour. Try again later, or send the report with the recording as it is.')
+      :c==='notconfigured'||c===503?fbvL('التحويل إلى نص غير متاح الآن. التسجيل يُرسل مع البلاغ كما هو.','Turning speech into text is not available now. The recording is sent with the report as it is.')
+      :fbvL('تعذّر التحويل إلى نص (لا اتصال؟). التسجيل يُرسل مع البلاغ كما هو.','Could not turn it into text (offline?). The recording is sent with the report as it is.'),'warn',7000); }
+  finally{ FBV.busy=false; fbvRender(); } }
+/* ---- ربطه بأداة الإبلاغ ---- */
+function fbvSafe(u){ return /^data:audio\/(webm|ogg|mp4|mpeg|x-m4a|aac|wav);base64,[A-Za-z0-9+\/=]+$/.test(u||'')?u:''; }
+p1Wrap('openFeedback',f=>function(){ const r=f.apply(this,arguments); try{ fbvReset(); }catch(e){} return r; });
+p1Wrap('closeModal',f=>function(id){ if(id==='fbModal'){ try{ fbvStop(); }catch(e){} } return f.apply(this,arguments); });
+p1Wrap('fbCollect',f=>function(){ const r=f.apply(this,arguments); try{ if(FBV.voice&&fbvSafe(FBV.voice.data)) r.voice={mime:FBV.voice.mime,dur:FBV.voice.dur,data:FBV.voice.data}; }catch(e){} return r; });
+p1Wrap('fbPayload',f=>function(r){ const p=f.apply(this,arguments); try{ if(r&&r.voice&&fbvSafe(r.voice.data)) p.voice={mime:r.voice.mime,dur:+r.voice.dur||0,data:r.voice.data}; }catch(e){} return p; });
+p1Wrap('fbText',f=>function(r){ let s=f.apply(this,arguments); try{ if(r&&r.voice) s=s.replace(/\n\n([^\n]*: R-[^\n]*)$/,'\n\n'+fbvL('تسجيل صوتي','Voice recording')+': '+fbvClock(r.voice.dur)+'\n\n$1'); }catch(e){} return s; });
+p1Wrap('fbHtml',f=>function(r){ let h=f.apply(this,arguments); try{ const u=r&&r.voice&&fbvSafe(r.voice.data); if(u){ const blk=`<h2>${_he(fbvL('تسجيل صوتي','Voice recording'))} (${fbvClock(r.voice.dur)})</h2><audio controls src="${u}"></audio>`; const i=h.indexOf('<h2>'+_he(t('fbImages'))); h=i>0?h.slice(0,i)+blk+h.slice(i):h.replace('</div></body>',blk+'</div></body>'); } }catch(e){} return h; });
+p1Wrap('fbSend',f=>async function(){ const r=await f.apply(this,arguments); try{ if(!$('fbSubject').value&&!$('fbModal').dataset.dirty) fbvReset(); }catch(e){} return r; });
+
 </script>
-<script id="asasInt">const APP_INTEGRITY={sha256:'9871aff5e10631e4301c79634a3a91f7290d9fe37b997cfd9ffc46699a5ccc12',sig:'A2D8B0ECAE8B58F09FC344E303057CBFFD51FC6520FB7106FD1A0AE28C3588ED593D47E5FB792487A958108A3501B5B2C4780AC574E82E37E97EDD357008BD17'};</script>
+<script id="asasInt">const APP_INTEGRITY={sha256:'98408e60c8f834235255d2731acb96d7da7097bb5e449a047eb0efbff2a768d9',sig:'B281D968D2ADDA48C33C890BF219E056122294404D7946E068001D7241BC6CCA31BCEBEBF280FE75E89CC47EDDFCD3E6977830413304B9DEC602A1EEDA1369F0'};</script>
 </body>
 </html>
