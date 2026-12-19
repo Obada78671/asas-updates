@@ -2783,11 +2783,11 @@ html[dir="ltr"] .toast .tst-bar{transform-origin:left center}
 .toast.out{animation:tstOut var(--t-2) ease-in forwards}
 @keyframes tstIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes tstOut{to{opacity:0;transform:translateY(6px) scale(.98)}}
-/* مع نافذة مفتوحة: التنبيه في أعلى الوسط فلا يغطي أزرار الحفظ */
-body:has(.modal-bg.open) .toast{top:calc(16px + var(--sat,0px));bottom:auto!important;inset-inline:0!important;margin-inline:auto;width:max-content}
-body:has(.modal-bg.open) .toast.show{animation-name:tstDown}
+/* مع نافذة مفتوحة: التنبيه في الزاوية السفلى عند بداية السطر. أزرار التذييل في نهايته، ورأس النافذة (الإغلاق والتخصيص) في الأعلى، فلا يغطي أياً منها (كان في أعلى الوسط فوق رأس النافذة) */
+body:has(.modal-bg.open) .toast{inset-inline:calc(16px + var(--sar,0px)) auto!important;margin-inline:0;width:max-content;max-width:min(420px,calc(100vw - 32px))}
 @keyframes tstDown{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
-@media (max-width:600px){.toast{min-width:0}body:has(.modal-bg.open) .toast{width:auto;inset-inline:calc(12px + var(--sal,0px)) calc(12px + var(--sar,0px))!important}}
+/* الهاتف: النافذة ورقة من الأسفل، فالتنبيه في الأعلى بعرض الشاشة */
+@media (max-width:600px){.toast{min-width:0}body:has(.modal-bg.open) .toast{top:calc(12px + var(--sat,0px));bottom:auto!important;width:auto;max-width:none;inset-inline:calc(12px + var(--sal,0px)) calc(12px + var(--sar,0px))!important}body:has(.modal-bg.open) .toast.show{animation-name:tstDown}}
 @media (prefers-reduced-motion:reduce){.toast .tst-bar{display:none}}
 
 /* أزرار الحذف في الصفوف: محايدة حتى المرور، فلا يمتلئ الجدول بالأحمر */
@@ -4030,7 +4030,7 @@ html:root[data-accent="teal"]{--ax-brand-1:#fafcfe;--ax-brand-2:#f1f7ff;--ax-bra
 html:root[data-theme="dark"][data-accent="teal"]{--ax-brand-1:#07101b;--ax-brand-2:#0b1725;--ax-brand-3:#0d2139;--ax-brand-4:#0e2949;--ax-brand-5:#113258;--ax-brand-6:#173c68;--ax-brand-7:#224b7c;--ax-brand-8:#31629d;--ax-brand-9:#2163ae;--ax-brand-10:#3172be;--ax-brand-11:#81aee6;--ax-brand-12:#d9eafe}
 html:root[data-accent="purple"]{--ax-brand-1:#fbfbfe;--ax-brand-2:#f5f6fe;--ax-brand-3:#ebeefe;--ax-brand-4:#e1e5ff;--ax-brand-5:#d6dbff;--ax-brand-6:#c9cffe;--ax-brand-7:#b5bdfe;--ax-brand-8:#9aa3ff;--ax-brand-9:#5250c4;--ax-brand-10:#4742b5;--ax-brand-11:#3a3698;--ax-brand-12:#222158}
 html:root[data-theme="dark"][data-accent="purple"]{--ax-brand-1:#0c0d1e;--ax-brand-2:#12132a;--ax-brand-3:#1a1b41;--ax-brand-4:#212153;--ax-brand-5:#282864;--ax-brand-6:#313175;--ax-brand-7:#3e3f8b;--ax-brand-8:#5154ae;--ax-brand-9:#5250c4;--ax-brand-10:#5f60d5;--ax-brand-11:#9aa2f7;--ax-brand-12:#e2e6fe}
-html:root{--ax-base-white:#ffffff;--ax-base-black:#000000;--ax-space-0:0;--ax-space-1:4px;--ax-space-2:8px;--ax-space-3:12px;--ax-space-4:16px;--ax-space-5:20px;--ax-space-6:24px;--ax-space-7:32px;--ax-space-8:40px;--ax-space-9:48px;--ax-space-10:64px;--ax-space-half:2px;--ax-radius-none:0;--ax-radius-sm:6px;--ax-radius-md:8px;--ax-radius-lg:12px;--ax-radius-full:999px;--ax-radius-xs:4px;--ax-shadow-1:0 1px 2px rgb(16 40 38 / .06),0 1px 1px rgb(16 40 38 / .04);--ax-shadow-2:0 1px 2px rgb(16 40 38 / .05),0 4px 12px -6px rgb(16 40 38 / .12);--ax-shadow-3:0 2px 6px rgb(16 40 38 / .07),0 12px 28px -12px rgb(16 40 38 / .18);--ax-shadow-4:0 4px 12px rgb(16 40 38 / .08),0 24px 56px -16px rgb(16 40 38 / .26);--ax-motion-duration-instant:100ms;--ax-motion-duration-fast:150ms;--ax-motion-duration-normal:250ms;--ax-motion-duration-slow:400ms;--ax-motion-duration-hover:120ms;--ax-motion-duration-exit:140ms;--ax-motion-duration-menu:150ms;--ax-motion-duration-modal:180ms;--ax-motion-duration-page:200ms;--ax-motion-duration-toast:220ms;--ax-motion-duration-drawer:240ms;--ax-motion-duration-success:400ms;--ax-motion-duration-count:600ms;--ax-motion-duration-stagger:30ms;--ax-motion-duration-skeleton:1500ms;--ax-motion-duration-orb-calm:4000ms;--ax-motion-duration-orb-listen:2400ms;--ax-motion-duration-orb-think:3000ms;--ax-motion-duration-orb-worry:2000ms;--ax-motion-duration-orb-sorry:5000ms;--ax-motion-duration-orb-sleep:6000ms;--ax-motion-duration-orb-blink:150ms;--ax-motion-duration-orb-react:600ms;--ax-motion-duration-orb-mood:300ms;--ax-motion-duration-sg-bob:2400ms;--ax-motion-duration-sg-pulse:1600ms;--ax-motion-easing-standard:cubic-bezier(.2,0,0,1);--ax-motion-easing-enter:cubic-bezier(0,0,.2,1);--ax-motion-easing-exit:cubic-bezier(.4,0,1,1);--ax-motion-easing-emphasized:cubic-bezier(.3,0,0,1);--ax-motion-easing-decelerate:cubic-bezier(0,0,.2,1);--ax-motion-easing-accelerate:cubic-bezier(.4,0,1,1);--ax-size-control-sm:32px;--ax-size-control-md:36px;--ax-size-control-lg:40px;--ax-size-icon-xs:12px;--ax-size-icon-sm:14px;--ax-size-icon-md:16px;--ax-size-icon-lg:20px;--ax-size-icon-xl:24px;--ax-size-icon-2xl:32px;--ax-size-orb-xs:16px;--ax-size-orb-sm:24px;--ax-size-orb-md:28px;--ax-size-orb-lg:40px;--ax-size-orb-xl:56px;--ax-dataviz-light-1:#0e8c7f;--ax-dataviz-light-2:#0072b2;--ax-dataviz-light-3:#e69f00;--ax-dataviz-light-4:#cc79a7;--ax-dataviz-light-5:#56b4e9;--ax-dataviz-light-6:#d55e00;--ax-dataviz-light-7:#6265e6;--ax-dataviz-light-8:#8a8f98;--ax-dataviz-dark-1:#2fbfae;--ax-dataviz-dark-2:#4ea3e0;--ax-dataviz-dark-3:#f2b33d;--ax-dataviz-dark-4:#e09cc4;--ax-dataviz-dark-5:#86cdf2;--ax-dataviz-dark-6:#f08a4b;--ax-dataviz-dark-7:#9497f5;--ax-dataviz-dark-8:#9aa2ad;--ax-z-base:0;--ax-z-sticky:100;--ax-z-dropdown:200;--ax-z-drawer:300;--ax-z-modal:400;--ax-z-toast:500;--ax-z-tooltip:600}
+html:root{--ax-base-white:#ffffff;--ax-base-black:#000000;--ax-space-0:0;--ax-space-1:4px;--ax-space-2:8px;--ax-space-3:12px;--ax-space-4:16px;--ax-space-5:20px;--ax-space-6:24px;--ax-space-7:32px;--ax-space-8:40px;--ax-space-9:48px;--ax-space-10:64px;--ax-space-half:2px;--ax-radius-none:0;--ax-radius-sm:6px;--ax-radius-md:8px;--ax-radius-lg:12px;--ax-radius-full:999px;--ax-radius-xs:4px;--ax-shadow-1:0 1px 2px rgb(16 40 38 / .06),0 1px 1px rgb(16 40 38 / .04);--ax-shadow-2:0 1px 2px rgb(16 40 38 / .05),0 4px 12px -6px rgb(16 40 38 / .12);--ax-shadow-3:0 2px 6px rgb(16 40 38 / .07),0 12px 28px -12px rgb(16 40 38 / .18);--ax-shadow-4:0 4px 12px rgb(16 40 38 / .08),0 24px 56px -16px rgb(16 40 38 / .26);--ax-motion-duration-instant:100ms;--ax-motion-duration-fast:150ms;--ax-motion-duration-normal:250ms;--ax-motion-duration-slow:400ms;--ax-motion-duration-hover:120ms;--ax-motion-duration-exit:140ms;--ax-motion-duration-menu:150ms;--ax-motion-duration-modal:180ms;--ax-motion-duration-page:200ms;--ax-motion-duration-toast:220ms;--ax-motion-duration-drawer:240ms;--ax-motion-duration-success:400ms;--ax-motion-duration-count:600ms;--ax-motion-duration-stagger:30ms;--ax-motion-duration-skeleton:1500ms;--ax-motion-duration-orb-calm:4000ms;--ax-motion-duration-orb-listen:2400ms;--ax-motion-duration-orb-think:3000ms;--ax-motion-duration-orb-worry:2000ms;--ax-motion-duration-orb-sorry:5000ms;--ax-motion-duration-orb-sleep:6000ms;--ax-motion-duration-orb-blink:150ms;--ax-motion-duration-orb-react:600ms;--ax-motion-duration-orb-mood:300ms;--ax-motion-duration-sg-bob:2400ms;--ax-motion-duration-sg-pulse:1600ms;--ax-motion-easing-standard:cubic-bezier(.2,0,0,1);--ax-motion-easing-enter:cubic-bezier(0,0,.2,1);--ax-motion-easing-exit:cubic-bezier(.4,0,1,1);--ax-motion-easing-emphasized:cubic-bezier(.3,0,0,1);--ax-motion-easing-decelerate:cubic-bezier(0,0,.2,1);--ax-motion-easing-accelerate:cubic-bezier(.4,0,1,1);--ax-size-control-sm:32px;--ax-size-control-md:36px;--ax-size-control-lg:40px;--ax-size-icon-xs:12px;--ax-size-icon-sm:14px;--ax-size-icon-md:16px;--ax-size-icon-lg:20px;--ax-size-icon-xl:24px;--ax-size-icon-2xl:32px;--ax-size-orb-xs:16px;--ax-size-orb-sm:24px;--ax-size-orb-md:28px;--ax-size-orb-lg:40px;--ax-size-orb-xl:56px;--ax-dataviz-light-1:#0e8c7f;--ax-dataviz-light-2:#0072b2;--ax-dataviz-light-3:#e69f00;--ax-dataviz-light-4:#cc79a7;--ax-dataviz-light-5:#56b4e9;--ax-dataviz-light-6:#d55e00;--ax-dataviz-light-7:#6265e6;--ax-dataviz-light-8:#8a8f98;--ax-dataviz-dark-1:#2fbfae;--ax-dataviz-dark-2:#4ea3e0;--ax-dataviz-dark-3:#f2b33d;--ax-dataviz-dark-4:#e09cc4;--ax-dataviz-dark-5:#86cdf2;--ax-dataviz-dark-6:#f08a4b;--ax-dataviz-dark-7:#9497f5;--ax-dataviz-dark-8:#9aa2ad;--ax-z-base:0;--ax-z-sticky:20;--ax-z-dropdown:70;--ax-z-drawer:55;--ax-z-modal:60;--ax-z-toast:99;--ax-z-tooltip:120}
 html:root{--surface-base:var(--ax-neutral-2);--surface-raised:var(--ax-neutral-1);--surface-overlay:var(--ax-neutral-1);--surface-sunken:var(--ax-neutral-3);--text-primary:var(--ax-neutral-12);--text-secondary:var(--ax-neutral-11);--text-tertiary:var(--ax-neutral-10);--text-disabled:var(--ax-neutral-8);--text-inverse:var(--ax-base-white);--border-subtle:var(--ax-neutral-4);--border-default:var(--ax-neutral-6);--border-strong:var(--ax-neutral-8);--interactive-default:var(--ax-brand-10);--interactive-hover:var(--ax-brand-11);--interactive-pressed:var(--ax-brand-12);--interactive-focus:var(--ax-brand-8);--interactive-soft:var(--ax-brand-3);--interactive-soft-hover:var(--ax-brand-4);--interactive-soft-text:var(--ax-brand-11);--interactive-text:var(--ax-brand-11);--status-success-bg:var(--ax-success-3);--status-success-border:var(--ax-success-6);--status-success-text:var(--ax-success-11);--status-success-solid:var(--ax-success-9);--status-warning-bg:var(--ax-warning-3);--status-warning-border:var(--ax-warning-6);--status-warning-text:var(--ax-warning-11);--status-warning-solid:var(--ax-warning-9);--status-danger-bg:var(--ax-danger-3);--status-danger-border:var(--ax-danger-6);--status-danger-text:var(--ax-danger-11);--status-danger-solid:var(--ax-danger-9);--status-info-bg:var(--ax-info-3);--status-info-border:var(--ax-info-6);--status-info-text:var(--ax-info-11);--status-info-solid:var(--ax-info-9);--accent-bg:var(--ax-secondary-3);--accent-text:var(--ax-secondary-11);--accent-solid:var(--ax-secondary-9);--chart-1:var(--ax-dataviz-light-1);--chart-2:var(--ax-dataviz-light-2);--chart-3:var(--ax-dataviz-light-3);--chart-4:var(--ax-dataviz-light-4);--chart-5:var(--ax-dataviz-light-5);--chart-6:var(--ax-dataviz-light-6);--chart-7:var(--ax-dataviz-light-7);--chart-8:var(--ax-dataviz-light-8);--chart-pos:var(--ax-success-9);--chart-neg:var(--ax-danger-9);--chart-grid:var(--border-subtle);--chart-axis:var(--text-tertiary);--chart-zero:var(--border-strong);--chart-label:var(--text-secondary);--snd-core:var(--ax-brand-7);--snd-rim:var(--ax-brand-9);--snd-face:var(--ax-brand-12);--snd-glow:var(--ax-brand-5);--snd-warn:var(--ax-warning-9);--snd-shine:var(--ax-base-white);--snd-wx-sun:var(--ax-warning-8);--snd-wx-cloud:var(--ax-neutral-9);--snd-wx-rain:var(--ax-info-9);--snd-wx-night:var(--ax-secondary-9);--snd-wx-snow:var(--ax-info-6);--snd-wx-dust:var(--ax-warning-10);--snd-wx-storm:var(--ax-secondary-11)}
 html:root[data-theme="dark"],html:root body.p5-th-night{--surface-base:var(--ax-neutral-1);--surface-raised:var(--ax-neutral-2);--surface-overlay:var(--ax-neutral-3);--surface-sunken:var(--ax-neutral-1);--text-primary:var(--ax-neutral-12);--text-secondary:var(--ax-neutral-11);--text-tertiary:var(--ax-neutral-10);--text-disabled:var(--ax-neutral-8);--text-inverse:var(--ax-neutral-1);--border-subtle:var(--ax-neutral-4);--border-default:var(--ax-neutral-6);--border-strong:var(--ax-neutral-8);--interactive-default:var(--ax-brand-9);--interactive-hover:var(--ax-brand-10);--interactive-pressed:var(--ax-brand-8);--interactive-focus:var(--ax-brand-10);--interactive-soft:var(--ax-brand-3);--interactive-soft-hover:var(--ax-brand-4);--interactive-soft-text:var(--ax-brand-11);--interactive-text:var(--ax-brand-11);--status-success-bg:var(--ax-success-3);--status-success-border:var(--ax-success-6);--status-success-text:var(--ax-success-11);--status-success-solid:var(--ax-success-9);--status-warning-bg:var(--ax-warning-3);--status-warning-border:var(--ax-warning-6);--status-warning-text:var(--ax-warning-11);--status-warning-solid:var(--ax-warning-9);--status-danger-bg:var(--ax-danger-3);--status-danger-border:var(--ax-danger-6);--status-danger-text:var(--ax-danger-11);--status-danger-solid:var(--ax-danger-9);--status-info-bg:var(--ax-info-3);--status-info-border:var(--ax-info-6);--status-info-text:var(--ax-info-11);--status-info-solid:var(--ax-info-9);--accent-bg:var(--ax-secondary-3);--accent-text:var(--ax-secondary-11);--accent-solid:var(--ax-secondary-9);--chart-1:var(--ax-dataviz-dark-1);--chart-2:var(--ax-dataviz-dark-2);--chart-3:var(--ax-dataviz-dark-3);--chart-4:var(--ax-dataviz-dark-4);--chart-5:var(--ax-dataviz-dark-5);--chart-6:var(--ax-dataviz-dark-6);--chart-7:var(--ax-dataviz-dark-7);--chart-8:var(--ax-dataviz-dark-8);--chart-pos:var(--ax-success-11);--chart-neg:var(--ax-danger-11);--chart-grid:var(--border-subtle);--chart-axis:var(--text-tertiary);--chart-zero:var(--border-strong);--chart-label:var(--text-secondary);--snd-core:var(--ax-brand-11);--snd-rim:var(--ax-brand-9);--snd-face:var(--ax-neutral-1);--snd-glow:var(--ax-brand-6);--snd-warn:var(--ax-warning-10);--snd-shine:var(--ax-base-white);--snd-wx-sun:var(--ax-warning-10);--snd-wx-cloud:var(--ax-neutral-9);--snd-wx-rain:var(--ax-info-10);--snd-wx-night:var(--ax-secondary-10);--snd-wx-snow:var(--ax-info-11);--snd-wx-dust:var(--ax-warning-9);--snd-wx-storm:var(--ax-secondary-11)}
 html:root body.q14-hc,html:root body.p5-th-hc{--surface-base:var(--ax-base-white);--surface-raised:var(--ax-base-white);--surface-overlay:var(--ax-base-white);--surface-sunken:var(--ax-base-white);--text-primary:var(--ax-base-black);--text-secondary:var(--ax-base-black);--text-tertiary:var(--ax-neutral-12);--text-disabled:var(--ax-neutral-10);--text-inverse:var(--ax-base-white);--border-subtle:var(--ax-neutral-10);--border-default:var(--ax-base-black);--border-strong:var(--ax-base-black);--interactive-default:var(--ax-brand-12);--interactive-hover:var(--ax-base-black);--interactive-pressed:var(--ax-base-black);--interactive-focus:var(--ax-base-black);--interactive-soft-text:var(--ax-brand-12);--interactive-text:var(--ax-brand-12);--snd-core:var(--ax-brand-8);--snd-rim:var(--ax-base-black);--snd-face:var(--ax-base-black);--snd-glow:var(--ax-brand-4);--snd-warn:var(--ax-warning-10);--snd-shine:var(--ax-base-white)}
@@ -5168,22 +5168,56 @@ body.cz-drawing .modal-bg.open{padding-inline-end:min(440px,100vw)}
 #q31Panel .sx-k{flex:none;font-size:var(--fs-12);color:var(--qmut);border:1px solid var(--qline);border-radius:var(--rad-full);padding:0 var(--sp-2)}
 
 /* ===== ASAS UI 25 — التبويبات وعرض الشاشتين والجداول الطويلة (b0_tabs.js) ===== */
-/* 443 شريط التبويبات تحت الشريط العلوي */
-.wtab-bar{display:flex;align-items:flex-end;gap:var(--sp-1);margin:0 0 var(--sp-4);padding:var(--sp-1) 0 0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+/* 443 شريط التبويبات — مثل المتصفح: ثابت فوق شريط أقسام التطبيق، والتبويب النشط يتصل بما تحته.
+   الهادئ: التبويبات الأخرى بلا إطار ولا خلفية (فاصل رفيع فقط)، والنشط سطح البطاقة بخط علوي بلون عائلة تطبيقه. */
+.wtab-bar{display:flex;align-items:flex-end;gap:0;margin:0 0 var(--sp-4);padding:var(--sp-1) var(--sp-1) 0;border-bottom:var(--hairline) solid var(--line);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.wtab-bar::-webkit-scrollbar{display:none}
 .wtab-bar[hidden]{display:none}
-.wtab{display:flex;align-items:center;flex:0 1 220px;min-width:120px;max-width:240px;border:1px solid var(--line);border-bottom:0;border-radius:var(--rad-md) var(--rad-md) 0 0;background:var(--n-50);color:var(--muted);transition:background var(--dur-1) var(--ease)}
-.wtab:hover{background:var(--card);color:var(--ink)}
-.wtab.on{background:var(--card);color:var(--ink);box-shadow:none;margin-bottom:-1px;padding-bottom:1px}
-.wtab-b{flex:1;min-width:0;display:flex;align-items:center;gap:var(--sp-2);height:var(--ctl-sm);padding-inline:var(--sp-3) var(--sp-1);border:0;background:transparent;color:inherit;font:inherit;font-size:var(--fs-14);cursor:pointer;text-align:start}
-.wtab.on .wtab-b{font-weight:var(--fw-semibold)}
+/* فوق شريط الأقسام: يلتصق به، فالتبويب النشط والشريط سطح واحد */
+body.has-subnav .wtab-bar{margin-bottom:0;border-bottom-color:transparent}
+.wtab{position:relative;display:flex;align-items:center;flex:0 1 30ch;min-width:14ch;border-radius:var(--rad-md) var(--rad-md) 0 0;color:var(--text-secondary);transition:background var(--mo-hover) var(--ease-standard),color var(--mo-hover) var(--ease-standard)}
+/* الفاصل بين تبويبين غير نشطين فقط */
+.wtab:not(.on)+.wtab:not(.on)::before{content:"";position:absolute;inset-inline-start:0;inset-block:var(--sp-3);width:var(--hairline);background:var(--line)}
+.wtab:not(.on):hover{background:var(--n-100);color:var(--ink)}
+.wtab:not(.on):hover::before,.wtab:not(.on):hover+.wtab::before{opacity:0}
+.wtab.on{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 var(--hairline) var(--line);margin-bottom:calc(-1 * var(--hairline))}
+/* التبويب النشط وشريط أقسام التطبيق سطح واحد: الشريط مسطّح من الأعلى، وخطّه الملوّن ينتقل إلى التبويب النشط، والتبويب يغطي حدّه العلوي */
+body.has-subnav .wtab.on{box-shadow:inset var(--hairline) var(--hairline) 0 var(--line),inset calc(-1 * var(--hairline)) 0 0 var(--line);margin-bottom:calc(-2 * var(--hairline))}
+body.wtab-on.has-subnav #subNav{position:static;border-start-start-radius:0;border-start-end-radius:0}
+body.wtab-on.has-subnav #subNav::before{display:none}
+/* تبويب بلا تطبيق (لوحة المعلومات): محايد، لا يأخذ لون التطبيق المفتوح */
+.wtab:not([data-fam]){--fam:var(--primary);--fam-text:var(--muted)}
+/* خط علوي بلون عائلة التطبيق (ولون العلامة لصفحة بلا تطبيق) */
+.wtab.on::after{content:"";position:absolute;inset-inline:var(--sp-2);inset-block-start:0;height:var(--sp-half);border-radius:0 0 var(--rad-xs) var(--rad-xs);background:var(--fam,var(--primary))}
+.wtab-b{flex:1;min-width:0;display:flex;align-items:center;gap:var(--sp-2);height:var(--ctl-md);padding-inline:var(--sp-3) var(--sp-1);border:0;background:transparent;color:inherit;font:inherit;font-size:var(--fs-13);cursor:pointer;text-align:start}
+.wtab.on .wtab-b{font-weight:var(--fw-medium)}
 .wtab-b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wtab-b .ic{color:var(--fam-text,var(--muted))}
+.wtab:not(.on) .wtab-b .ic{opacity:.8}
 .wtab-b .ic,.wtab-x .ic,.wtab-add .ic{width:var(--ic-sm);height:var(--ic-sm);flex:0 0 auto}
-.wtab-x{flex:0 0 auto;display:grid;place-items:center;width:28px;height:28px;margin-inline-end:var(--sp-1);border:0;border-radius:var(--rad-sm);background:transparent;color:var(--muted);cursor:pointer;opacity:.7}
-.wtab-x:hover,.wtab-x:focus-visible{background:var(--n-100);color:var(--ink);opacity:1}
-.wtab-add{flex:0 0 auto;display:grid;place-items:center;width:var(--ctl-sm);height:var(--ctl-sm);margin-bottom:var(--sp-1);border:0;border-radius:var(--rad-sm);background:transparent;color:var(--muted);cursor:pointer}
-.wtab-add:hover,.wtab-add:focus-visible{background:var(--primary-soft);color:var(--ink)}
+/* زر الإغلاق: ظاهر في النشط، ويظهر في غيره عند المرور أو التركيز (والحيّز محجوز فلا يقفز الاسم) */
+.wtab-x{flex:0 0 auto;display:grid;place-items:center;width:var(--ctl-sm);height:var(--ctl-sm);margin-inline-end:var(--sp-half);border:0;border-radius:var(--rad-sm);background:transparent;color:var(--muted);cursor:pointer;transition:opacity var(--mo-hover) var(--ease-standard),background var(--mo-hover) var(--ease-standard)}
+.wtab:not(.on) .wtab-x{opacity:0}
+.wtab:not(.on):hover .wtab-x,.wtab:not(.on):focus-within .wtab-x{opacity:1}
+.wtab-x:hover,.wtab-x:focus-visible{background:var(--n-200);color:var(--ink)}
+.wtab-add{flex:0 0 auto;display:grid;place-items:center;width:var(--ctl-sm);height:var(--ctl-sm);margin:0 var(--sp-1) var(--sp-1);border:0;border-radius:var(--rad-sm);background:transparent;color:var(--muted);cursor:pointer;transition:background var(--mo-hover) var(--ease-standard)}
+.wtab-add:hover,.wtab-add:focus-visible{background:var(--n-100);color:var(--ink)}
 .wtab-b:focus-visible,.wtab-add:focus-visible,.wtab-x:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
-@media (max-width:600px){ .wtab{flex-basis:160px;min-width:104px} .wtab-top{display:none} }
+/* المثبّت: أيقونة فقط في أول الشريط (الاسم في التلميح وقارئ الشاشة)، بلا زر إغلاق */
+.wtab-pin{flex:0 0 auto;min-width:0}
+.wtab-pin .wtab-b{padding-inline:var(--sp-3)}
+.wtab-pin .wtab-b span{position:absolute;width:var(--hairline);height:var(--hairline);overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* السحب: التبويب الممسوك مرتفع قليلاً ولا يُحدَّد نصّه */
+.wtab-bar .wtab-drag{box-shadow:var(--sh-2);cursor:grabbing;opacity:.92}
+.wtab-bar .wtab{user-select:none;touch-action:pan-x}
+/* تبويب جديد: ظهور وارتفاع قصير (حركة القائمة المنسدلة) */
+.wtab-new{animation:wtabIn var(--mo-menu) var(--ease-decel)}
+@keyframes wtabIn{from{opacity:0;transform:translateY(var(--sp-1))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){ .wtab-new{animation:none} .wtab,.wtab-x,.wtab-add{transition:none} }
+/* الهاتف: الاسم لا يتسع لكل التبويبات، فالنشط باسمه كاملاً والبقية أيقونة (الاسم الكامل في التلميح وقارئ الشاشة) */
+@media (max-width:600px){ .wtab{flex:0 0 auto;min-width:0} .wtab.on{flex:1 1 auto;min-width:12ch}
+  .wtab:not(.on) .wtab-b{padding-inline:var(--sp-3)} .wtab:not(.on) .wtab-b span{position:absolute;width:var(--hairline);height:var(--hairline);overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .wtab:not(.on) .wtab-x{display:none} .wtab-top{display:none} }
 
 /* 451 عرض شاشتين: الصفحة النشطة في البداية والثانية بجانبها (الشاشات العريضة فقط) */
 .wsp-top[aria-pressed="true"]{background:var(--primary-soft);color:var(--ink)}
@@ -6699,6 +6733,11 @@ html.sgd-still .sgd-spot::after{opacity:.6}
 .field.sniv-sug::after{content:attr(data-sniv-tip);position:absolute;inset-block-start:calc(-1 * var(--sp-2));inset-inline-end:var(--sp-1);padding:0 var(--sp-1);font-size:var(--fs-12);color:var(--primary,var(--navy));background:var(--card);border-radius:var(--rad-sm)}
 @media (max-width:600px){ .sniv-acts{display:grid;grid-template-columns:1fr} .sniv-acts button{inline-size:100%} .sniv-card dl{grid-template-columns:1fr} }
 
+/* الكفيل مرة واحدة في نافذة العقد: كتلة p2 القديمة تبقى في DOM (حفظها يقرأ حقولها) وتُخفى، وتبقى «بنود خاصة» فيها ظاهرة */
+#p2Guar .p2-gh,#p2Guar .p2-g3{display:none}
+/* رقم الوثيقة الورقية داخل قسم «العقد الورقي» */
+.cx-att .cgu-pno{margin-block:var(--sp-2) var(--sp-3);max-width:var(--fld-code)}
+
 </style>
 </head>
 <body>
@@ -6765,6 +6804,7 @@ html.sgd-still .sgd-spot::after{opacity:.6}
   <symbol id="i-swap" viewBox="0 0 24 24"><polyline points="16 3 21 8 16 13"/><line x1="21" y1="8" x2="7" y2="8"/><polyline points="8 21 3 16 8 11"/><line x1="3" y1="16" x2="17" y2="16"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></symbol>
   <symbol id="i-image" viewBox="0 0 24 24"><rect class="d" x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path class="d" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
@@ -18761,7 +18801,7 @@ async function aesDecrypt(key, obj){ const pt=await crypto.subtle.decrypt({name:
 async function sha256Hex(str){ const h=await crypto.subtle.digest('SHA-256', enc.encode(str)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
 /* ---------- إصدار المنتج (لتمييز أحدث نسخة عند التوزيع) ---------- */
-const APP_VERSION='3.20';
+const APP_VERSION='3.21';
 const APP_BUILD='2026-12-19';
 /* ---------- ترخيص الجهاز الإجباري (مستقل عن الأمان) ---------- */
 const LIC_KEY='contracting_license_v1';
@@ -37021,14 +37061,17 @@ p1Wrap('openInvDesign',f=>function(){ const r=f.apply(this,arguments); try{ cons
 function dkmL(a,b){ return czL(a,b); }
 p1Wrap('deskRenderCard',f=>async function(){ const r=await f.apply(this,arguments); try{ await dkmAppend(); }catch(e){} return r; });
 async function dkmAppend(){ if(!DESK||typeof DESK.autoStart!=='function') return; const el=$('deskCardBody'); if(!el||$('dkmSec')) return;
+  const ca=typeof DESK.closeAsk==='function'?await DESK.closeAsk(null).catch(()=>null):null;
   const as=await DESK.autoStart(null).catch(()=>null), rb=typeof DESK.rollbackInfo==='function'?await DESK.rollbackInfo().catch(()=>null):null; const adm=can('settings');
   let h=`<div class="dk-sec" id="dkmSec"><b>${ico('settings')} ${esc(dkmL('التشغيل والتحديث','Startup and updates'))}</b>`;
   if(as&&as.supported) h+=`<label class="dk-kv"><input type="checkbox" id="dkmAuto"${as.on?' checked':''}${adm?'':' disabled'}> ${esc(dkmL('افتح البرنامج تلقائياً عند تشغيل الحاسوب','Open the program automatically when the computer starts'))}</label>`;
+  if(ca&&ca.ok) h+=`<label class="dk-kv"><input type="checkbox" id="dkmClose"${ca.on?' checked':''}> ${esc(dkmL('اسأل قبل إغلاق البرنامج','Ask before closing the program'))}</label>`;
   if(rb&&rb.can) h+=`<div class="dk-kv"><span>${esc(dkmL('التراجع عن التحديث','Roll back the update'))}</span><span>${esc(dkmL('من ','From '))}<bdi>${esc(rb.current)}</bdi>${esc(dkmL(' إلى ',' to '))}<bdi>${esc(rb.to)}</bdi></span></div>
     <p class="sy-note">${esc(dkmL('إن ظهرت مشكلة بعد تحديث، ارجع إلى النسخة السابقة. البيانات لا تتغيّر، ولن يُعرض هذا التحديث ثانية حتى تطلبه من «ابحث عن تحديث».','If a problem appeared after an update, go back to the previous version. Your data is untouched, and this update will not be offered again until you ask for it.'))}</p>
     <div class="actions">${adm?`<button class="btn btn-sm" id="dkmRb" type="button">${ico('undo')} ${esc(dkmL('ارجع إلى ','Go back to '))}<bdi>${esc(rb.to)}</bdi></button>`:''}</div>`;
-  h+=`</div>`; if(!(as&&as.supported)&&!(rb&&rb.can)) return; el.insertAdjacentHTML('beforeend',h);
+  h+=`</div>`; if(!(as&&as.supported)&&!(rb&&rb.can)&&!(ca&&ca.ok)) return; el.insertAdjacentHTML('beforeend',h);
   const a=$('dkmAuto'); if(a) a.onchange=async()=>{ const r=await DESK.autoStart(a.checked).catch(()=>null); if(r&&r.ok){ adLog('settings','desktop','autoStart',{diff:[['autoStart',!a.checked,r.on]]}); toast(r.on?dkmL('سيفتح البرنامج مع تشغيل الحاسوب.','The program will open when the computer starts.'):dkmL('لن يفتح البرنامج تلقائياً.','The program will not open automatically.'),'success'); } else { a.checked=!a.checked; toastErr(dkmL('تعذّر تغيير الإعداد.','Could not change the setting.')); } };
+  const c=$('dkmClose'); if(c) c.onchange=async()=>{ const r=await DESK.closeAsk(c.checked).catch(()=>null); if(r&&r.ok) toast(r.on?dkmL('سيسألك البرنامج قبل الإغلاق.','The program will ask before closing.'):dkmL('سيُغلق البرنامج بلا سؤال حين لا يكون هناك ما لم يُحفظ.','The program will close without asking when nothing is unsaved.'),'success'); else { c.checked=!c.checked; toastErr(dkmL('تعذّر تغيير الإعداد.','Could not change the setting.')); } };
   const b=$('dkmRb'); if(b) b.onclick=()=>dkmRollback(rb); }
 async function dkmRollback(rb){ if(!can('settings')) return;
   const why=await pstWhy(dkmL('التراجع عن التحديث ','Roll back update ')+rb.current,{yes:dkmL('ارجع','Go back')}); if(!why) return;
@@ -37797,7 +37840,15 @@ function wtabSnap(){ const s=navState(), p=s.page, o={s, y:Math.round(window.scr
   else if(p==='statement'&&s.party){ const a=byCode(s.party); if(a) inf.lb+=' · '+a.name; }
   else if(p==='ledger'&&s.acc){ const a=byCode(s.acc); if(a) inf.lb+=' · '+a.name; }
   else if(p==='inventory'&&s.tab){ const b=document.querySelector('#invTabs button[data-tab="'+s.tab+'"]'); if(b) inf.lb+=' · '+b.textContent.trim(); }
-  o.lb=inf.lb; o.ic=inf.ic; return o; }
+  /* صفحة التطبيق نفسها: اسم التطبيق لا «نظرة عامة» (كان يتكرر ولا يُعرف أي تطبيق) */
+  if(!o.app&&String(p).startsWith('app_')){ const a=appByK(String(p).slice(4)); if(a) inf={lb:apL(a.l), ic:a.ic||inf.ic}; }
+  o.lb=inf.lb; o.ic=inf.ic; o.fam=wtabFam(o); o.path=wtabPath(o); return o; }
+/* عائلة التطبيق الذي يملك التبويب: لونها على أيقونة التبويب وخطّه العلوي */
+function wtabFam(o){ try{ const k=o.app?o.app.k:appOfPage(o.s.page); return k&&typeof famOf==='function'?famOf(k):''; }catch(e){ return ''; } }
+/* مكان التبويب كاملاً للتلميح: التطبيق ← القسم ← الوحدة */
+function wtabPath(o){ try{ const sep=typeof tnSep==='function'?tnSep():' ← '; const k=o.app?o.app.k:appOfPage(o.s.page), a=k&&appByK(k); if(!a) return o.lb;
+  if(o.app){ const sc=a.s[o.app.si]; return [apL(a.l),sc&&apL(sc.l),o.lb].filter(Boolean).join(sep); }
+  return String(o.s.page).startsWith('app_')?o.lb:apL(a.l)+sep+o.lb; }catch(e){ return o.lb; } }
 function wtabEnsure(){ if(WTAB.list.length) return; const t={id:'t'+(++WTAB.seq)}; Object.assign(t,wtabSnap()); WTAB.list.push(t); WTAB.cur=t.id; }
 // فتح شيء في تبويب جديد: fn تنقل إليه
 function wtabOpen(fn){ wtabEnsure(); const cur=wtabCur(); if(cur) Object.assign(cur,wtabSnap());
@@ -37819,23 +37870,35 @@ function wtabLoad(o){ const p=o.s.page;
     if(typeof renderSubNav==='function') renderSubNav();
   } finally{ WTAB.busy--; }
   const y=o.y||0; requestAnimationFrame(()=>{ try{ window.scrollTo(0,y); }catch(e){} vtbScan(); setTimeout(()=>{ try{ if(Math.abs(window.scrollY-y)>2) window.scrollTo(0,y); }catch(e){} vtbScan(); },60); }); }
-function wtabGo(id){ if(id===WTAB.cur) return; const t=WTAB.list.find(x=>x.id===id); if(!t) return; const cur=wtabCur(); if(cur) Object.assign(cur,wtabSnap());
+/* معلومات لم تُحفظ في التبويب الحالي: السؤال نفسه الذي يسأله النظام عند أي خروج (ASAS UNSAVED)، قبل التبديل أو الإغلاق */
+function wtabDirty(){ try{ return typeof unsAny==='function'?unsAny():null; }catch(e){ return null; } }
+function wtabGo(id){ if(id===WTAB.cur) return; const r=wtabDirty(); if(r){ unsAsk(r).then(y=>{ if(y) wtabGo0(id); }); return; } wtabGo0(id); }
+function wtabGo0(id){ if(id===WTAB.cur) return; const t=WTAB.list.find(x=>x.id===id); if(!t) return; const cur=wtabCur(); if(cur) Object.assign(cur,wtabSnap());
   WTAB.cur=id; wtabLoad(t); wtabRender(); const b=document.querySelector('#wtabBar .wtab.on .wtab-b'); if(b&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#wtabBar')) b.focus(); }
-function wtabClose(id,ev){ if(ev){ ev.preventDefault(); ev.stopPropagation(); } const i=WTAB.list.findIndex(x=>x.id===id); if(i<0) return; const was=id===WTAB.cur; WTAB.list.splice(i,1);
+function wtabClose(id,ev){ if(ev){ ev.preventDefault(); ev.stopPropagation(); } const r=id===WTAB.cur?wtabDirty():null; if(r){ unsAsk(r).then(y=>{ if(y) wtabClose0(id); }); return; } wtabClose0(id); }
+function wtabClose0(id){ const i=WTAB.list.findIndex(x=>x.id===id); if(i<0) return; const was=id===WTAB.cur; if(was){ const c=wtabCur(); if(c) Object.assign(c,wtabSnap()); } wtabRemember(WTAB.list[i],i); WTAB.list.splice(i,1);
   if(WTAB.list.length<=1){ const last=WTAB.list[0]; if(was&&last){ WTAB.cur=last.id; wtabLoad(last); } WTAB.list=[]; WTAB.cur=''; wtabRender(); return; }
   if(was){ const n=WTAB.list[Math.min(i,WTAB.list.length-1)]; WTAB.cur=n.id; wtabLoad(n); } wtabRender(); }
 // التنقل داخل التبويب الحالي يحدّث عنوانه (مثل المتصفح)
 function wtabTouch(){ if(!WTAB.list.length||WTAB.busy) return; clearTimeout(WTAB.tm); WTAB.tm=setTimeout(()=>{ const c=wtabCur(); if(!c||WTAB.busy) return; const y=c.y; Object.assign(c,wtabSnap()); c.y=y; wtabRender(); },0); }
 function wtabRender(){ let bar=$('wtabBar');
-  if(!bar){ const sn=$('subNav'); if(!sn) return; bar=document.createElement('div'); bar.id='wtabBar'; bar.className='wtab-bar'; bar.setAttribute('role','tablist'); sn.after(bar);
-    bar.addEventListener('keydown',wtabKey); }
+  if(!bar){ const sn=$('subNav'); if(!sn) return; bar=document.createElement('div'); bar.id='wtabBar'; bar.className='wtab-bar'; bar.setAttribute('role','tablist');
+    bar.addEventListener('keydown',wtabKey); bar.addEventListener('contextmenu',wtabCtx); bar.addEventListener('pointerdown',wtabDragStart); }
+  /* مثل المتصفح: الشريط ثابت فوق شريط أقسام التطبيق، فلا يتحرك حين يظهر ذلك الشريط أو يختفي */
+  { const sn=$('subNav'); if(sn&&bar.nextElementSibling!==sn) sn.before(bar); }
   bar.setAttribute('aria-label',wtabL('التبويبات المفتوحة','Open tabs'));
   const on=WTAB.list.length>1; document.body.classList.toggle('wtab-on',on); bar.hidden=!on; if(!on){ bar.innerHTML=''; return; }
   const X=wtabL('أغلق','Close');
-  bar.innerHTML=WTAB.list.map(x=>{ const c=x.id===WTAB.cur; return `<div class="wtab${c?' on':''}" data-id="${x.id}"><button type="button" role="tab" class="wtab-b" aria-selected="${c}" tabindex="${c?0:-1}" title="${esc(x.lb)}" onclick="wtabGo('${x.id}')" onauxclick="if(event.button===1)wtabClose('${x.id}',event)">${ico(x.ic)}<span>${esc(x.lb)}</span></button><button type="button" class="wtab-x" tabindex="-1" aria-label="${esc(X+' '+x.lb)}" title="${esc(X)}" onclick="wtabClose('${x.id}',event)">${ico('x')}</button></div>`; }).join('')
-    +`<button type="button" class="wtab-add" aria-label="${esc(wtabL('تبويب جديد','New tab'))}" title="${esc(wtabL('تبويب جديد','New tab'))}" onclick="wtabNew()">${ico('plus')}</button>`; }
+  const seen=WTAB.seen||(WTAB.seen=new Set());
+  bar.innerHTML=WTAB.list.map(x=>{ const c=x.id===WTAB.cur, fresh=!seen.has(x.id); seen.add(x.id); return `<div class="wtab${c?' on':''}${x.pin?' wtab-pin':''}${fresh?' wtab-new':''}" data-id="${x.id}"${x.fam?` data-fam="${x.fam}"`:''}><button type="button" role="tab" class="wtab-b" aria-selected="${c}" tabindex="${c?0:-1}" title="${esc(x.path||x.lb)}" onclick="wtabGo('${x.id}')" onauxclick="if(event.button===1)wtabClose('${x.id}',event)">${ico(x.ic)}<span>${esc(x.lb)}</span></button>${x.pin?'':`<button type="button" class="wtab-x" tabindex="-1" aria-label="${esc(X+' '+x.lb)}" title="${esc(X)}" onclick="wtabClose('${x.id}',event)">${ico('x')}</button>`}</div>`; }).join('')
+    +`<button type="button" class="wtab-add" aria-label="${esc(wtabL('تبويب جديد','New tab'))}" title="${esc(wtabL('تبويب جديد','New tab'))}" onclick="wtabNew()">${ico('plus')}</button>`;
+  /* التبويب النشط ظاهر داخل الشريط: تمرير أفقي داخل الشريط فقط (scrollIntoView كان يحرّك الصفحة كلها عمودياً) */
+  { const on=bar.querySelector('.wtab.on'); if(on){ const r=on.getBoundingClientRect(), B=bar.getBoundingClientRect(); const d=r.left<B.left?r.left-B.left:r.right>B.right?r.right-B.right:0; if(d) bar.scrollLeft+=d; } } }
 function wtabKey(e){ const b=e.target.closest&&e.target.closest('.wtab-b'); if(!b) return; const ids=WTAB.list.map(x=>x.id), i=ids.indexOf(b.parentNode.dataset.id); if(i<0) return;
   const rtl=document.documentElement.dir==='rtl'; let n=-1;
+  if(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10')){ e.preventDefault(); wtabMenu(ids[i],b.parentNode); return; }
+  /* Ctrl+Shift+سهم: نقل التبويب (بالاتجاه الذي يراه المستخدم) */
+  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){ e.preventDefault(); wtabMove(ids[i],(e.key==='ArrowLeft')===rtl?1:-1); const f=document.querySelector('#wtabBar .wtab[data-id="'+ids[i]+'"] .wtab-b'); if(f) f.focus(); return; }
   if(e.key==='ArrowRight') n=rtl?i-1:i+1; else if(e.key==='ArrowLeft') n=rtl?i+1:i-1; else if(e.key==='Home') n=0; else if(e.key==='End') n=ids.length-1;
   else if(e.key==='Delete'){ e.preventDefault(); wtabClose(ids[i]); const f=document.querySelector('#wtabBar .wtab.on .wtab-b'); if(f) f.focus(); return; }
   if(n<0) return; e.preventDefault(); n=(n+ids.length)%ids.length; wtabGo(ids[n]); const f=document.querySelector('#wtabBar .wtab.on .wtab-b'); if(f) f.focus(); }
@@ -37847,6 +37910,68 @@ function wtabIntercept(e){ if(WTAB.pass) return; const mid=e.type==='auxclick'&&
   e.preventDefault(); e.stopPropagation(); wtabOpen(()=>{ WTAB.pass=true; try{ el.click(); } finally{ WTAB.pass=false; } }); }
 document.addEventListener('click',wtabIntercept,true); document.addEventListener('auxclick',wtabIntercept,true);
 document.addEventListener('mousedown',e=>{ if(e.button===1&&e.target.closest&&e.target.closest(WTAB_SEL)) e.preventDefault(); },true);
+
+/* ---------- المرحلة (ب): مثل المتصفح — قائمة التبويب، التثبيت، إعادة الفتح، السحب، الاختصارات ---------- */
+WTAB.closed=[]; WTAB.closedMax=10;
+/* المغلق يُحفظ لقطةً (صفحة وتمرير وفلاتر، لا بيانات) في الذاكرة فقط، لإعادة فتحه */
+function wtabRemember(x,i){ if(!x) return; WTAB.closed.push({t:wtabClone(x),i}); if(WTAB.closed.length>WTAB.closedMax) WTAB.closed.shift(); }
+function wtabReopen(){ const z=WTAB.closed.pop(); if(!z) return null; wtabEnsure(); const cur=wtabCur(); if(cur) Object.assign(cur,wtabSnap());
+  if(WTAB.list.length>=WTAB.max){ WTAB.closed.push(z); toast(wtabL('الحد '+WTAB.max+' تبويبات. أغلق تبويباً أولاً.','Up to '+WTAB.max+' tabs. Close one first.'),'warn'); return null; }
+  const t=Object.assign(z.t,{id:'t'+(++WTAB.seq)}); WTAB.list.splice(Math.min(z.i,WTAB.list.length),0,t); wtabOrder(); wtabGo0(t.id); return t; }
+/* المثبّتة أولاً دائماً، وترتيب كل مجموعة كما هو */
+function wtabOrder(){ WTAB.list=WTAB.list.filter(x=>x.pin).concat(WTAB.list.filter(x=>!x.pin)); }
+function wtabDup(id){ const x=WTAB.list.find(t=>t.id===id); if(!x) return null; if(WTAB.list.length>=WTAB.max){ toast(wtabL('الحد '+WTAB.max+' تبويبات. أغلق تبويباً أولاً.','Up to '+WTAB.max+' tabs. Close one first.'),'warn'); return null; }
+  if(id===WTAB.cur) Object.assign(x,wtabSnap()); const t=Object.assign(wtabClone(x),{id:'t'+(++WTAB.seq),pin:false}); WTAB.list.splice(WTAB.list.indexOf(x)+1,0,t); wtabOrder(); wtabGo(t.id); if(WTAB.cur!==t.id) wtabRender(); return t; }
+function wtabPin(id,on){ const x=WTAB.list.find(t=>t.id===id); if(!x) return; x.pin=on==null?!x.pin:!!on; const L=WTAB.list.filter(t=>t!==x);
+  /* المثبّت ينتقل إلى آخر المثبّتات، وغير المثبّت إلى أول غيرها */
+  const k=L.filter(t=>t.pin).length; L.splice(k,0,x); WTAB.list=L; wtabRender(); }
+/* إغلاق مجموعة دفعة واحدة: تسأل مرة إن كان الحالي بينها وفيه ما لم يُحفظ، وتبقى على keep */
+function wtabCloseMany(ids,keep){ if(!ids.length) return; const go=()=>{ ids.forEach(id=>{ const i=WTAB.list.findIndex(x=>x.id===id); if(i>=0){ wtabRemember(WTAB.list[i],i); WTAB.list.splice(i,1); } });
+    if(WTAB.list.length<=1){ const last=WTAB.list[0]; WTAB.list=[]; const c=WTAB.cur; WTAB.cur=''; if(last&&last.id!==c) wtabLoad(last); wtabRender(); return; }
+    if(!WTAB.list.some(x=>x.id===WTAB.cur)){ const n=WTAB.list.find(x=>x.id===keep)||WTAB.list[0]; WTAB.cur=n.id; wtabLoad(n); } wtabRender(); };
+  if(ids.includes(WTAB.cur)){ const c=wtabCur(); if(c) Object.assign(c,wtabSnap()); const r=wtabDirty(); if(r){ unsAsk(r).then(y=>{ if(y) go(); }); return; } } go(); }
+function wtabCloseOthers(id){ wtabCloseMany(WTAB.list.filter(x=>x.id!==id&&!x.pin).map(x=>x.id),id); }
+function wtabCloseAfter(id){ const i=WTAB.list.findIndex(x=>x.id===id); wtabCloseMany(WTAB.list.slice(i+1).filter(x=>!x.pin).map(x=>x.id),id); }
+/* نقل تبويب خطوة (d=+1 بعده، −1 قبله) ضمن مجموعته (المثبّتة أو غيرها) */
+function wtabMove(id,d){ const i=WTAB.list.findIndex(x=>x.id===id), j=i+d; if(i<0||j<0||j>=WTAB.list.length||!!WTAB.list[j].pin!==!!WTAB.list[i].pin) return false;
+  const [x]=WTAB.list.splice(i,1); WTAB.list.splice(j,0,x); wtabRender(); return true; }
+/* القائمة: نقرة يمنى على التبويب، أو مفتاح القائمة / Shift+F10 عليه (مكوّن قائمة الجدول نفسه) */
+function wtabMenu(id,el){ const x=WTAB.list.find(t=>t.id===id); if(!x||typeof dgMenu!=='function') return null; const i=WTAB.list.indexOf(x), L=wtabL;
+  const after=WTAB.list.slice(i+1).some(t=>!t.pin), others=WTAB.list.some(t=>t!==x&&!t.pin);
+  const acts=[{i:'copy',l:L('نسخ التبويب','Duplicate tab'),fn:()=>wtabDup(id)},
+    {i:'pin',l:x.pin?L('إلغاء التثبيت','Unpin tab'):L('تثبيت التبويب','Pin tab'),fn:()=>wtabPin(id)},
+    {i:'x',l:L('أغلق التبويب','Close tab'),fn:()=>wtabClose(id)}];
+  if(others) acts.push({l:L('أغلق التبويبات الأخرى','Close other tabs'),fn:()=>wtabCloseOthers(id)});
+  if(after) acts.push({l:L('أغلق التبويبات بعده','Close tabs after this one'),fn:()=>wtabCloseAfter(id)});
+  if(WTAB.closed.length) acts.push({i:'undo',l:L('أعد فتح التبويب المغلق','Reopen closed tab'),fn:()=>wtabReopen()});
+  const m=dgMenu(el.querySelector('.wtab-b')||el,acts); if(m) m.classList.add('wtab-menu'); return m; }
+function wtabCtx(e){ const t=e.target.closest&&e.target.closest('.wtab'); if(!t) return; e.preventDefault(); wtabMenu(t.dataset.id,t); }
+/* السحب لإعادة الترتيب: يبدأ بعد حركة قصيرة، فالنقرة العادية تبقى نقرة. العنصر نفسه ينتقل بين جيرانه (فيبقى المؤشر ممسوكاً)، والترتيب يُقرأ من الشريط عند الإفلات */
+function wtabDragStart(e){ if(e.button!==0||!e.isPrimary) return; const t=e.target.closest&&e.target.closest('.wtab'); if(!t||e.target.closest('.wtab-x')) return; const bar=$('wtabBar'), x0=e.clientX; let on=false;
+  const mv=ev=>{ if(!on){ if(Math.abs(ev.clientX-x0)<6) return; on=true; t.classList.add('wtab-drag'); try{ t.setPointerCapture(ev.pointerId); }catch(_){} }
+      const sib=[...bar.querySelectorAll('.wtab')].filter(o=>o!==t&&o.classList.contains('wtab-pin')===t.classList.contains('wtab-pin'));
+      for(const o of sib){ const r=o.getBoundingClientRect(), mid=r.left+r.width/2, beforeT=!!(o.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING);
+        /* تجاوز المؤشر منتصف الجار = تبادل المكان (فيزيائياً، فيصحّ في الاتجاهين) */
+        const tr=t.getBoundingClientRect(); if(ev.clientX<mid&&tr.left>r.left||ev.clientX>mid&&tr.left<r.left){ if(beforeT) o.before(t); else o.after(t); break; } } },
+    up=()=>{ document.removeEventListener('pointermove',mv); document.removeEventListener('pointerup',up); document.removeEventListener('pointercancel',up); if(!on) return;
+      t.classList.remove('wtab-drag'); const order=[...bar.querySelectorAll('.wtab')].map(o=>o.dataset.id); WTAB.list.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+      /* النقرة التي تتبع الإفلات مباشرة (في الحدث نفسه) لا تبدّل التبويب؛ والحارس يُزال بعده وإن لم تأتِ نقرة، كي لا يبتلع نقرة لاحقة */ const eat=ev=>{ ev.stopPropagation(); ev.preventDefault(); }; document.addEventListener('click',eat,{capture:true,once:true}); setTimeout(()=>{ document.removeEventListener('click',eat,true); wtabRender(); },0); };
+  document.addEventListener('pointermove',mv); document.addEventListener('pointerup',up); document.addEventListener('pointercancel',up); }
+/* الاختصارات (Alt لأن المتصفح يحجز Ctrl+T وCtrl+W، وCmd+W يغلق نافذة البرنامج على ماك). لا تعمل أثناء الكتابة في خانة، ولا إن خصّص المستخدم الاختصار نفسه لشيء آخر */
+const WTAB_KEYS={KeyT:'new',KeyW:'close',PageDown:'next',PageUp:'prev'};
+function wtabHot(e){ if(!e.altKey||e.ctrlKey||e.metaKey) return; const el=document.activeElement; if(el&&(el.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+  if(document.querySelector('.modal-bg.open')||$('loginScreen')&&$('loginScreen').offsetParent) return;
+  let a=WTAB_KEYS[e.code]; const dg=/^Digit([1-9])$/.exec(e.code); if(dg) a='n'+dg[1]; if(e.shiftKey) a=e.code==='KeyT'?'reopen':''; if(!a) return;
+  try{ const k=typeof q14KeyStr==='function'?q14KeyStr(e):''; if(k&&Object.values(q14Keys()).includes(k)) return; }catch(_){}
+  e.preventDefault(); const L=WTAB.list, i=L.findIndex(x=>x.id===WTAB.cur);
+  if(a==='new') wtabNew(); else if(a==='reopen') wtabReopen(); else if(a==='close'){ if(WTAB.cur) wtabClose(WTAB.cur); }
+  else if(L.length>1&&(a==='next'||a==='prev')) wtabGo(L[(i+(a==='next'?1:-1)+L.length)%L.length].id);
+  else if(L.length>1&&a[0]==='n'){ const n=+a.slice(1); wtabGo((n===9?L[L.length-1]:L[n-1]||L[L.length-1]).id); } }
+document.addEventListener('keydown',wtabHot);
+if(typeof DSK_FIXED!=='undefined') DSK_FIXED.push(
+ ['view',['Alt+T'],'تبويب جديد','New tab'],['view',['Alt+W'],'إغلاق التبويب','Close tab'],['view',['Alt+Shift+T'],'إعادة فتح آخر تبويب مغلق','Reopen the last closed tab'],
+ ['view',['Alt+PageDown','Alt+PageUp'],'التبويب التالي / السابق','Next / previous tab'],['view',['Alt+1…8','Alt+9'],'الانتقال إلى تبويب برقمه / الأخير','Go to a tab by number / the last one'],
+ ['view',['Ctrl+Shift+←','→'],'نقل التبويب (والتركيز عليه)','Move the focused tab']);
 
 /* ---------- 451 عرض شاشتين جنباً إلى جنب ---------- */
 const WSP={side:'',min:1280};
@@ -44859,10 +44984,12 @@ function sntkCauseLine(c){ const n=c.objName||''; switch(c.k){
   } return ''; }
 const sntkCN=c=>Object.values(c||{}).filter(v=>typeof v==='number'&&isFinite(v));
 const SNTK_K=new Set(['cost_rise','discount','lost_customer','dup_expense','dup_cost','dead_stock','overdue','dup_voucher','count_diff','under_cost']);
+/* أرقام المقارنة كلها (الفرق، الحالية، السابقة) لا الفرق وحده؛ الصفر يُترك */
+const sntkCmpNums=(d,v1,v0)=>[d,v1,v0].map(round2).filter((x,i,A)=>x!==0&&A.indexOf(x)===i);
 function sntkWhyOut(F,metric,d,v1,v0,P,causes,extra){ const cur=sntkCur(), dn=d<0;
   const head=tnL((metric.ar)+' '+(dn?'أقل':'أعلى')+' بـ '+sntkF(Math.abs(d))+' '+cur+' من الفترة السابقة'+(causes.length?'، والسبب الأكبر:':'.'),(metric.en)+' is '+sntkF(Math.abs(d))+' '+cur+(dn?' lower':' higher')+' than the previous period'+(causes.length?'. Main reason:':'.'));
   const L=[head]; causes.forEach((c,i)=>L.push((i+1)+'. '+sntkCauseLine(c))); if(!causes.length) L.push(tnL('ما في سبب واحد واضح، التغيّر متوزّع.','No single clear cause; the change is spread out.'));
-  return sntkOut('answer',{causes:causes.filter(c=>SNTK_K.has(c.k)).map(c=>({k:c.k,obj:c.obj})),value:round2(d),numbers:[round2(d)],lines:L.concat(extra||[]),
+  return sntkOut('answer',{causes:causes.filter(c=>SNTK_K.has(c.k)).map(c=>({k:c.k,obj:c.obj})),value:round2(d),numbers:sntkCmpNums(d,v1,v0),lines:L.concat(extra||[]),
     how:[tnL('قارنت ','Compared ')+P[0].from+' → '+P[0].to+tnL(' مع ',' with ')+P[1].from+' → '+P[1].to, tnL('الفترة الحالية '+sntkF(v1)+'، والسابقة '+sntkF(v0),'This period '+sntkF(v1)+', previous '+sntkF(v0))],nums:[d,Math.abs(d),v1,v0].concat(causes.flatMap(sntkCN).filter(x=>x!=null))}); }
 /* المرشّحون من عدسة الأصناف والزبائن والمصاريف لفترتين */
 function sntkLens(P,opt){ const [P1,P0]=P, out=[]; const S1=sntV('salesBy',P1), S0=sntV('salesBy',P0);
@@ -44893,7 +45020,7 @@ const SNTK_WHY=[
 ];
 sntkAdd({id:'R01',score:F=>F.why&&!F.E.item&&!F.E.proj&&SNTK_WHY.some(w=>w.re.test(F.n))?.85:0,run:F=>{ const w=SNTK_WHY.find(x=>x.re.test(F.n))||(F.rescue==='R01'?SNTK_WHY[0]:null); if(!w) return null; if(w.tools.some(t=>!sntMay(t))) return sntkDeny();
   const P=w.bal?[{from:sntAddM(F.today.slice(0,7),-2)+'-01',to:F.today},{from:sntAddM(F.today.slice(0,7),-5)+'-01',to:isoAddDays(sntAddM(F.today.slice(0,7),-2)+'-01',-1)}]:sntkPeriods(F); const [d,v1,v0,C]=w.run(F,P); const dir=F.down?-1:F.up?1:Math.sign(d)||-1;
-  if(!w.bal&&Math.sign(d)!==dir&&Math.abs(d)>.005){ return sntkOut('answer',{value:d,numbers:[d],lines:[tnL(w.m.ar+' ما '+(dir<0?'نزل':'زاد')+'، صار '+(d<0?'أقل':'أعلى')+' بـ '+sntkF(Math.abs(d))+'.',w.m.en+' did not '+(dir<0?'drop':'rise')+'; it is '+sntkF(Math.abs(d))+(d<0?' lower':' higher')+'.')],nums:[d,Math.abs(d),v1,v0]}); }
+  if(!w.bal&&Math.sign(d)!==dir&&Math.abs(d)>.005){ return sntkOut('answer',{value:d,numbers:sntkCmpNums(d,v1,v0),lines:[tnL(w.m.ar+' ما '+(dir<0?'نزل':'زاد')+'، صار '+(d<0?'أقل':'أعلى')+' بـ '+sntkF(Math.abs(d))+'.',w.m.en+' did not '+(dir<0?'drop':'rise')+'; it is '+sntkF(Math.abs(d))+(d<0?' lower':' higher')+'.')],nums:[d,Math.abs(d),v1,v0]}); }
   /* الفترتان متساويتان: لا «أعلى بـ 0» (كما في R31) */
   if(!w.bal&&Math.abs(d)<.005&&!v1&&!v0) return sntkOut('unknown',{lines:[tnL('ما في حركات مسجّلة بالفترتين لقارن بينهن.','Nothing is recorded in either period to compare.')],how:[P[0].from+' → '+P[0].to+tnL(' مع ',' vs ')+P[1].from+' → '+P[1].to],nums:[]});
   if(!w.bal&&Math.abs(d)<.005) return sntkOut('normal',{value:0,numbers:[0],lines:[tnL(w.m.ar+' نفسها تقريباً بالفترتين ('+sntkF(v1)+' '+sntkCur()+').',w.m.en+' is about the same in both periods ('+sntkF(v1)+' '+sntkCur()+').')],how:[P[0].from+' → '+P[0].to+tnL(' مع ',' vs ')+P[1].from+' → '+P[1].to],nums:[v1,v0]});
@@ -47130,7 +47257,43 @@ const snIv={
     SNIV.cur=keep[0]; SNIV.last=keep[1]; return res; } };
 window.snIv=snIv;
 
+/* ===== ASAS LAYERS — آخر ما فُتح فوق كل ما قبله (2026-12-19، بلاغ المالك: لوحة «تخصيص» فُتحت خلف نافذة «زبون جديد») =====
+   لكل نافذة وللوحة التخصيص طبقة ثابتة في CSS، فنافذة فوق نافذة أخرى (طبقة أعلى) كانت تغطي ما يُفتح بعدها من طبقة أدنى.
+   القاعدة الآن: حين يُفتح شيء طبقته الثابتة لا تعلو كل المفتوح، يُرفع فوقه بخطوة، دون تجاوز طبقة القوائم المنسدلة.
+   لا يُنزَل شيء عن طبقته الثابتة أبداً، وعند الإغلاق تعود الطبقة الثابتة. */
+const LYR_SEL='.modal-bg,.cz-draw,.ux-bg';
+const LYR_MAX=69; /* تحت --z-menu (70): القوائم والتقويم داخل النافذة تبقى فوقها */
+function lyrZ(el){ const z=parseInt(getComputedStyle(el).zIndex,10); return isNaN(z)?0:z; }
+function lyrOpen(el){ return el.classList.contains('open'); }
+function lyrRaise(el){ el.style.removeProperty('z-index'); let top=0;
+  document.querySelectorAll(LYR_SEL).forEach(o=>{ if(o!==el&&lyrOpen(o)) top=Math.max(top,lyrZ(o)); });
+  const own=lyrZ(el); if(top>=own) el.style.zIndex=String(Math.min(top+1,LYR_MAX)); }
+function lyrWatch(){ if(window.__lyrOff||!document.body) return; const was=new WeakMap();
+  new MutationObserver(rs=>{ for(const r of rs){ if(r.type==='childList'){ r.addedNodes.forEach(n=>{ if(n.nodeType===1&&n.matches(LYR_SEL)&&lyrOpen(n)){ was.set(n,true); lyrRaise(n); } }); continue; } const el=r.target; if(!el.matches||!el.matches(LYR_SEL)) continue; const on=lyrOpen(el); if(was.get(el)===on) continue; was.set(el,on);
+      if(on) lyrRaise(el); else el.style.removeProperty('z-index'); } })
+    .observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']}); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',lyrWatch); else lyrWatch();
+
+/* ===== ASAS CONTRACT PAPER & GUARANTOR (2026-12-19، طلب المالك بصورة من نافذة «عقد جديد») =====
+   1) رقم الوثيقة الورقية (`#pdCt`، الحقل نفسه وحفظه في c.paperNo كما هو) ينتقل إلى قسم «العقد الورقي» بجانب المرفقات،
+      فرقم الورقة وصورتها في مكان واحد.
+   2) الكفيل كان يظهر مرتين: كتلة p2 (c.guarName/guarPhone/guarId) وكتلة T1 (c.guar{name,phone,idNo,addr}).
+      تبقى كتلة واحدة على الشاشة (T1، فيها العنوان)، والحفظ يكتب الصيغتين معاً فلا يتعطّل ما يقرأ أياً منهما
+      (المطبوع، كشف الكفيل، الكمبيالات، حقول الاستمارات). عقد قديم فيه الصيغة الأولى فقط يُعرض في الكتلة الباقية.
+      وكان حفظ كتلة T1 يقرأ `ctEditId` (غير موجود؛ الحقل `ctrEditId`) فلا يُحفظ الكفيل عند تعديل عقد، فيُكتب هنا.
+      والمطبوع يذكر الكفيل مرة واحدة. */
+function cguMovePaper(){ const i=$('pdCt'), box=$('cxAtt'); if(!i||!box) return; const f=i.closest('.field'); if(!f||box.contains(f)) return;
+  const hint=box.querySelector('.cx-hint'); f.classList.add('cgu-pno'); if(hint) hint.after(f); else box.appendChild(f); }
+function cguVals(){ const v=id=>tnTxt((($(id)||{}).value)||'',100); return {name:v('tnGuN').slice(0,60),phone:v('tnGuP').slice(0,20),idNo:v('tnGuI').slice(0,30),addr:v('tnGuA')}; }
+p1Wrap('openContractModal',f=>function(id){ const r=f.apply(this,arguments); try{ cguMovePaper(); setTimeout(cguMovePaper,0);
+    const c=id?contracts.find(x=>x.id===+id):null; if(c&&!(c.guar&&(c.guar.name||c.guar.idNo))&&c.guarName){ const set=(el,v)=>{ if($(el)) $(el).value=v||''; }; set('tnGuN',c.guarName); set('tnGuP',c.guarPhone); set('tnGuI',c.guarId); } }catch(e){} return r; });
+p1Wrap('saveContract',f=>function(){ let g=null, ed=0; try{ g=cguVals(); ed=+(($('ctrEditId')||{}).value)||0;
+    /* الكتلة المخفية تأخذ قيم الظاهرة قبل أن يقرأها حفظها */ const put=(el,v)=>{ if($(el)) $(el).value=v; }; put('ctGuarName',g.name); put('ctGuarPhone',g.phone); put('ctGuarId',g.idNo); }catch(e){}
+  const done=()=>{ try{ if(!ed||!g) return; const c=contracts.find(x=>x.id===ed); if(!c) return; const has=g.name||g.idNo, was=JSON.stringify(c.guar||null); if(has) c.guar=g; else delete c.guar; if(JSON.stringify(c.guar||null)!==was) persist(); }catch(e){} };
+  const r=f.apply(this,arguments); if(r&&typeof r.then==='function') return r.then(v=>{ done(); return v; }); done(); return r; });
+p1Wrap('contractDocHTML',f=>function(c){ let h=f.apply(this,arguments); try{ if(c&&c.guar&&(c.guar.name||c.guar.idNo)) h=h.replace(/<div class="p2-docg"[^>]*>[\s\S]*?<\/div>/,''); }catch(e){} return h; });
+
 </script>
-<script id="asasInt">const APP_INTEGRITY={sha256:'a27cb02c78984339505cf7ab2d824d8b6b8998d3eeb71d952ecbf0d365788cd7',sig:'09AF38C360E6F7D1C1BE5B598E1FBF9A6401D9DB2E1EF3B0E28499FA159D11F6988838C9C594CADB7EDC2F4D8EE7F03E8FDA2817BA50F397D08BA6D154A6F93E'};</script>
+<script id="asasInt">const APP_INTEGRITY={sha256:'9871aff5e10631e4301c79634a3a91f7290d9fe37b997cfd9ffc46699a5ccc12',sig:'A2D8B0ECAE8B58F09FC344E303057CBFFD51FC6520FB7106FD1A0AE28C3588ED593D47E5FB792487A958108A3501B5B2C4780AC574E82E37E97EDD357008BD17'};</script>
 </body>
 </html>

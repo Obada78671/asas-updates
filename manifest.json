@@ -1,11 +1,11 @@
 {
-  "version": "3.20",
+  "version": "3.21",
   "build": "2026-12-19",
   "date": "2026-12-19",
-  "sha256": "1197717aef8a21ba59b72a5534c2888f7a9cdcbe4d388a2ad1622af3c98f588f",
-  "size": 21024083,
-  "sig": "CDDE292FB78ED0AE2CC4E062833FF2D3E3C59B13B5A777F520F2280BAABD4A212FA87B5FD4C7021DCE654E3161C319C8B5A582A4003675C53DE101CA346B80DB",
-  "notes_ar": "سند يدلّك على الشاشة خطوة خطوة حتى الزر، ويعبّي معك استمارة الزبون أو المورد أو الحساب سؤالاً سؤالاً ثم يفتحها معبّأة لتراجعها وتحفظ أنت، ويعرف كل شاشة، ويتذكّر ما قلته قبل قليل، ويتعلّم كلمات محلّك. وصار نقل الجهاز الرئيسي إلى حاسوب جديد ممكناً عبر شبكة المحل بالرمز وحده بلا فلاشة.",
-  "notes_en": "Sanad now shows you the way on screen step by step up to the button, fills customer, supplier and account forms with you one question at a time and opens them filled for you to review and save, knows every screen, remembers what you said a moment ago, and learns your shop's words. Moving the main computer to a new one now works over the shop network with the code alone, no USB stick needed.",
+  "sha256": "44bb94a08469330c72f81f3956f63853b4f30b5db2c9752da0712924eaa94a05",
+  "size": 21047448,
+  "sig": "BCE941F40D34DF6C7EB484A11855390CB7EE0938442899C6D9708C4E7720889D8548C328F07AAC9B11318C125BBB81D10E0A1CE46826F6EF8E20D1E4D17E405E",
+  "notes_ar": "التبويبات مثل المتصفح: ثابتة في مكانها، قائمة بالنقر الأيمن (نسخ، تثبيت، إغلاق البقية، إعادة فتح المغلق)، السحب لإعادة الترتيب، واختصارات Alt. تأكيد قبل إغلاق البرنامج. النوافذ ولوحة التخصيص فوق ما خلفها دائماً، والتنبيه لا يغطي رأس النافذة. رقم الوثيقة الورقية داخل قسم «العقد الورقي»، والكفيل مرة واحدة.",
+  "notes_en": "Tabs like a browser: fixed in place, right-click menu (duplicate, pin, close others, reopen closed), drag to reorder, and Alt shortcuts. Confirmation before closing the program. Windows and the customise panel always on top of what is behind them, and notifications no longer cover the window header. Paper document number inside the «paper contract» section, and one guarantor block.",
   "file": "ASAS_Books.html"
 }

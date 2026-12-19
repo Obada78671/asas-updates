@@ -1,33 +1,33 @@
 {
   "app": "asas-desktop",
-  "version": "3.20.0",
-  "tag": "v3.20",
+  "version": "3.21.0",
+  "tag": "v3.21",
   "files": [
     {
       "os": "mac",
       "arch": "arm64",
-      "name": "ASAS_Books_3.20.0_mac_arm64.dmg",
-      "size": 129501811,
-      "sha256": "9b38e4095b9f04afd99d69fd44470acd8d208d1b044aa3da1c4dcd0c3762c97d",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.20/ASAS_Books_3.20.0_mac_arm64.dmg"
+      "name": "ASAS_Books_3.21.0_mac_arm64.dmg",
+      "size": 129690992,
+      "sha256": "abcfcc3f33bb6a830bd86d0e462fa26ed84d102dbe211cab31076c8f4f4bfaf0",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.21/ASAS_Books_3.21.0_mac_arm64.dmg"
     },
     {
       "os": "mac",
       "arch": "x64",
-      "name": "ASAS_Books_3.20.0_mac_x64.dmg",
-      "size": 136961943,
-      "sha256": "b2d678b586e59c14fc050d4cf0758d9a67199d7b617cf77e80d28d5cdd320016",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.20/ASAS_Books_3.20.0_mac_x64.dmg"
+      "name": "ASAS_Books_3.21.0_mac_x64.dmg",
+      "size": 137156766,
+      "sha256": "2121b243726a18b3ab32fde061bbbd3cdb13eb749d6e5c3619c4e8498aa92ee7",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.21/ASAS_Books_3.21.0_mac_x64.dmg"
     },
     {
       "os": "win",
       "arch": "x64",
-      "name": "ASAS_Books_Setup_3.20.0.exe",
-      "size": 125069098,
-      "sha256": "31c3df7b03a30293f6ab025159c327397a07b0537ca84194e8a2258d3ae51f70",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.20/ASAS_Books_Setup_3.20.0.exe"
+      "name": "ASAS_Books_Setup_3.21.0.exe",
+      "size": 125073196,
+      "sha256": "c26320bbc55c24740a6e6b51d0838cd4180b8dad8aa8f3836a218c7595c2d7d4",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.21/ASAS_Books_Setup_3.21.0.exe"
     }
   ],
   "date": "2026-12-19",
-  "sig": "56b4577c94a6bafcc9e9ad5b2e275f098c7e6e74d9fd6a6c416e1f569604225bb5d1eb670a14aea7a29da6930a26ec6533de546e6b09aeaaaf2c36b8b5d48353"
+  "sig": "320f7a0e5653cdfe68d19c86421694abdc16caf33f3438a3bf92e9e59fd00c354ba9c79f1cf6d7ffd343beee24d8d2abd7a2255d259dcce1234aec964fcd5f1d"
 }
