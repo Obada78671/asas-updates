@@ -1,11 +1,11 @@
 {
-  "version": "3.19",
-  "build": "2026-12-18",
-  "date": "2026-12-18",
-  "sha256": "cd3eb104b27f82fefc382536c10acf341d148fddec12bde7a2765c3a84bab094",
-  "size": 20278711,
-  "sig": "E511B3960526B9D5930F314976716F4885BEC4246FCFF3D780C39304FD7B514AF8B5366011CF2690F66EECD4EA1AC5FF01C85CAB9BC36B2F5C530B518A2CE424",
-  "notes_ar": "سند يفهم الكتابة بالعربيزي وبلوحة المفاتيح الخطأ والكلمات الملتصقة، ويفهم ما تحكيه عمّا حدث (زبون رجّع، بضاعة انسرقت) فيبدأ بالسلامة حين يلزم. الإشعارات مرتّبة: الآن، اليوم، هذا الأسبوع، للعلم، والتأجيل لا يضيع حين يتغيّر رقم في الإشعار. حفظ أسرع مع البيانات الكبيرة.",
-  "notes_en": "Sanad understands Arabizi, text typed on the wrong keyboard and glued words, and understands what you tell it happened (a returned sale, stolen goods), starting with safety when needed. Notifications are layered: now, today, this week, for information, and a snooze survives a changed number. Faster saves with large data.",
+  "version": "3.20",
+  "build": "2026-12-19",
+  "date": "2026-12-19",
+  "sha256": "1197717aef8a21ba59b72a5534c2888f7a9cdcbe4d388a2ad1622af3c98f588f",
+  "size": 21024083,
+  "sig": "CDDE292FB78ED0AE2CC4E062833FF2D3E3C59B13B5A777F520F2280BAABD4A212FA87B5FD4C7021DCE654E3161C319C8B5A582A4003675C53DE101CA346B80DB",
+  "notes_ar": "سند يدلّك على الشاشة خطوة خطوة حتى الزر، ويعبّي معك استمارة الزبون أو المورد أو الحساب سؤالاً سؤالاً ثم يفتحها معبّأة لتراجعها وتحفظ أنت، ويعرف كل شاشة، ويتذكّر ما قلته قبل قليل، ويتعلّم كلمات محلّك. وصار نقل الجهاز الرئيسي إلى حاسوب جديد ممكناً عبر شبكة المحل بالرمز وحده بلا فلاشة.",
+  "notes_en": "Sanad now shows you the way on screen step by step up to the button, fills customer, supplier and account forms with you one question at a time and opens them filled for you to review and save, knows every screen, remembers what you said a moment ago, and learns your shop's words. Moving the main computer to a new one now works over the shop network with the code alone, no USB stick needed.",
   "file": "ASAS_Books.html"
 }
