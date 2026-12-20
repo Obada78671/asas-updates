@@ -1,11 +1,11 @@
 {
-  "version": "3.22",
-  "build": "2026-12-19",
-  "date": "2026-12-19",
-  "sha256": "7d97b4dea6b1bc153cbd59f3a61cf41dd7ef30dac16ec5c322ac1adb8b912312",
-  "size": 21060546,
-  "sig": "E2AD8F733F1F2628DD214B3FB297737A04E3BB17FFAABDD390C0D313E2E06BC8763B8B6AE3967A9151F3A5946629CF45ED2DEB16FA12579B979479F82700D855",
-  "notes_ar": "التسجيل الصوتي في أداة الإبلاغ وتحويله إلى نص. الرقم الثاني يظهر في عرض العقد وطباعته. إذن الميكروفون والكاميرا على ماك.",
-  "notes_en": "Voice recording in the report tool, and turning it into text. The second phone shows in the contract view and printout. Microphone and camera permission on Mac.",
+  "version": "3.23",
+  "build": "2026-12-20",
+  "date": "2026-12-20",
+  "sha256": "128cf0a646c0a949b235a4c13a478aebd20ac59ef304f87826e969dc517c7f13",
+  "size": 21354698,
+  "sig": "8EB075FF986863E134B65A9B1552E5A321BA798D5471DB18C30CE0D610B6BE8B998FC85C655DBB8A4FB99C5B2F85B4E1754A46A332B32856D1898DFDAE3A98E0",
+  "notes_ar": "تسليمات فواتير البيع، تأكيد الإغلاق، بوابة الشروط والأحكام، حركة سند، تغيير الاسم إلى أساس، والبصمة الأمنية.",
+  "notes_en": "Sales-invoice deliveries, close confirmation, Terms acceptance gate, Sanad motion, rename to ASAS, security fingerprint.",
   "file": "ASAS_Books.html"
 }
