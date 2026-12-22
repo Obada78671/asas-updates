@@ -1,11 +1,11 @@
 {
-  "version": "3.23",
-  "build": "2026-12-20",
-  "date": "2026-12-20",
-  "sha256": "128cf0a646c0a949b235a4c13a478aebd20ac59ef304f87826e969dc517c7f13",
-  "size": 21354698,
-  "sig": "8EB075FF986863E134B65A9B1552E5A321BA798D5471DB18C30CE0D610B6BE8B998FC85C655DBB8A4FB99C5B2F85B4E1754A46A332B32856D1898DFDAE3A98E0",
-  "notes_ar": "تسليمات فواتير البيع، تأكيد الإغلاق، بوابة الشروط والأحكام، حركة سند، تغيير الاسم إلى أساس، والبصمة الأمنية.",
-  "notes_en": "Sales-invoice deliveries, close confirmation, Terms acceptance gate, Sanad motion, rename to ASAS, security fingerprint.",
+  "version": "3.24",
+  "build": "2026-12-22",
+  "date": "2026-12-22",
+  "sha256": "56c392f8a3a606c591bce9894235f69e3af582cf349ce8b6813bc19f2c63d41e",
+  "size": 21586499,
+  "sig": "9758CEE94253B9380C11CCC3B99D76689F63D06B2D11BB9A9BB5A5F8FD3895792042432F5B400B971DB8D59F895164B9AD02C60E33A7E7B8133B059D02941D1C",
+  "notes_ar": "شروط وأحكام جديدة شاملة للنظام كله (نسخة 3.0) تُعرض على كل مستخدم ليقرأها ويقبلها. سجل حركات مجمّع لكل مستخدم. وسوم ومتابعة ومهام وتعليقات وقوالب خطابات وتنبيهات عند تجاوز حد. حقول مخصصة ومعادلات أوسع. توقيع على السندات والتسليمات. سند يفهم أكثر ويكتب رده كما يكتب الإنسان. طلب ترقية الاشتراك من داخل النظام، وإصلاحات لما أبلغتم عنه.",
+  "notes_en": "New system-wide Terms and Conditions (version 3.0), shown to every user to read and accept. Activity log grouped per user. Tags, follow, tasks, comments, letter templates and threshold alerts. More custom field types and formulas. Signatures on vouchers and deliveries. Sanad understands more and types its replies like a person. Request a plan upgrade from inside the system, plus fixes for issues you reported.",
   "file": "ASAS_Books.html"
 }
