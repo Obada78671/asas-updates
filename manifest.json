@@ -1,11 +1,11 @@
 {
-  "version": "3.25",
+  "version": "3.26",
   "build": "2026-12-23",
   "date": "2026-12-23",
-  "sha256": "ac3d97d1645aea66c08959fa321e2136e7e1f7df1ba77521b27d17a34bbbecc3",
-  "size": 21650485,
-  "sig": "37B1471273554206AB2D9C56EBAE5EBD51114018401FD49E6B178DC8CA07D8C103C42477DB0770104EC01FBDC0F2EE886D14FFCF7B6064969B07A834BF919197",
-  "notes_ar": "شاشة البداية تسأل من لديه حساب مسبقاً وترشده إلى استعادته، ولا تفترض أنه مستخدم جديد. تذكّر إيميل الدخول على جهازك. إصلاح نافذة رمز التحقق التي كانت تظهر خلف شاشة الدخول. إشعار سند لم يعد يغطي بطاقة تطبيق الهاتف. حفظ أمتن لحركة المخزون بالنتائج نفسها. شروط الاستخدام 3.1 توضّح كيف سيعمل الدخول من أي جهاز بإيميلك وكلمة سرك، ويُطلب قبولها مرة واحدة. هذا الدخول لم يُفعَّل بعد، وسنعلن موعده.",
-  "notes_en": "The start screen now asks whether you already have an account and guides you to recover it. Your sign-in email can be remembered on your device. Fixed the two-step code window opening behind the sign-in screen. Sanad's notice no longer covers the phone app card. Stock movements are saved more robustly, with the same results. Terms of use 3.1 explain how signing in from any device with your email and password will work, and ask for acceptance once. That sign-in is not active yet; we will announce it.",
+  "sha256": "63340f9bf9d3162c8b12a6ae93bd9b8f3846191c29e7925735261f417d7d42a1",
+  "size": 21779617,
+  "sig": "A9D761AA0203CBC084BD1CF3B8FB11EC3343A283DF97CE1137C311BE54E854B074F41E79AAD08C90D5846502E6543D5A7E7C27831F8E80AE2B593520F59888E6",
+  "notes_ar": "يفتح البرنامج أسرع. عند صدور تحديث يظهر إشعار صغير: احفظ عملك ثم اضغط للتحديث متى شئت، ولا يُفرض عليك. سجل حركات لكل مستخدم مع تصفية وتصدير. تحديد من يرى الرواتب والتكلفة لكل دور، وأدوار مؤقتة تنتهي وحدها، ورموز احتياطية للخطوة الثانية. اعتماد المستندات على شرائح حسب المبلغ. ختم على المستند برمز تحقق، وعلامة خفيفة على الشاشة، ويمكن إيقافهما من الإعدادات. لوحة لسلة المحذوفات، ومدة بقاء المستند في كل مرحلة. الشروط والأحكام 3.3 موسّعة، وتُطلب الموافقة عليها مرة عند الفتح. ملاحظة: منع الرواتب والتكلفة من الوصول إلى الأجهزة الأخرى، وفرض الاعتماد من الجهاز الرئيسي، يحتاجان نسخة سطح المكتب القادمة على ذلك الجهاز.",
+  "notes_en": "The program opens faster. When an update is out, a small notice appears: save your work, then press to update whenever you like; it is never forced. Activity log for each user, with filters and export. Choose which roles see salaries and costs, give temporary roles that end by themselves, and keep backup codes for the second sign-in step. Tiered document approvals by amount. A seal with a verification code on documents and a light mark on the screen; both can be turned off in Settings. A trash dashboard, and how long a document stayed at each stage. Extended Terms 3.3, accepted once on opening. Note: keeping salaries and costs from reaching other devices, and enforcing approvals from the main device, need the coming desktop version on that device.",
   "file": "ASAS_Books.html"
 }
