@@ -1,11 +1,11 @@
 {
-  "version": "3.24",
-  "build": "2026-12-22",
-  "date": "2026-12-22",
-  "sha256": "56c392f8a3a606c591bce9894235f69e3af582cf349ce8b6813bc19f2c63d41e",
-  "size": 21586499,
-  "sig": "9758CEE94253B9380C11CCC3B99D76689F63D06B2D11BB9A9BB5A5F8FD3895792042432F5B400B971DB8D59F895164B9AD02C60E33A7E7B8133B059D02941D1C",
-  "notes_ar": "شروط وأحكام جديدة شاملة للنظام كله (نسخة 3.0) تُعرض على كل مستخدم ليقرأها ويقبلها. سجل حركات مجمّع لكل مستخدم. وسوم ومتابعة ومهام وتعليقات وقوالب خطابات وتنبيهات عند تجاوز حد. حقول مخصصة ومعادلات أوسع. توقيع على السندات والتسليمات. سند يفهم أكثر ويكتب رده كما يكتب الإنسان. طلب ترقية الاشتراك من داخل النظام، وإصلاحات لما أبلغتم عنه.",
-  "notes_en": "New system-wide Terms and Conditions (version 3.0), shown to every user to read and accept. Activity log grouped per user. Tags, follow, tasks, comments, letter templates and threshold alerts. More custom field types and formulas. Signatures on vouchers and deliveries. Sanad understands more and types its replies like a person. Request a plan upgrade from inside the system, plus fixes for issues you reported.",
+  "version": "3.25",
+  "build": "2026-12-23",
+  "date": "2026-12-23",
+  "sha256": "ac3d97d1645aea66c08959fa321e2136e7e1f7df1ba77521b27d17a34bbbecc3",
+  "size": 21650485,
+  "sig": "37B1471273554206AB2D9C56EBAE5EBD51114018401FD49E6B178DC8CA07D8C103C42477DB0770104EC01FBDC0F2EE886D14FFCF7B6064969B07A834BF919197",
+  "notes_ar": "شاشة البداية تسأل من لديه حساب مسبقاً وترشده إلى استعادته، ولا تفترض أنه مستخدم جديد. تذكّر إيميل الدخول على جهازك. إصلاح نافذة رمز التحقق التي كانت تظهر خلف شاشة الدخول. إشعار سند لم يعد يغطي بطاقة تطبيق الهاتف. حفظ أمتن لحركة المخزون بالنتائج نفسها. شروط الاستخدام 3.1 توضّح كيف سيعمل الدخول من أي جهاز بإيميلك وكلمة سرك، ويُطلب قبولها مرة واحدة. هذا الدخول لم يُفعَّل بعد، وسنعلن موعده.",
+  "notes_en": "The start screen now asks whether you already have an account and guides you to recover it. Your sign-in email can be remembered on your device. Fixed the two-step code window opening behind the sign-in screen. Sanad's notice no longer covers the phone app card. Stock movements are saved more robustly, with the same results. Terms of use 3.1 explain how signing in from any device with your email and password will work, and ask for acceptance once. That sign-in is not active yet; we will announce it.",
   "file": "ASAS_Books.html"
 }
