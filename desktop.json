@@ -1,33 +1,19 @@
 {
   "app": "asas-desktop",
-  "version": "3.22.0",
-  "tag": "v3.22",
+  "version": "3.27.0",
+  "tag": "v3.27",
   "files": [
-    {
-      "os": "mac",
-      "arch": "arm64",
-      "name": "ASAS_Books_3.22.0_mac_arm64.dmg",
-      "size": 129690983,
-      "sha256": "df03c489ef3a0986f53fdc54f3304d654f0f25bfb2850f1fcbaf177a9ec71c25",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.22/ASAS_Books_3.22.0_mac_arm64.dmg"
-    },
-    {
-      "os": "mac",
-      "arch": "x64",
-      "name": "ASAS_Books_3.22.0_mac_x64.dmg",
-      "size": 137157824,
-      "sha256": "289ed6f9c493a408282395488a168c86e3ae4495f2d988a7131d9012c9ee718b",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.22/ASAS_Books_3.22.0_mac_x64.dmg"
-    },
     {
       "os": "win",
       "arch": "x64",
-      "name": "ASAS_Books_Setup_3.22.0.exe",
-      "size": 125077089,
-      "sha256": "e8e28d9af98f169d14ad21e2762fda0cf188ccd90032a9e947c74353c45e7247",
-      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.22/ASAS_Books_Setup_3.22.0.exe"
+      "name": "ASAS_Books_Setup_3.27.0.exe",
+      "size": 125815693,
+      "sha256": "43c8069a6dceb70a1466e28026bdd18fa88129f531859ccb78e6bee66a077d8c",
+      "url": "https://github.com/Obada78671/asas-updates/releases/download/v3.27/ASAS_Books_Setup_3.27.0.exe"
     }
   ],
-  "date": "2026-12-19",
-  "sig": "0e8298a0ad5f71551efbf56a8ec8fe58999ca4fb29c98c238e68308b836eebe9e1216565f9a1d0b570b2293eee7553fda671dbe59e5f02e67171184549e0f314"
+  "notes_ar": "برنامج ويندوز 3.27: خيار تذكّر البريد والبقاء مسجَّلاً على هذا الجهاز، وإعادة تشغيل تسريع الرسوم من بطاقة سطح المكتب، وصفحة 3.27 داخل المثبّت.",
+  "notes_en": "Windows program 3.27: options to remember your email and stay signed in on this device, a button to turn graphics acceleration back on from the desktop card, and page 3.27 inside the installer.",
+  "date": "2026-12-26",
+  "sig": "860969ad1f547131ad50b383201d0a74380cbdcd822f8a21aaeb453da3a09ceb8a25e6bea27593f6ec050c6e8beddc5db7e0bceb6b6c717ae085d4b39d5c6089"
 }
