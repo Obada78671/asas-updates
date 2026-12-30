@@ -1,11 +1,11 @@
 {
-  "version": "3.30",
+  "version": "3.31",
   "build": "2026-12-30",
   "date": "2026-12-30",
-  "sha256": "062f7d1e74f7b8a620496bdc1fb9ea4fb604c15d9060cb1c623ea0fc31f7fa21",
-  "size": 24125377,
-  "sig": "02B7657F140C99E586AE28AE05397E46D4579B6B622C01A1C7B7FB312484DC1B0505BB2E961162AFE521FF2E54CACBC091E6A7CDD7E7877C5B38B294746CF990",
-  "notes_ar": "إصلاحات صغيرة في العرض. الرقم السالب في الحقول العربية تظهر علامته قبل الرقم، وكانت تظهر بعده. على معظم الهواتف، صارت أزرار أعلى الشاشة في سطر واحد في التذاكر والسجلات المخصصة وجداول القرار. وتاريخ «يسري من» في لوحة التخصيص يُختار من تقويم البرنامج وبصيغته. لا يتغيّر مكان أي أداة ولا أي رقم محفوظ.",
-  "notes_en": "Small display fixes. A negative number in the Arabic interface shows its sign before the number; it used to appear after it. On most phones, the buttons at the top of tickets, custom records and decision tables now fit on one line. The \"Effective from\" date in the customisation panel is now picked from the program's own calendar, in its format. No tool has moved and no saved figure changes.",
+  "sha256": "a619e803602939167030477b0cc6fec9e0b2b77e90fb44577d5680e8edfb0898",
+  "size": 24118362,
+  "sig": "855D4250C646C9A60F9135FB1136485BF2C0A9173981A83368EABA7C99C37216E21D73132FAACEE318C85033EDE783A08E53E28FCCBB8C44CA342B9568F8AE2B",
+  "notes_ar": "إصلاحان. شاشة الدخول: يبقى المؤشر في حقل كلمة السر إذا انتقلت إليه بسرعة، وكان يعود أحياناً إلى حقل الإيميل فتُكتب كلمة السر فيه. وسند: إذا كتبت له أن البرنامج بطيء أو علّق، يفتح لك نافذة الإبلاغ مباشرة لتصل المشكلة إلى الدعم. لا يتغيّر مكان أي أداة ولا أي رقم محفوظ.",
+  "notes_en": "Two fixes. Sign-in screen: the cursor stays in the password field when you move to it quickly; it sometimes jumped back to the email field, so the password was typed there. Sanad: when you tell it the program is slow or froze, it opens the report window straight away so the problem reaches support. No tool has moved and no saved figure changes.",
   "file": "ASAS_Books.html"
 }
