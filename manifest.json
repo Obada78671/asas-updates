@@ -1,11 +1,11 @@
 {
-  "version": "3.29",
+  "version": "3.30",
   "build": "2026-12-30",
   "date": "2026-12-30",
-  "sha256": "1a86ae454fd9ab5c5f22bdbc864025e506f621bbf069d7b759efad2395ab63bd",
-  "size": 24124411,
-  "sig": "D39BFB781E73FE18B2D661AC46270CC1E02C370AEE2754D52E6ECB231C6BB72682C7705AABA937E4AADDAEA88689AFA9B35055E62BEC302D9A27A535453BB401",
-  "notes_ar": "أدوات جديدة تفعّلها متى احتجتها، ولا يتغيّر عملك إن تركتها. السجلات المخصصة: تعرّف نوع سجل لا شاشة له في البرنامج، مثل الزيارات أو الفحوص، بحقوله ومراحله (من «الإعدادات»، «التخصيص»). تقاريري المخصصة: تختار السجلات وكيف تُجمع، وتفتح أي رقم لترى سجلاته (من «التقارير والتحليلات»). جداول القرار: سعر البيع أو أقصى خصم أو حد الاعتماد حسب الزبون والكمية، مع تجربة قبل التشغيل (من «الأتمتة»). طرق عرض للجداول: بطاقات، ولوحة وتقويم حيث يناسبان، وتصفية تحت رأس كل عمود. ولمدير النظام: في ملف كل مستخدم، «إدارة الحساب»، يحدّد أن يرى المستخدم فرعه أو مستنداته فقط، ويرى سبب كل صلاحية لديه. وفي صفحة المستخدمين، «حجب الحقول الحسّاسة»، يحجب عن كل دور حقولاً مثل الهاتف ورقم الهوية. إن كنت تعمل على أكثر من جهاز، فحدّث برنامج ويندوز على الجهاز الرئيسي إلى 3.29 قبل استعمال السجلات المخصصة وحدود المستخدمين.",
-  "notes_en": "New tools you turn on when you need them; your work does not change if you leave them. Custom records: define a kind of record the program has no screen for, such as visits or inspections, with its own fields and stages (Settings, \"Customisation\"). My custom reports: choose the records and how to group them, and open any number to see what is behind it (Reporting). Decision tables: selling price, highest discount or approval limit by customer and quantity, with a trial before you turn them on (Automation). Table views: cards, a board and a calendar where they fit, and a filter under each column heading. For the administrator: in each user's profile, \"Manage account\", limit the user to their branch or their own documents, and see why they have each permission. On the Users page, \"Sensitive field masking\" hides fields such as phone and ID number from each role. If you work on more than one device, update the Windows program on the main device to 3.29 before using custom records or user limits.",
+  "sha256": "062f7d1e74f7b8a620496bdc1fb9ea4fb604c15d9060cb1c623ea0fc31f7fa21",
+  "size": 24125377,
+  "sig": "02B7657F140C99E586AE28AE05397E46D4579B6B622C01A1C7B7FB312484DC1B0505BB2E961162AFE521FF2E54CACBC091E6A7CDD7E7877C5B38B294746CF990",
+  "notes_ar": "إصلاحات صغيرة في العرض. الرقم السالب في الحقول العربية تظهر علامته قبل الرقم، وكانت تظهر بعده. على معظم الهواتف، صارت أزرار أعلى الشاشة في سطر واحد في التذاكر والسجلات المخصصة وجداول القرار. وتاريخ «يسري من» في لوحة التخصيص يُختار من تقويم البرنامج وبصيغته. لا يتغيّر مكان أي أداة ولا أي رقم محفوظ.",
+  "notes_en": "Small display fixes. A negative number in the Arabic interface shows its sign before the number; it used to appear after it. On most phones, the buttons at the top of tickets, custom records and decision tables now fit on one line. The \"Effective from\" date in the customisation panel is now picked from the program's own calendar, in its format. No tool has moved and no saved figure changes.",
   "file": "ASAS_Books.html"
 }
