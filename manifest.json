@@ -1,11 +1,11 @@
 {
-  "version": "3.31",
-  "build": "2026-12-30",
-  "date": "2026-12-30",
-  "sha256": "a619e803602939167030477b0cc6fec9e0b2b77e90fb44577d5680e8edfb0898",
-  "size": 24118362,
-  "sig": "855D4250C646C9A60F9135FB1136485BF2C0A9173981A83368EABA7C99C37216E21D73132FAACEE318C85033EDE783A08E53E28FCCBB8C44CA342B9568F8AE2B",
-  "notes_ar": "إصلاحان. شاشة الدخول: يبقى المؤشر في حقل كلمة السر إذا انتقلت إليه بسرعة، وكان يعود أحياناً إلى حقل الإيميل فتُكتب كلمة السر فيه. وسند: إذا كتبت له أن البرنامج بطيء أو علّق، يفتح لك نافذة الإبلاغ مباشرة لتصل المشكلة إلى الدعم. لا يتغيّر مكان أي أداة ولا أي رقم محفوظ.",
-  "notes_en": "Two fixes. Sign-in screen: the cursor stays in the password field when you move to it quickly; it sometimes jumped back to the email field, so the password was typed there. Sanad: when you tell it the program is slow or froze, it opens the report window straight away so the problem reaches support. No tool has moved and no saved figure changes.",
+  "version": "3.32",
+  "build": "2026-12-31",
+  "date": "2026-12-31",
+  "sha256": "b950ed8baa5c6edbd4d142f76eb34bf534dee7d01820b3b9132bfd9d8fdf44ec",
+  "size": 24193070,
+  "sig": "184BBECAB0584271C46038FDACA9FB473A7181EA0B92B6FB5978CA96DBC6DF6D6B16F0BCE6F9AFAA4B7E7A4AC8391D72A27260167A9276B1231E78A52336D117",
+  "notes_ar": "إصلاحات: «الأكثر مبيعاً» وهامش الأصناف يحوّلان مبيعات العملة الثانية بسعر الفاتورة قبل الجمع. العنوان لا يتكرر في التسليمات. الصنف الذي يُباع ولا يُخزَّن، كأجرة النقل، يتحول إلى خدمة من بطاقته فيختفي عجزه. الجداول والأزرار أوضح على التابلت. وسند أسرع في الرد. الجديد، وكله مطفأ حتى تفعّله من «أوامر الشراء» ثم «خيارات»: عملة أمر الشراء، وجدول مرقّم لقطع الطقم، والاستلام من المخازن وحدها، وإشعارات المخازن والمشتريات والمالية مع صفحة لكل قسم. ولبيانات المحفظة الإلكترونية حقل لرقم الهاتف. وفي شاشة الدخول زر لمراسلة دعم أساس، وصفحة طلب التجربة والاشتراك بتصميم جديد. لا يتغيّر أي مستند محفوظ.",
+  "notes_en": "Fixes: best sellers and item margins convert second-currency sales at the invoice rate before adding them up. The address no longer repeats in deliveries. An item you sell but do not stock, such as a delivery fee, can be turned into a service from its card, which clears its shortage. Tables and buttons are clearer on tablets. Sanad replies faster. New, and all off until you turn them on from Purchase orders, then Options: purchase order currency, a numbered table of set pieces, receiving by the warehouse only, and alerts for the warehouse, purchasing and finance with a page for each department. E-wallet details have a phone number field. The sign-in screen has a button to contact Asas support, and the trial and subscription page has a new design. No saved document changes.",
   "file": "ASAS_Books.html"
 }
