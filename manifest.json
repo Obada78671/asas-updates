@@ -1,11 +1,11 @@
 {
-  "version": "3.38",
-  "build": "2027-01-01",
-  "date": "2027-01-01",
-  "sha256": "4a64478f5827d1e546410c846ec1f0ec8070311cc4feb710310b4cee92a7fa0f",
-  "size": 26307763,
-  "sig": "0711C0A185A0FB5079B74E8863C6EED442AE91848790238C20E5CE49E83BE117AFACCCAAA933E6D39D5CCF9FCE623E26643D1A871D90C73DE3E13486BE258B42",
-  "notes_ar": "جديد للجميع: الخدمة صارت غير البضاعة. المشال والتركيب والنقل تُباع في الفاتورة ولا تدخل المستودع، فلا رصيد لها ولا يمنعك البرنامج من بيعها. في بطاقة الصنف صار أول سؤال «نوع الصنف»: بضاعة أو خدمة، وكان اسمه «متابعة الكمية». وصفحة الخدمات في تطبيق المخازن تجددت، فتعرض إيراد كل واحدة، وتدلّك على الأصناف التي تبدو خدمات وهي محسوبة بضاعة لتحوّلها بضغطة. فواتيرك وقيودك القديمة لا تتغيّر. وسند صار يتذكر ما أكّدته له: إذا وضّحت له معنى جملة مرة، فهمها حين تعيدها. وإصلاح في الشركات التجريبية للمفروشات والسوبرماركت: كانت كلفة معظم الأصناف تظهر صفراً، وصارت صحيحة. لمن فتح شركة تجريبية من قبل: اضغط «أعد البيانات التجريبية» لترى الكلفة الصحيحة.",
-  "notes_en": "New for everyone: a service is no longer treated as goods. Carrying, fitting and transport are sold on the invoice and never enter the warehouse, so they have no balance and the app does not stop you selling them. The first question on the item card is now “Item type”: goods or service; it used to be called “Quantity tracking”. The services page in the Inventory app is renewed: it shows the income of each one and points out items that look like services but are counted as goods, so you can turn them into services in one tap. Your past invoices and entries do not change. Sanad now remembers what you confirmed: explain a phrase once and it understands it the next time. A fix in the furniture and supermarket demo companies: most items showed a cost of zero, and now show the right cost. If you opened a demo company before, press “Reset demo data” to see the right cost.",
+  "version": "3.39",
+  "build": "2027-01-02",
+  "date": "2027-01-02",
+  "sha256": "aca38dd0fa52a29bd3eb50dd8c07873a6e3de60c0d9a299a94a082ef6e4da95c",
+  "size": 26320628,
+  "sig": "10781549C8257C119ACC57D229A5E260EB2E4A17D8E73EDB3C7397099C54E32F5AEEB224B04E72055581992F792D4BF7070D1BD384F3D3F284FE59289330BBA1",
+  "notes_ar": "إصلاح مهم لمن يعمل أكثر من شخص على المنشأة نفسها: إذا عدّلت سجلاً وأنت بلا اتصال، وكان زميلك قد عدّل السجل نفسه، فلن يُمحى تعديله بصمت. يبقى تعديله، ويظهر تعديلك أنت للمراجعة، فتختار «أعد تطبيق تعديلي» أو «تجاهل تعديلي». وإن كان تعديلك سيحل محل ما كتبه زميلك، يعرض لك البرنامج ما سيُستبدل ويسألك أولاً. وفي الأونلاين صارت التعديلات المرفوضة على الزبائن والأصناف والمشاريع تظهر في مكانها، وكانت لا تظهر. وفي قوائم العقود والفواتير على الشاشات المتوسطة كانت الأزرار تغطي «الباقي» و«الحالة»، وصارا ظاهرين دائماً: إذا ضاق المكان ينتقل عمود مثل «المدفوع» أو «المستودع» سطراً صغيراً باسمه تحت العمود المجاور، ويعود عموداً حين تتسع الشاشة.",
+  "notes_en": "An important fix for companies where more than one person works: if you edit a record while offline and a colleague has already edited the same record, their change is no longer silently replaced. Their change stays, and yours is shown for review, so you can choose to reapply it or discard it. If your change would replace what your colleague wrote, the app shows what will be replaced and asks you first. Online, rejected changes to customers, items and projects are now listed where you review them; before, they did not appear. In the contracts and invoices lists on medium-sized screens, the buttons used to cover “Remaining” and “Status”; both now stay visible. When space is tight, a column such as “Paid” or “Warehouse” moves to a small labelled line under the column next to it, and returns to its own column on a wider screen.",
   "file": "ASAS_Books.html"
 }
